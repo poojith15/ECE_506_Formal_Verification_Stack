@@ -1,0 +1,153 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+    Host Name: mo.ece.pdx.edu
+    User Name: poojith
+    Printed on: Wednesday, Dec 9, 2026 09:07:58 PM PST
+    Working Directory: /home/poojith/common/Desktop/ECE_506_Stack_FPV/formal
+
+
+==============================================================
+RESULTS
+==============================================================
+
+-------------------------------------------------------------------------------------------------------------------
+       Name                                                       |    Result    |  Engine  |  Bound  |  Time    
+-------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]--------------------------------------------------------------------------------------------------
+[1]   stack2.u_assumptions.asm_no_underflow:precondition1              covered         N             4    0.067 s      
+[2]   stack2.u_assumptions.asm_no_overflow:precondition1               covered         N             3    0.067 s      
+[3]   stack2.u_baseline_sva.ast_reset_state                            proven          N      Infinite    0.002 s      
+[4]   stack2.u_baseline_sva.ast_reset_state:precondition1              covered         N             1    0.067 s      
+[5]   stack2.u_baseline_sva.ast_reset_s0                               proven          N      Infinite    0.148 s      
+[6]   stack2.u_baseline_sva.ast_reset_s0:precondition1                 covered         N             1    0.067 s      
+[7]   stack2.u_baseline_sva.ast_reset_s1                               proven          AM     Infinite    0.074 s      
+[8]   stack2.u_baseline_sva.ast_reset_s1:precondition1                 covered         N             1    0.067 s      
+[9]   stack2.u_baseline_sva.ast_reset_s2                               proven          AM     Infinite    0.001 s      
+[10]  stack2.u_baseline_sva.ast_reset_s2:precondition1                 covered         N             1    0.067 s      
+[11]  stack2.u_baseline_sva.ast_reset_spr                              proven          AM     Infinite    0.001 s      
+[12]  stack2.u_baseline_sva.ast_reset_spr:precondition1                covered         N             1    0.067 s      
+[13]  stack2.u_baseline_sva.ast_reset_spw                              proven          AM     Infinite    0.001 s      
+[14]  stack2.u_baseline_sva.ast_reset_spw:precondition1                covered         N             1    0.067 s      
+[15]  stack2.u_baseline_sva.ast_state_onehot                           proven          N      Infinite    0.016 s      
+[16]  stack2.u_baseline_sva.ast_A_hold                                 proven          AM     Infinite    0.003 s      
+[17]  stack2.u_baseline_sva.ast_A_hold:precondition1                   covered         Ht            3    0.084 s      
+[18]  stack2.u_baseline_sva.ast_A_push                                 proven          AM     Infinite    0.001 s      
+[19]  stack2.u_baseline_sva.ast_A_push:precondition1                   covered         N             3    0.067 s      
+[20]  stack2.u_baseline_sva.ast_A_pop                                  proven          AM     Infinite    0.027 s      
+[21]  stack2.u_baseline_sva.ast_A_pop:precondition1                    covered         N         3 - 4    0.067 s      
+[22]  stack2.u_baseline_sva.ast_B_hold                                 proven          AM     Infinite    0.034 s      
+[23]  stack2.u_baseline_sva.ast_B_hold:precondition1                   covered         Ht            5    0.162 s      
+[24]  stack2.u_baseline_sva.ast_B_push                                 proven          AM     Infinite    0.001 s      
+[25]  stack2.u_baseline_sva.ast_B_push:precondition1                   covered         Ht            5    0.177 s      
+[26]  stack2.u_baseline_sva.ast_B_pop                                  proven          AM     Infinite    0.021 s      
+[27]  stack2.u_baseline_sva.ast_B_pop:precondition1                    covered         Ht            6    0.217 s      
+[28]  stack2.u_baseline_sva.ast_C_hold                                 proven          AM     Infinite    0.002 s      
+[29]  stack2.u_baseline_sva.ast_C_hold:precondition1                   covered         Ht            6    0.239 s      
+[30]  stack2.u_baseline_sva.ast_C_push                                 proven          AM     Infinite    0.001 s      
+[31]  stack2.u_baseline_sva.ast_C_push:precondition1                   covered         Ht            6    0.253 s      
+[32]  stack2.u_baseline_sva.ast_C_pop                                  proven          AM     Infinite    0.007 s      
+[33]  stack2.u_baseline_sva.ast_C_pop:precondition1                    covered         Ht            7    0.331 s      
+[34]  stack2.u_baseline_sva.ast_D_hold                                 proven          AM     Infinite    0.007 s      
+[35]  stack2.u_baseline_sva.ast_D_hold:precondition1                   covered         Ht            7    0.349 s      
+[36]  stack2.u_baseline_sva.ast_D_push                                 proven          AM     Infinite    0.012 s      
+[37]  stack2.u_baseline_sva.ast_D_push:precondition1                   covered         Ht            7    0.365 s      
+[38]  stack2.u_baseline_sva.ast_D_pop                                  proven          N      Infinite    0.018 s      
+[39]  stack2.u_baseline_sva.ast_D_pop:precondition1                    covered         B             8    0.033 s      
+[40]  stack2.u_baseline_sva.ast_spr_pop                                proven          N      Infinite    0.003 s      
+[41]  stack2.u_baseline_sva.ast_spr_pop:precondition1                  covered         N             4    0.067 s      
+[42]  stack2.u_baseline_sva.ast_spw_pop                                proven          AM     Infinite    0.004 s      
+[43]  stack2.u_baseline_sva.ast_spw_pop:precondition1                  covered         N             4    0.067 s      
+[44]  stack2.u_baseline_sva.ast_spr_push                               proven          N      Infinite    0.013 s      
+[45]  stack2.u_baseline_sva.ast_spr_push:precondition1                 covered         N             3    0.067 s      
+[46]  stack2.u_baseline_sva.ast_spw_push                               proven          N      Infinite    0.014 s      
+[47]  stack2.u_baseline_sva.ast_spw_push:precondition1                 covered         N             3    0.067 s      
+[48]  stack2.u_baseline_sva.ast_spr_hold                               proven          N      Infinite    0.014 s      
+[49]  stack2.u_baseline_sva.ast_spr_hold:precondition1                 covered         Ht            3    0.084 s      
+[50]  stack2.u_baseline_sva.ast_spw_hold                               proven          N      Infinite    0.003 s      
+[51]  stack2.u_baseline_sva.ast_spw_hold:precondition1                 covered         Ht            3    0.084 s      
+[52]  stack2.u_baseline_sva.ast_s0_input                               proven          AM     Infinite    0.020 s      
+[53]  stack2.u_baseline_sva.ast_s0_input:precondition1                 covered         N             3    0.067 s      
+[54]  stack2.u_baseline_sva.ast_s0_drop_normal                         proven          AM     Infinite    0.033 s      
+[55]  stack2.u_baseline_sva.ast_s0_drop_normal:precondition1           covered         N         3 - 4    0.067 s      
+[56]  stack2.u_baseline_sva.ast_s0_drop_D                              proven          AM     Infinite    0.044 s      
+[57]  stack2.u_baseline_sva.ast_s0_drop_D:precondition1                covered         B             8    0.033 s      
+[58]  stack2.u_baseline_sva.ast_s0_hold                                proven          AM     Infinite    0.018 s      
+[59]  stack2.u_baseline_sva.ast_s0_hold:precondition1                  covered         Ht            3    0.102 s      
+[60]  stack2.u_baseline_sva.ast_s1_pop                                 proven          AM     Infinite    0.026 s      
+[61]  stack2.u_baseline_sva.ast_s1_pop:precondition1                   covered         N             4    0.067 s      
+[62]  stack2.u_baseline_sva.ast_s1_push                                proven          AM     Infinite    0.028 s      
+[63]  stack2.u_baseline_sva.ast_s1_push:precondition1                  covered         N             3    0.067 s      
+[64]  stack2.u_baseline_sva.ast_s1_refill                              proven          AM     Infinite    0.040 s      
+[65]  stack2.u_baseline_sva.ast_s1_refill:precondition1                covered         Ht            7    0.349 s      
+[66]  stack2.u_baseline_sva.ast_s1_hold                                proven          AM     Infinite    0.028 s      
+[67]  stack2.u_baseline_sva.ast_s1_hold:precondition1                  covered         Ht            3    0.084 s      
+[68]  stack2.u_baseline_sva.ast_s2_push                                proven          AM     Infinite    0.103 s      
+[69]  stack2.u_baseline_sva.ast_s2_push:precondition1                  covered         N             3    0.067 s      
+[70]  stack2.u_baseline_sva.ast_s2_refill                              proven          Mpcustom4  Infinite  0.922 s    
+[71]  stack2.u_baseline_sva.ast_s2_refill:precondition1                covered         Ht            6    0.239 s      
+[72]  stack2.u_baseline_sva.ast_s2_hold                                proven          Mpcustom4  Infinite  0.922 s    
+[73]  stack2.u_baseline_sva.ast_s2_hold:precondition1                  covered         N             3    0.067 s      
+[74]  stack2.u_baseline_sva.ast_read_enable                            proven          Hp     Infinite    0.164 s      
+[75]  stack2.u_baseline_sva.ast_write_enable                           proven          Mpcustom4  Infinite  0.923 s    
+[76]  stack2.u_baseline_sva.ast_read_address                           proven          Hp     Infinite    0.165 s      
+[77]  stack2.u_baseline_sva.ast_read_address:precondition1             covered         N             4    0.067 s      
+[78]  stack2.u_baseline_sva.ast_write_address                          proven          Hp     Infinite    0.165 s      
+[79]  stack2.u_baseline_sva.ast_write_address:precondition1            covered         N             3    0.067 s      
+[80]  stack2.u_baseline_sva.cov_nop                                    covered         Ht            3    0.117 s      
+[81]  stack2.u_baseline_sva.cov_drop                                   covered         N         3 - 4    0.067 s      
+[82]  stack2.u_baseline_sva.cov_dup                                    covered         Ht            3    0.102 s      
+[83]  stack2.u_baseline_sva.cov_up                                     covered         Ht            3    0.084 s      
+[84]  stack2.u_baseline_sva.cov_drop_up                                covered         Ht            4    0.144 s      
+[85]  stack2.u_baseline_sva.cov_dup_up                                 covered         N             3    0.067 s      
+[86]  stack2.u_baseline_sva.cov_state_A                                covered         N             3    0.067 s      
+[87]  stack2.u_baseline_sva.cov_state_B                                covered         Ht            5    0.162 s      
+[88]  stack2.u_baseline_sva.cov_state_C                                covered         Ht            6    0.239 s      
+[89]  stack2.u_baseline_sva.cov_state_D                                covered         Ht            7    0.349 s      
+[90]  stack2.u_baseline_sva.cov_A_hold                                 covered         Ht            3    0.084 s      
+[91]  stack2.u_baseline_sva.cov_A_push                                 covered         N             3    0.067 s      
+[92]  stack2.u_baseline_sva.cov_A_pop                                  covered         N         3 - 4    0.067 s      
+[93]  stack2.u_baseline_sva.cov_B_hold                                 covered         Ht            5    0.162 s      
+[94]  stack2.u_baseline_sva.cov_B_push                                 covered         Ht            5    0.177 s      
+[95]  stack2.u_baseline_sva.cov_B_pop                                  covered         Ht            6    0.217 s      
+[96]  stack2.u_baseline_sva.cov_C_hold                                 covered         Ht            6    0.239 s      
+[97]  stack2.u_baseline_sva.cov_C_push                                 covered         Ht            6    0.253 s      
+[98]  stack2.u_baseline_sva.cov_C_pop                                  covered         Ht            7    0.389 s      
+[99]  stack2.u_baseline_sva.cov_D_hold                                 covered         Ht            7    0.349 s      
+[100] stack2.u_baseline_sva.cov_D_push                                 covered         Ht            7    0.365 s      
+[101] stack2.u_baseline_sva.cov_D_pop                                  covered         B             8    0.033 s      
+[102] stack2.u_baseline_sva.cov_consecutive_push                       covered         Ht            5    0.200 s      
+[103] stack2.u_baseline_sva.cov_consecutive_pop                        covered         B             8    0.033 s      
+[104] stack2.u_baseline_sva.cov_mixed_operations                       covered         Ht            6    0.274 s      
+[105] stack2.u_reference_model.ast_reference_top                       undetermined    Mpcustom4     22 -   505.389 s  
+[106] stack2.u_reference_model.ast_reference_depth                     proven          Mpcustom4  Infinite  0.994 s    
+[107] stack2.u_reference_model.ast_ref_nop                             undetermined    Mpcustom4     23 -   517.451 s  
+[108] stack2.u_reference_model.ast_ref_nop:precondition1               covered         Ht            3    0.117 s      
+[109] stack2.u_reference_model.ast_ref_up                              proven          Hp     Infinite    1.925 s      
+[110] stack2.u_reference_model.ast_ref_up:precondition1                covered         Ht            3    0.084 s      
+[111] stack2.u_reference_model.ast_ref_dup                             undetermined    Mpcustom4     23 -   517.451 s  
+[112] stack2.u_reference_model.ast_ref_dup:precondition1               covered         Ht            3    0.102 s      
+[113] stack2.u_reference_model.ast_ref_drop                            undetermined    Mpcustom4     22 -   505.389 s  
+[114] stack2.u_reference_model.ast_ref_drop:precondition1              covered         N         3 - 4    0.067 s      
+[115] stack2.u_reference_model.ast_ref_dup_up                          proven          Mpcustom4  Infinite  149.908 s  
+[116] stack2.u_reference_model.ast_ref_dup_up:precondition1            covered         N             3    0.067 s      
+[117] stack2.u_reference_model.ast_ref_drop_up                         proven          Mpcustom4  Infinite  149.909 s  
+[118] stack2.u_reference_model.ast_ref_drop_up:precondition1           covered         Ht            4    0.144 s      
+[119] stack2.u_reference_model.cov_depth_1                             covered         N             3    0.067 s      
+[120] stack2.u_reference_model.cov_depth_4                             covered         Ht            6    0.298 s      
+[121] stack2.u_reference_model.cov_depth_16                            covered         B            18    0.041 s      
+[122] stack2.u_reference_model.cov_depth_64                            covered         B            66    0.321 s      
+
+==============================================================
+ASSUMPTIONS
+==============================================================
+
+-------------------------------------------------------------------------------
+       Name    |  Expression  |  Location     |  Status      |  Dependencies                  
+-------------------------------------------------------------------------------
+[1]   <embedded>::stack2.u_assumptions.asm_legal_cmd  u_assumptions.asm_legal_cmd  N/A temporary
+[2]   <embedded>::stack2.u_assumptions.asm_no_underflow  u_assumptions.asm_no_underflow  N/A temporary
+[3]   <embedded>::stack2.u_assumptions.asm_no_overflow  u_assumptions.asm_no_overflow  N/A temporary

@@ -1,0 +1,1444 @@
+
+==============================================================
+    Jasper Verification Results
+==============================================================
+    2024.06p002 64 bits for Linux64 3.10.0-1160.21.1.el7.x86_64
+    Host Name: mo.ece.pdx.edu
+    User Name: poojith
+    Printed on: Monday, Dec 7, 2026 05:11:19 PM PST
+    Working Directory: /home/poojith/common/Desktop/ECE_506_Stack_FPV/formal
+
+
+==============================================================
+DESIGN INFO
+==============================================================
+    Top Level Module     : stack2
+    Clocks               : clk
+    Resets               : !reset_n
+    Global Stopats       :     <none>
+    Global Assumptions   :     <none>
+
+==============================================================
+SUMMARY
+==============================================================
+    Total Tasks           : 1
+    Total Properties      : 107
+          assumptions     : 3                   
+           - approved     : 0                   ( 0.0% )
+           - temporary    : 3                   ( 100.0% )
+          assertions      : 40                  
+           - proven       : 39                  ( 97.5% )
+           - marked_proven: 0                   ( 0.0% )
+           - cex          : 1                   ( 2.5% )
+           - ar_cex       : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+          covers          : 64                  
+           - unreachable  : 6                   ( 9.4% )
+           - covered      : 58                  ( 90.6% )
+           - ar_covered   : 0                   ( 0.0% )
+           - undetermined : 0                   ( 0.0% )
+           - unprocessed  : 0                   ( 0.0% )
+           - error        : 0                   ( 0.0% )
+
+==============================================================
+RESULTS
+==============================================================
+
+-------------------------------------------------------------------------------------------------------------------
+       Name                                                       |    Result    |  Engine  |  Bound  |  Time    
+-------------------------------------------------------------------------------------------------------------------
+
+---[ <embedded> ]--------------------------------------------------------------------------------------------------
+[1]   stack2.u_assumptions.asm_no_underflow:precondition1              covered         N             2    0.004 s      
+[2]   stack2.u_assumptions.asm_no_overflow:precondition1               covered         PRE           1    0.000 s      
+[3]   stack2.u_baseline_sva.ast_reset_state                            proven          PRE    Infinite    0.000 s      
+[4]   stack2.u_baseline_sva.ast_reset_state:precondition1              unreachable     PRE    Infinite    0.000 s      
+[5]   stack2.u_baseline_sva.ast_reset_s0                               proven          PRE    Infinite    0.000 s      
+[6]   stack2.u_baseline_sva.ast_reset_s0:precondition1                 unreachable     PRE    Infinite    0.000 s      
+[7]   stack2.u_baseline_sva.ast_reset_s1                               proven          PRE    Infinite    0.000 s      
+[8]   stack2.u_baseline_sva.ast_reset_s1:precondition1                 unreachable     PRE    Infinite    0.000 s      
+[9]   stack2.u_baseline_sva.ast_reset_s2                               proven          PRE    Infinite    0.000 s      
+[10]  stack2.u_baseline_sva.ast_reset_s2:precondition1                 unreachable     PRE    Infinite    0.000 s      
+[11]  stack2.u_baseline_sva.ast_reset_spr                              proven          PRE    Infinite    0.000 s      
+[12]  stack2.u_baseline_sva.ast_reset_spr:precondition1                unreachable     PRE    Infinite    0.000 s      
+[13]  stack2.u_baseline_sva.ast_reset_spw                              proven          PRE    Infinite    0.000 s      
+[14]  stack2.u_baseline_sva.ast_reset_spw:precondition1                unreachable     PRE    Infinite    0.000 s      
+[15]  stack2.u_baseline_sva.ast_state_onehot                           proven          N      Infinite    0.001 s      
+[16]  stack2.u_baseline_sva.ast_A_hold                                 proven          N      Infinite    0.007 s      
+[17]  stack2.u_baseline_sva.ast_A_hold:precondition1                   covered         PRE           1    0.000 s      
+[18]  stack2.u_baseline_sva.ast_A_push                                 proven          N      Infinite    0.002 s      
+[19]  stack2.u_baseline_sva.ast_A_push:precondition1                   covered         PRE           1    0.000 s      
+[20]  stack2.u_baseline_sva.ast_A_pop                                  proven          N      Infinite    0.008 s      
+[21]  stack2.u_baseline_sva.ast_A_pop:precondition1                    covered         N             2    0.004 s      
+[22]  stack2.u_baseline_sva.ast_B_hold                                 proven          N      Infinite    0.007 s      
+[23]  stack2.u_baseline_sva.ast_B_hold:precondition1                   covered         N             3    0.005 s      
+[24]  stack2.u_baseline_sva.ast_B_push                                 cex             N             4    0.004 s      
+[25]  stack2.u_baseline_sva.ast_B_push:precondition1                   covered         N         2 - 3    0.004 s      
+[26]  stack2.u_baseline_sva.ast_B_pop                                  proven          N      Infinite    0.001 s      
+[27]  stack2.u_baseline_sva.ast_B_pop:precondition1                    covered         N             4    0.010 s      
+[28]  stack2.u_baseline_sva.ast_C_hold                                 proven          N      Infinite    0.001 s      
+[29]  stack2.u_baseline_sva.ast_C_hold:precondition1                   covered         N             4    0.005 s      
+[30]  stack2.u_baseline_sva.ast_C_push                                 proven          N      Infinite    0.001 s      
+[31]  stack2.u_baseline_sva.ast_C_push:precondition1                   covered         N             4    0.003 s      
+[32]  stack2.u_baseline_sva.ast_C_pop                                  proven          N      Infinite    0.002 s      
+[33]  stack2.u_baseline_sva.ast_C_pop:precondition1                    covered         N             5    0.002 s      
+[34]  stack2.u_baseline_sva.ast_D_hold                                 proven          Hp     Infinite    0.132 s      
+[35]  stack2.u_baseline_sva.ast_D_hold:precondition1                   covered         Bm            4    0.023 s      
+[36]  stack2.u_baseline_sva.ast_D_push                                 proven          Hp     Infinite    0.133 s      
+[37]  stack2.u_baseline_sva.ast_D_push:precondition1                   covered         Bm            4    0.028 s      
+[38]  stack2.u_baseline_sva.ast_D_pop                                  proven          Hp     Infinite    0.133 s      
+[39]  stack2.u_baseline_sva.ast_D_pop:precondition1                    covered         N         2 - 4    0.004 s      
+[40]  stack2.u_baseline_sva.ast_spr_pop                                proven          Hp     Infinite    0.133 s      
+[41]  stack2.u_baseline_sva.ast_spr_pop:precondition1                  covered         N             2    0.004 s      
+[42]  stack2.u_baseline_sva.ast_spw_pop                                proven          Hp     Infinite    0.133 s      
+[43]  stack2.u_baseline_sva.ast_spw_pop:precondition1                  covered         N             2    0.004 s      
+[44]  stack2.u_baseline_sva.ast_spr_push                               proven          Hp     Infinite    0.133 s      
+[45]  stack2.u_baseline_sva.ast_spr_push:precondition1                 covered         PRE           1    0.000 s      
+[46]  stack2.u_baseline_sva.ast_spw_push                               proven          Hp     Infinite    0.134 s      
+[47]  stack2.u_baseline_sva.ast_spw_push:precondition1                 covered         PRE           1    0.000 s      
+[48]  stack2.u_baseline_sva.ast_spr_hold                               proven          Hp     Infinite    0.134 s      
+[49]  stack2.u_baseline_sva.ast_spr_hold:precondition1                 covered         PRE           1    0.000 s      
+[50]  stack2.u_baseline_sva.ast_spw_hold                               proven          Hp     Infinite    0.134 s      
+[51]  stack2.u_baseline_sva.ast_spw_hold:precondition1                 covered         PRE           1    0.000 s      
+[52]  stack2.u_baseline_sva.ast_s0_input                               proven          Hp     Infinite    0.134 s      
+[53]  stack2.u_baseline_sva.ast_s0_input:precondition1                 covered         PRE           1    0.000 s      
+[54]  stack2.u_baseline_sva.ast_s0_drop_normal                         proven          Hp     Infinite    0.135 s      
+[55]  stack2.u_baseline_sva.ast_s0_drop_normal:precondition1           covered         N             2    0.004 s      
+[56]  stack2.u_baseline_sva.ast_s0_drop_D                              proven          Hp     Infinite    0.135 s      
+[57]  stack2.u_baseline_sva.ast_s0_drop_D:precondition1                covered         N         2 - 4    0.004 s      
+[58]  stack2.u_baseline_sva.ast_s0_hold                                proven          Hp     Infinite    0.135 s      
+[59]  stack2.u_baseline_sva.ast_s0_hold:precondition1                  covered         N             1    0.004 s      
+[60]  stack2.u_baseline_sva.ast_s1_pop                                 proven          Hp     Infinite    0.135 s      
+[61]  stack2.u_baseline_sva.ast_s1_pop:precondition1                   covered         N             2    0.004 s      
+[62]  stack2.u_baseline_sva.ast_s1_push                                proven          Hp     Infinite    0.136 s      
+[63]  stack2.u_baseline_sva.ast_s1_push:precondition1                  covered         PRE           1    0.000 s      
+[64]  stack2.u_baseline_sva.ast_s1_refill                              proven          Hp     Infinite    0.136 s      
+[65]  stack2.u_baseline_sva.ast_s1_refill:precondition1                covered         Bm            4    0.023 s      
+[66]  stack2.u_baseline_sva.ast_s1_hold                                proven          Hp     Infinite    0.136 s      
+[67]  stack2.u_baseline_sva.ast_s1_hold:precondition1                  covered         PRE           1    0.000 s      
+[68]  stack2.u_baseline_sva.ast_s2_push                                proven          Hp     Infinite    0.136 s      
+[69]  stack2.u_baseline_sva.ast_s2_push:precondition1                  covered         PRE           1    0.000 s      
+[70]  stack2.u_baseline_sva.ast_s2_refill                              proven          Hp     Infinite    0.137 s      
+[71]  stack2.u_baseline_sva.ast_s2_refill:precondition1                covered         N         2 - 4    0.005 s      
+[72]  stack2.u_baseline_sva.ast_s2_hold                                proven          Hp     Infinite    0.137 s      
+[73]  stack2.u_baseline_sva.ast_s2_hold:precondition1                  covered         PRE           1    0.000 s      
+[74]  stack2.u_baseline_sva.ast_read_enable                            proven          PRE    Infinite    0.000 s      
+[75]  stack2.u_baseline_sva.ast_write_enable                           proven          Hp     Infinite    0.137 s      
+[76]  stack2.u_baseline_sva.ast_read_address                           proven          Hp     Infinite    0.024 s      
+[77]  stack2.u_baseline_sva.ast_read_address:precondition1             covered         N             2    0.004 s      
+[78]  stack2.u_baseline_sva.ast_write_address                          proven          Hp     Infinite    0.024 s      
+[79]  stack2.u_baseline_sva.ast_write_address:precondition1            covered         N             1    0.004 s      
+[80]  stack2.u_baseline_sva.cov_nop                                    covered         Hp            1    0.025 s      
+[81]  stack2.u_baseline_sva.cov_drop                                   covered         N             2    0.004 s      
+[82]  stack2.u_baseline_sva.cov_dup                                    covered         N             1    0.004 s      
+[83]  stack2.u_baseline_sva.cov_up                                     covered         PRE           1    0.000 s      
+[84]  stack2.u_baseline_sva.cov_drop_up                                covered         Bm            2    0.002 s      
+[85]  stack2.u_baseline_sva.cov_dup_up                                 covered         PRE           1    0.000 s      
+[86]  stack2.u_baseline_sva.cov_state_A                                covered         N             1    0.004 s      
+[87]  stack2.u_baseline_sva.cov_state_B                                covered         N         2 - 3    0.005 s      
+[88]  stack2.u_baseline_sva.cov_state_C                                covered         N         2 - 4    0.005 s      
+[89]  stack2.u_baseline_sva.cov_state_D                                covered         N         2 - 4    0.004 s      
+[90]  stack2.u_baseline_sva.cov_A_hold                                 covered         PRE           1    0.000 s      
+[91]  stack2.u_baseline_sva.cov_A_push                                 covered         PRE           1    0.000 s      
+[92]  stack2.u_baseline_sva.cov_A_pop                                  covered         N             2    0.004 s      
+[93]  stack2.u_baseline_sva.cov_B_hold                                 covered         N             3    0.005 s      
+[94]  stack2.u_baseline_sva.cov_B_push                                 covered         N         2 - 3    0.004 s      
+[95]  stack2.u_baseline_sva.cov_B_pop                                  covered         N             4    0.010 s      
+[96]  stack2.u_baseline_sva.cov_C_hold                                 covered         N             4    0.005 s      
+[97]  stack2.u_baseline_sva.cov_C_push                                 covered         N             4    0.003 s      
+[98]  stack2.u_baseline_sva.cov_C_pop                                  covered         N             5    0.002 s      
+[99]  stack2.u_baseline_sva.cov_D_hold                                 covered         Bm            4    0.023 s      
+[100] stack2.u_baseline_sva.cov_D_push                                 covered         Bm            4    0.028 s      
+[101] stack2.u_baseline_sva.cov_D_pop                                  covered         N         2 - 4    0.004 s      
+[102] stack2.u_baseline_sva.cov_consecutive_push                       covered         Bm            3    0.016 s      
+[103] stack2.u_baseline_sva.cov_consecutive_pop                        covered         Bm            6    0.035 s      
+[104] stack2.u_baseline_sva.cov_mixed_operations                       covered         N         2 - 4    0.004 s      
+
+==============================================================
+ASSUMPTIONS
+==============================================================
+
+-------------------------------------------------------------------------------
+       Name    |  Expression  |  Location     |  Status      |  Dependencies                  
+-------------------------------------------------------------------------------
+[1]   <embedded>::stack2.u_assumptions.asm_legal_cmd  u_assumptions.asm_legal_cmd  N/A temporary
+[2]   <embedded>::stack2.u_assumptions.asm_no_underflow  u_assumptions.asm_no_underflow  N/A temporary
+[3]   <embedded>::stack2.u_assumptions.asm_no_overflow  u_assumptions.asm_no_overflow  N/A temporary
+
+==============================================================
+DETAILED RESULTS
+==============================================================
+
+---[ <embedded> ]--------------------------------------------------------------
+[1]
+    Name       : stack2.u_assumptions.asm_legal_cmd
+    Expression : u_assumptions.asm_legal_cmd
+    Type       : assume
+    Location   : stack_assumptions.sv, 33
+
+    Status     : temporary
+[2]
+    Name       : stack2.u_assumptions.asm_no_underflow
+    Expression : u_assumptions.asm_no_underflow
+    Type       : assume
+    Location   : stack_assumptions.sv, 42
+
+    Status     : temporary
+[3]
+    Name       : stack2.u_assumptions.asm_no_underflow:precondition1
+    Expression : u_assumptions.asm_no_underflow_precondition1
+    Type       : cover
+    Location   : stack_assumptions.sv, 42
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.004 s
+    Engine     : N
+
+
+[4]
+    Name       : stack2.u_assumptions.asm_no_overflow
+    Expression : u_assumptions.asm_no_overflow
+    Type       : assume
+    Location   : stack_assumptions.sv, 48
+
+    Status     : temporary
+[5]
+    Name       : stack2.u_assumptions.asm_no_overflow:precondition1
+    Expression : u_assumptions.asm_no_overflow_precondition1
+    Type       : cover
+    Location   : stack_assumptions.sv, 48
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[6]
+    Name       : stack2.u_baseline_sva.ast_reset_state
+    Expression : u_baseline_sva.ast_reset_state
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 43
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[7]
+    Name       : stack2.u_baseline_sva.ast_reset_state:precondition1
+    Expression : u_baseline_sva.ast_reset_state_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 43
+
+    Result     : unreachable
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[8]
+    Name       : stack2.u_baseline_sva.ast_reset_s0
+    Expression : u_baseline_sva.ast_reset_s0
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 46
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[9]
+    Name       : stack2.u_baseline_sva.ast_reset_s0:precondition1
+    Expression : u_baseline_sva.ast_reset_s0_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 46
+
+    Result     : unreachable
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[10]
+    Name       : stack2.u_baseline_sva.ast_reset_s1
+    Expression : u_baseline_sva.ast_reset_s1
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 49
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[11]
+    Name       : stack2.u_baseline_sva.ast_reset_s1:precondition1
+    Expression : u_baseline_sva.ast_reset_s1_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 49
+
+    Result     : unreachable
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[12]
+    Name       : stack2.u_baseline_sva.ast_reset_s2
+    Expression : u_baseline_sva.ast_reset_s2
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 52
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[13]
+    Name       : stack2.u_baseline_sva.ast_reset_s2:precondition1
+    Expression : u_baseline_sva.ast_reset_s2_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 52
+
+    Result     : unreachable
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[14]
+    Name       : stack2.u_baseline_sva.ast_reset_spr
+    Expression : u_baseline_sva.ast_reset_spr
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 55
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[15]
+    Name       : stack2.u_baseline_sva.ast_reset_spr:precondition1
+    Expression : u_baseline_sva.ast_reset_spr_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 55
+
+    Result     : unreachable
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[16]
+    Name       : stack2.u_baseline_sva.ast_reset_spw
+    Expression : u_baseline_sva.ast_reset_spw
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 58
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[17]
+    Name       : stack2.u_baseline_sva.ast_reset_spw:precondition1
+    Expression : u_baseline_sva.ast_reset_spw_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 58
+
+    Result     : unreachable
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[18]
+    Name       : stack2.u_baseline_sva.ast_state_onehot
+    Expression : u_baseline_sva.ast_state_onehot
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 66
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.001 s
+    Engine     : N
+
+
+[19]
+    Name       : stack2.u_baseline_sva.ast_A_hold
+    Expression : u_baseline_sva.ast_A_hold
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 77
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.007 s
+    Engine     : N
+
+
+[20]
+    Name       : stack2.u_baseline_sva.ast_A_hold:precondition1
+    Expression : u_baseline_sva.ast_A_hold_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 77
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[21]
+    Name       : stack2.u_baseline_sva.ast_A_push
+    Expression : u_baseline_sva.ast_A_push
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 81
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.002 s
+    Engine     : N
+
+
+[22]
+    Name       : stack2.u_baseline_sva.ast_A_push:precondition1
+    Expression : u_baseline_sva.ast_A_push_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 81
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[23]
+    Name       : stack2.u_baseline_sva.ast_A_pop
+    Expression : u_baseline_sva.ast_A_pop
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 85
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.008 s
+    Engine     : N
+
+
+[24]
+    Name       : stack2.u_baseline_sva.ast_A_pop:precondition1
+    Expression : u_baseline_sva.ast_A_pop_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 85
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.004 s
+    Engine     : N
+
+
+[25]
+    Name       : stack2.u_baseline_sva.ast_B_hold
+    Expression : u_baseline_sva.ast_B_hold
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 91
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.007 s
+    Engine     : N
+
+
+[26]
+    Name       : stack2.u_baseline_sva.ast_B_hold:precondition1
+    Expression : u_baseline_sva.ast_B_hold_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 91
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.005 s
+    Engine     : N
+
+
+[27]
+    Name       : stack2.u_baseline_sva.ast_B_push
+    Expression : u_baseline_sva.ast_B_push
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 95
+
+    Result     : cex
+    Bound      : 4
+    Time       : 0.004 s
+    Engine     : N
+
+
+[28]
+    Name       : stack2.u_baseline_sva.ast_B_push:precondition1
+    Expression : u_baseline_sva.ast_B_push_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 95
+
+    Result     : covered
+    Bound      : 2 - 3
+    Time       : 0.004 s
+    Engine     : N
+
+
+[29]
+    Name       : stack2.u_baseline_sva.ast_B_pop
+    Expression : u_baseline_sva.ast_B_pop
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 99
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.001 s
+    Engine     : N
+
+
+[30]
+    Name       : stack2.u_baseline_sva.ast_B_pop:precondition1
+    Expression : u_baseline_sva.ast_B_pop_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 99
+
+    Result     : covered
+    Bound      : 4
+    Time       : 0.010 s
+    Engine     : N
+
+
+[31]
+    Name       : stack2.u_baseline_sva.ast_C_hold
+    Expression : u_baseline_sva.ast_C_hold
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 105
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.001 s
+    Engine     : N
+
+
+[32]
+    Name       : stack2.u_baseline_sva.ast_C_hold:precondition1
+    Expression : u_baseline_sva.ast_C_hold_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 105
+
+    Result     : covered
+    Bound      : 4
+    Time       : 0.005 s
+    Engine     : N
+
+
+[33]
+    Name       : stack2.u_baseline_sva.ast_C_push
+    Expression : u_baseline_sva.ast_C_push
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 109
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.001 s
+    Engine     : N
+
+
+[34]
+    Name       : stack2.u_baseline_sva.ast_C_push:precondition1
+    Expression : u_baseline_sva.ast_C_push_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 109
+
+    Result     : covered
+    Bound      : 4
+    Time       : 0.003 s
+    Engine     : N
+
+
+[35]
+    Name       : stack2.u_baseline_sva.ast_C_pop
+    Expression : u_baseline_sva.ast_C_pop
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 113
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.002 s
+    Engine     : N
+
+
+[36]
+    Name       : stack2.u_baseline_sva.ast_C_pop:precondition1
+    Expression : u_baseline_sva.ast_C_pop_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 113
+
+    Result     : covered
+    Bound      : 5
+    Time       : 0.002 s
+    Engine     : N
+
+
+[37]
+    Name       : stack2.u_baseline_sva.ast_D_hold
+    Expression : u_baseline_sva.ast_D_hold
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 119
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.132 s
+    Engine     : Hp
+
+
+[38]
+    Name       : stack2.u_baseline_sva.ast_D_hold:precondition1
+    Expression : u_baseline_sva.ast_D_hold_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 119
+
+    Result     : covered
+    Bound      : 4
+    Time       : 0.023 s
+    Engine     : Bm
+
+
+[39]
+    Name       : stack2.u_baseline_sva.ast_D_push
+    Expression : u_baseline_sva.ast_D_push
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 123
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.133 s
+    Engine     : Hp
+
+
+[40]
+    Name       : stack2.u_baseline_sva.ast_D_push:precondition1
+    Expression : u_baseline_sva.ast_D_push_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 123
+
+    Result     : covered
+    Bound      : 4
+    Time       : 0.028 s
+    Engine     : Bm
+
+
+[41]
+    Name       : stack2.u_baseline_sva.ast_D_pop
+    Expression : u_baseline_sva.ast_D_pop
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 127
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.133 s
+    Engine     : Hp
+
+
+[42]
+    Name       : stack2.u_baseline_sva.ast_D_pop:precondition1
+    Expression : u_baseline_sva.ast_D_pop_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 127
+
+    Result     : covered
+    Bound      : 2 - 4
+    Time       : 0.004 s
+    Engine     : N
+
+
+[43]
+    Name       : stack2.u_baseline_sva.ast_spr_pop
+    Expression : u_baseline_sva.ast_spr_pop
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 136
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.133 s
+    Engine     : Hp
+
+
+[44]
+    Name       : stack2.u_baseline_sva.ast_spr_pop:precondition1
+    Expression : u_baseline_sva.ast_spr_pop_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 136
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.004 s
+    Engine     : N
+
+
+[45]
+    Name       : stack2.u_baseline_sva.ast_spw_pop
+    Expression : u_baseline_sva.ast_spw_pop
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 140
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.133 s
+    Engine     : Hp
+
+
+[46]
+    Name       : stack2.u_baseline_sva.ast_spw_pop:precondition1
+    Expression : u_baseline_sva.ast_spw_pop_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 140
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.004 s
+    Engine     : N
+
+
+[47]
+    Name       : stack2.u_baseline_sva.ast_spr_push
+    Expression : u_baseline_sva.ast_spr_push
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 144
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.133 s
+    Engine     : Hp
+
+
+[48]
+    Name       : stack2.u_baseline_sva.ast_spr_push:precondition1
+    Expression : u_baseline_sva.ast_spr_push_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 144
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[49]
+    Name       : stack2.u_baseline_sva.ast_spw_push
+    Expression : u_baseline_sva.ast_spw_push
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 148
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.134 s
+    Engine     : Hp
+
+
+[50]
+    Name       : stack2.u_baseline_sva.ast_spw_push:precondition1
+    Expression : u_baseline_sva.ast_spw_push_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 148
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[51]
+    Name       : stack2.u_baseline_sva.ast_spr_hold
+    Expression : u_baseline_sva.ast_spr_hold
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 152
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.134 s
+    Engine     : Hp
+
+
+[52]
+    Name       : stack2.u_baseline_sva.ast_spr_hold:precondition1
+    Expression : u_baseline_sva.ast_spr_hold_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 152
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[53]
+    Name       : stack2.u_baseline_sva.ast_spw_hold
+    Expression : u_baseline_sva.ast_spw_hold
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 156
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.134 s
+    Engine     : Hp
+
+
+[54]
+    Name       : stack2.u_baseline_sva.ast_spw_hold:precondition1
+    Expression : u_baseline_sva.ast_spw_hold_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 156
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[55]
+    Name       : stack2.u_baseline_sva.ast_s0_input
+    Expression : u_baseline_sva.ast_s0_input
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 165
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.134 s
+    Engine     : Hp
+
+
+[56]
+    Name       : stack2.u_baseline_sva.ast_s0_input:precondition1
+    Expression : u_baseline_sva.ast_s0_input_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 165
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[57]
+    Name       : stack2.u_baseline_sva.ast_s0_drop_normal
+    Expression : u_baseline_sva.ast_s0_drop_normal
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 169
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.135 s
+    Engine     : Hp
+
+
+[58]
+    Name       : stack2.u_baseline_sva.ast_s0_drop_normal:precondition1
+    Expression : u_baseline_sva.ast_s0_drop_normal_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 169
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.004 s
+    Engine     : N
+
+
+[59]
+    Name       : stack2.u_baseline_sva.ast_s0_drop_D
+    Expression : u_baseline_sva.ast_s0_drop_D
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 174
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.135 s
+    Engine     : Hp
+
+
+[60]
+    Name       : stack2.u_baseline_sva.ast_s0_drop_D:precondition1
+    Expression : u_baseline_sva.ast_s0_drop_D_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 174
+
+    Result     : covered
+    Bound      : 2 - 4
+    Time       : 0.004 s
+    Engine     : N
+
+
+[61]
+    Name       : stack2.u_baseline_sva.ast_s0_hold
+    Expression : u_baseline_sva.ast_s0_hold
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 179
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.135 s
+    Engine     : Hp
+
+
+[62]
+    Name       : stack2.u_baseline_sva.ast_s0_hold:precondition1
+    Expression : u_baseline_sva.ast_s0_hold_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 179
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.004 s
+    Engine     : N
+
+
+[63]
+    Name       : stack2.u_baseline_sva.ast_s1_pop
+    Expression : u_baseline_sva.ast_s1_pop
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 189
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.135 s
+    Engine     : Hp
+
+
+[64]
+    Name       : stack2.u_baseline_sva.ast_s1_pop:precondition1
+    Expression : u_baseline_sva.ast_s1_pop_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 189
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.004 s
+    Engine     : N
+
+
+[65]
+    Name       : stack2.u_baseline_sva.ast_s1_push
+    Expression : u_baseline_sva.ast_s1_push
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 193
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.136 s
+    Engine     : Hp
+
+
+[66]
+    Name       : stack2.u_baseline_sva.ast_s1_push:precondition1
+    Expression : u_baseline_sva.ast_s1_push_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 193
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[67]
+    Name       : stack2.u_baseline_sva.ast_s1_refill
+    Expression : u_baseline_sva.ast_s1_refill
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 197
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.136 s
+    Engine     : Hp
+
+
+[68]
+    Name       : stack2.u_baseline_sva.ast_s1_refill:precondition1
+    Expression : u_baseline_sva.ast_s1_refill_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 197
+
+    Result     : covered
+    Bound      : 4
+    Time       : 0.023 s
+    Engine     : Bm
+
+
+[69]
+    Name       : stack2.u_baseline_sva.ast_s1_hold
+    Expression : u_baseline_sva.ast_s1_hold
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 202
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.136 s
+    Engine     : Hp
+
+
+[70]
+    Name       : stack2.u_baseline_sva.ast_s1_hold:precondition1
+    Expression : u_baseline_sva.ast_s1_hold_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 202
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[71]
+    Name       : stack2.u_baseline_sva.ast_s2_push
+    Expression : u_baseline_sva.ast_s2_push
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 212
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.136 s
+    Engine     : Hp
+
+
+[72]
+    Name       : stack2.u_baseline_sva.ast_s2_push:precondition1
+    Expression : u_baseline_sva.ast_s2_push_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 212
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[73]
+    Name       : stack2.u_baseline_sva.ast_s2_refill
+    Expression : u_baseline_sva.ast_s2_refill
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 216
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.137 s
+    Engine     : Hp
+
+
+[74]
+    Name       : stack2.u_baseline_sva.ast_s2_refill:precondition1
+    Expression : u_baseline_sva.ast_s2_refill_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 216
+
+    Result     : covered
+    Bound      : 2 - 4
+    Time       : 0.005 s
+    Engine     : N
+
+
+[75]
+    Name       : stack2.u_baseline_sva.ast_s2_hold
+    Expression : u_baseline_sva.ast_s2_hold
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 221
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.137 s
+    Engine     : Hp
+
+
+[76]
+    Name       : stack2.u_baseline_sva.ast_s2_hold:precondition1
+    Expression : u_baseline_sva.ast_s2_hold_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 221
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[77]
+    Name       : stack2.u_baseline_sva.ast_read_enable
+    Expression : u_baseline_sva.ast_read_enable
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 231
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[78]
+    Name       : stack2.u_baseline_sva.ast_write_enable
+    Expression : u_baseline_sva.ast_write_enable
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 235
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.137 s
+    Engine     : Hp
+
+
+[79]
+    Name       : stack2.u_baseline_sva.ast_read_address
+    Expression : u_baseline_sva.ast_read_address
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 239
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.024 s
+    Engine     : Hp
+
+
+[80]
+    Name       : stack2.u_baseline_sva.ast_read_address:precondition1
+    Expression : u_baseline_sva.ast_read_address_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 239
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.004 s
+    Engine     : N
+
+
+[81]
+    Name       : stack2.u_baseline_sva.ast_write_address
+    Expression : u_baseline_sva.ast_write_address
+    Type       : assert
+    Location   : stack_baseline_sva.sv, 243
+
+    Result     : proven
+    Bound      : Infinite
+    Time       : 0.024 s
+    Engine     : Hp
+
+
+[82]
+    Name       : stack2.u_baseline_sva.ast_write_address:precondition1
+    Expression : u_baseline_sva.ast_write_address_precondition1
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 243
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.004 s
+    Engine     : N
+
+
+[83]
+    Name       : stack2.u_baseline_sva.cov_nop
+    Expression : u_baseline_sva.cov_nop
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 252
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.025 s
+    Engine     : Hp
+
+
+[84]
+    Name       : stack2.u_baseline_sva.cov_drop
+    Expression : u_baseline_sva.cov_drop
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 255
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.004 s
+    Engine     : N
+
+
+[85]
+    Name       : stack2.u_baseline_sva.cov_dup
+    Expression : u_baseline_sva.cov_dup
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 258
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.004 s
+    Engine     : N
+
+
+[86]
+    Name       : stack2.u_baseline_sva.cov_up
+    Expression : u_baseline_sva.cov_up
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 261
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[87]
+    Name       : stack2.u_baseline_sva.cov_drop_up
+    Expression : u_baseline_sva.cov_drop_up
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 264
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.002 s
+    Engine     : Bm
+
+
+[88]
+    Name       : stack2.u_baseline_sva.cov_dup_up
+    Expression : u_baseline_sva.cov_dup_up
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 267
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[89]
+    Name       : stack2.u_baseline_sva.cov_state_A
+    Expression : u_baseline_sva.cov_state_A
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 275
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.004 s
+    Engine     : N
+
+
+[90]
+    Name       : stack2.u_baseline_sva.cov_state_B
+    Expression : u_baseline_sva.cov_state_B
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 278
+
+    Result     : covered
+    Bound      : 2 - 3
+    Time       : 0.005 s
+    Engine     : N
+
+
+[91]
+    Name       : stack2.u_baseline_sva.cov_state_C
+    Expression : u_baseline_sva.cov_state_C
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 281
+
+    Result     : covered
+    Bound      : 2 - 4
+    Time       : 0.005 s
+    Engine     : N
+
+
+[92]
+    Name       : stack2.u_baseline_sva.cov_state_D
+    Expression : u_baseline_sva.cov_state_D
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 284
+
+    Result     : covered
+    Bound      : 2 - 4
+    Time       : 0.004 s
+    Engine     : N
+
+
+[93]
+    Name       : stack2.u_baseline_sva.cov_A_hold
+    Expression : u_baseline_sva.cov_A_hold
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 292
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[94]
+    Name       : stack2.u_baseline_sva.cov_A_push
+    Expression : u_baseline_sva.cov_A_push
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 295
+
+    Result     : covered
+    Bound      : 1
+    Time       : 0.000 s
+    Engine     : PRE
+
+
+[95]
+    Name       : stack2.u_baseline_sva.cov_A_pop
+    Expression : u_baseline_sva.cov_A_pop
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 298
+
+    Result     : covered
+    Bound      : 2
+    Time       : 0.004 s
+    Engine     : N
+
+
+[96]
+    Name       : stack2.u_baseline_sva.cov_B_hold
+    Expression : u_baseline_sva.cov_B_hold
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 301
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.005 s
+    Engine     : N
+
+
+[97]
+    Name       : stack2.u_baseline_sva.cov_B_push
+    Expression : u_baseline_sva.cov_B_push
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 304
+
+    Result     : covered
+    Bound      : 2 - 3
+    Time       : 0.004 s
+    Engine     : N
+
+
+[98]
+    Name       : stack2.u_baseline_sva.cov_B_pop
+    Expression : u_baseline_sva.cov_B_pop
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 307
+
+    Result     : covered
+    Bound      : 4
+    Time       : 0.010 s
+    Engine     : N
+
+
+[99]
+    Name       : stack2.u_baseline_sva.cov_C_hold
+    Expression : u_baseline_sva.cov_C_hold
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 310
+
+    Result     : covered
+    Bound      : 4
+    Time       : 0.005 s
+    Engine     : N
+
+
+[100]
+    Name       : stack2.u_baseline_sva.cov_C_push
+    Expression : u_baseline_sva.cov_C_push
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 313
+
+    Result     : covered
+    Bound      : 4
+    Time       : 0.003 s
+    Engine     : N
+
+
+[101]
+    Name       : stack2.u_baseline_sva.cov_C_pop
+    Expression : u_baseline_sva.cov_C_pop
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 316
+
+    Result     : covered
+    Bound      : 5
+    Time       : 0.002 s
+    Engine     : N
+
+
+[102]
+    Name       : stack2.u_baseline_sva.cov_D_hold
+    Expression : u_baseline_sva.cov_D_hold
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 319
+
+    Result     : covered
+    Bound      : 4
+    Time       : 0.023 s
+    Engine     : Bm
+
+
+[103]
+    Name       : stack2.u_baseline_sva.cov_D_push
+    Expression : u_baseline_sva.cov_D_push
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 322
+
+    Result     : covered
+    Bound      : 4
+    Time       : 0.028 s
+    Engine     : Bm
+
+
+[104]
+    Name       : stack2.u_baseline_sva.cov_D_pop
+    Expression : u_baseline_sva.cov_D_pop
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 325
+
+    Result     : covered
+    Bound      : 2 - 4
+    Time       : 0.004 s
+    Engine     : N
+
+
+[105]
+    Name       : stack2.u_baseline_sva.cov_consecutive_push
+    Expression : u_baseline_sva.cov_consecutive_push
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 333
+
+    Result     : covered
+    Bound      : 3
+    Time       : 0.016 s
+    Engine     : Bm
+
+
+[106]
+    Name       : stack2.u_baseline_sva.cov_consecutive_pop
+    Expression : u_baseline_sva.cov_consecutive_pop
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 337
+
+    Result     : covered
+    Bound      : 6
+    Time       : 0.035 s
+    Engine     : Bm
+
+
+[107]
+    Name       : stack2.u_baseline_sva.cov_mixed_operations
+    Expression : u_baseline_sva.cov_mixed_operations
+    Type       : cover
+    Location   : stack_baseline_sva.sv, 341
+
+    Result     : covered
+    Bound      : 2 - 4
+    Time       : 0.004 s
+    Engine     : N
+
+
+-------------------------------------------------------------------------------

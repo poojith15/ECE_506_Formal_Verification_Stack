@@ -1,0 +1,1241 @@
+# QuestaSim-64 vmap 2024.2 Lib Mapping Utility 2024.05 May 20 2024
+# vmap work work 
+# Copying /pkgs/mentor/questa/2024.2/questasim/linux_x86_64/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# QuestaSim-64 vlog 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:58:34 on Dec 07,2026
+# vlog -reportprogress 300 "+cover=bcesft" ../rtl/mem2.v 
+# -- Compiling module mem2
+# 
+# Top level modules:
+# 	mem2
+# End time: 15:58:34 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vlog 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 15:58:34 on Dec 07,2026
+# vlog -reportprogress 300 -sv "+cover=bcesft" ../rtl/stack2.sv stack_tb.sv 
+# -- Compiling module stack2
+# -- Compiling module stack_tb
+# ** Error: (vlog-13069) stack_tb.sv(28): near "medium": syntax error, unexpected medium, expecting IDENTIFIER or TYPE_IDENTIFIER or NETTYPE_IDENTIFIER.
+# ** Error: (vlog-13069) stack_tb.sv(30): near "coverpoint": syntax error, unexpected "SystemVerilog keyword 'coverpoint'", expecting "SystemVerilog keyword 'assert' " or "SystemVerilog keyword 'assume' " or restrict .
+# ** Warning: (vlog-2051) coverage is still off at the end of file 'stack_tb.sv'.
+# End time: 15:58:34 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 2, Warnings: 1
+# ** Error: /pkgs/mentor/questa/2024.2/questasim/linux_x86_64/vlog failed.
+# Error in macro ./run_sim.do line 6
+# /pkgs/mentor/questa/2024.2/questasim/linux_x86_64/vlog failed.
+#     while executing
+# "vlog -sv +cover=bcesft ../rtl/stack2.sv stack_tb.sv"
+do run_sim.do
+# QuestaSim-64 vmap 2024.2 Lib Mapping Utility 2024.05 May 20 2024
+# vmap work work 
+# Modifying modelsim.ini
+# QuestaSim-64 vlog 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 16:03:04 on Dec 07,2026
+# vlog -reportprogress 300 "+cover=bcesft" ../rtl/mem2.v 
+# -- Compiling module mem2
+# 
+# Top level modules:
+# 	mem2
+# End time: 16:03:04 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vlog 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 16:03:04 on Dec 07,2026
+# vlog -reportprogress 300 -sv "+cover=bcesft" ../rtl/stack2.sv stack_tb.sv 
+# -- Compiling module stack2
+# -- Compiling module stack_tb
+# 
+# Top level modules:
+# 	stack_tb
+# End time: 16:03:04 on Dec 07,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -coverage -voptargs="+acc" work.stack_tb "+SEED=506" 
+# Start time: 16:03:04 on Dec 07,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-10587) Some optimizations are turned off because the +acc switch is in effect. This will cause your simulation to run slowly. Please use -access/-debug to maintain needed visibility. The +acc switch would be deprecated in a future release.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading sv_std.std
+# Loading work.stack_tb(fast)
+# Loading work.stack2(fast)
+# Loading work.mem2(fast)
+# ** Error: Mixed pipeline commands t=546000 cmd=001 depth=8 expected=1007 actual=1005 state=1000 spr=06 spw=07
+#    Time: 546 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Mixed pipeline commands t=556000 cmd=001 depth=7 expected=1006 actual=1005 state=1000 spr=05 spw=06
+#    Time: 556 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Mixed pipeline commands t=566000 cmd=000 depth=7 expected=1006 actual=1005 state=0100 spr=05 spw=06
+#    Time: 566 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Mixed pipeline commands t=576000 cmd=010 depth=8 expected=1006 actual=1005 state=0001 spr=06 spw=07
+#    Time: 576 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=11846000 cmd=001 depth=4 expected=337f actual=9e7c state=0010 spr=02 spw=03
+#    Time: 11846 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=11906000 cmd=001 depth=3 expected=7e7b actual=1002 state=1000 spr=01 spw=02
+#    Time: 11906 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=11916000 cmd=000 depth=3 expected=7e7b actual=1002 state=0100 spr=01 spw=02
+#    Time: 11916 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=12236000 cmd=001 depth=1 expected=7d68 actual=0000 state=1000 spr=ff spw=00
+#    Time: 12236 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=12566000 cmd=001 depth=3 expected=2124 actual=7fe5 state=1000 spr=01 spw=02
+#    Time: 12566 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=12616000 cmd=001 depth=3 expected=c03f actual=7fe5 state=1000 spr=01 spw=02
+#    Time: 12616 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=12626000 cmd=000 depth=3 expected=c03f actual=7fe5 state=0100 spr=01 spw=02
+#    Time: 12626 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=12636000 cmd=000 depth=3 expected=c03f actual=7fe5 state=0001 spr=01 spw=02
+#    Time: 12636 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=12646000 cmd=000 depth=3 expected=c03f actual=7fe5 state=0001 spr=01 spw=02
+#    Time: 12646 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=13046000 cmd=001 depth=11 expected=4190 actual=xxxx state=0010 spr=09 spw=0a
+#    Time: 13046 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=13246000 cmd=001 depth=8 expected=9c64 actual=d449 state=1000 spr=06 spw=07
+#    Time: 13246 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=13256000 cmd=010 depth=9 expected=9c64 actual=d449 state=0001 spr=07 spw=08
+#    Time: 13256 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=13726000 cmd=001 depth=17 expected=960b actual=31fb state=1000 spr=0f spw=10
+#    Time: 13726 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=14196000 cmd=001 depth=17 expected=f31f actual=xxxx state=1000 spr=0f spw=10
+#    Time: 14196 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=14206000 cmd=000 depth=17 expected=f31f actual=xxxx state=0100 spr=0f spw=10
+#    Time: 14206 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=14776000 cmd=001 depth=20 expected=fc24 actual=09a4 state=1000 spr=12 spw=13
+#    Time: 14776 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=14786000 cmd=000 depth=20 expected=fc24 actual=09a4 state=0100 spr=12 spw=13
+#    Time: 14786 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=14796000 cmd=010 depth=21 expected=fc24 actual=09a4 state=0001 spr=13 spw=14
+#    Time: 14796 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=14806000 cmd=001 depth=20 expected=fc24 actual=09a4 state=0010 spr=12 spw=13
+#    Time: 14806 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=14816000 cmd=000 depth=20 expected=fc24 actual=09a4 state=0100 spr=12 spw=13
+#    Time: 14816 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=14836000 cmd=001 depth=20 expected=fc24 actual=09a4 state=0010 spr=12 spw=13
+#    Time: 14836 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=15096000 cmd=001 depth=19 expected=8fe1 actual=a8e7 state=1000 spr=11 spw=12
+#    Time: 15096 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=15196000 cmd=001 depth=20 expected=44de actual=a8e7 state=1000 spr=12 spw=13
+#    Time: 15196 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=15206000 cmd=001 depth=19 expected=8fe1 actual=a8e7 state=1000 spr=11 spw=12
+#    Time: 15206 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=15326000 cmd=001 depth=15 expected=f31f actual=a8e7 state=1000 spr=0d spw=0e
+#    Time: 15326 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=15526000 cmd=001 depth=12 expected=7943 actual=aee3 state=1000 spr=0a spw=0b
+#    Time: 15526 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=15536000 cmd=010 depth=13 expected=7943 actual=aee3 state=0001 spr=0b spw=0c
+#    Time: 15536 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=15886000 cmd=001 depth=10 expected=de50 actual=faba state=0010 spr=08 spw=09
+#    Time: 15886 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=15896000 cmd=000 depth=10 expected=de50 actual=faba state=0100 spr=08 spw=09
+#    Time: 15896 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=15936000 cmd=001 depth=10 expected=de50 actual=faba state=1000 spr=08 spw=09
+#    Time: 15936 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=15946000 cmd=001 depth=9 expected=69e4 actual=d449 state=1000 spr=07 spw=08
+#    Time: 15946 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=16006000 cmd=001 depth=6 expected=b6c0 actual=faba state=1000 spr=04 spw=05
+#    Time: 16006 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=16036000 cmd=001 depth=3 expected=c03f actual=91ee state=1000 spr=01 spw=02
+#    Time: 16036 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=16086000 cmd=001 depth=3 expected=c03f actual=91ee state=1000 spr=01 spw=02
+#    Time: 16086 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=16226000 cmd=001 depth=8 expected=cb30 actual=b425 state=1000 spr=06 spw=07
+#    Time: 16226 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=16486000 cmd=001 depth=14 expected=258c actual=d7da state=1000 spr=0c spw=0d
+#    Time: 16486 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=16496000 cmd=010 depth=15 expected=258c actual=d7da state=0001 spr=0d spw=0e
+#    Time: 16496 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=16506000 cmd=001 depth=14 expected=258c actual=d7da state=0010 spr=0c spw=0d
+#    Time: 16506 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=17436000 cmd=001 depth=23 expected=97cd actual=1c41 state=1000 spr=15 spw=16
+#    Time: 17436 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=17446000 cmd=000 depth=23 expected=97cd actual=1c41 state=0100 spr=15 spw=16
+#    Time: 17446 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=18296000 cmd=001 depth=40 expected=fe80 actual=xxxx state=1000 spr=26 spw=27
+#    Time: 18296 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=18306000 cmd=000 depth=40 expected=fe80 actual=xxxx state=0100 spr=26 spw=27
+#    Time: 18306 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=18736000 cmd=001 depth=46 expected=911f actual=6e00 state=1000 spr=2c spw=2d
+#    Time: 18736 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=18976000 cmd=001 depth=43 expected=7599 actual=84cd state=0010 spr=29 spw=2a
+#    Time: 18976 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=19026000 cmd=001 depth=38 expected=c578 actual=fe80 state=1000 spr=24 spw=25
+#    Time: 19026 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=19036000 cmd=000 depth=38 expected=c578 actual=fe80 state=0100 spr=24 spw=25
+#    Time: 19036 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=19046000 cmd=000 depth=38 expected=c578 actual=fe80 state=0001 spr=24 spw=25
+#    Time: 19046 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=19056000 cmd=001 depth=37 expected=0bfe actual=fe80 state=0010 spr=23 spw=24
+#    Time: 19056 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=19456000 cmd=001 depth=41 expected=9d2d actual=4dff state=0010 spr=27 spw=28
+#    Time: 19456 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=20646000 cmd=001 depth=24 expected=8759 actual=bcdc state=1000 spr=16 spw=17
+#    Time: 20646 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=20686000 cmd=001 depth=24 expected=8759 actual=bcdc state=1000 spr=16 spw=17
+#    Time: 20686 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=20696000 cmd=010 depth=25 expected=8759 actual=bcdc state=0001 spr=17 spw=18
+#    Time: 20696 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=20736000 cmd=001 depth=25 expected=8759 actual=bcdc state=1000 spr=17 spw=18
+#    Time: 20736 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=20766000 cmd=001 depth=25 expected=8759 actual=bcdc state=0010 spr=17 spw=18
+#    Time: 20766 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=20776000 cmd=000 depth=25 expected=8759 actual=bcdc state=0100 spr=17 spw=18
+#    Time: 20776 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=20786000 cmd=010 depth=26 expected=8759 actual=bcdc state=0001 spr=18 spw=19
+#    Time: 20786 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=20796000 cmd=000 depth=26 expected=8759 actual=bcdc state=0001 spr=18 spw=19
+#    Time: 20796 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=21466000 cmd=001 depth=34 expected=76ef actual=c2cc state=1000 spr=20 spw=21
+#    Time: 21466 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=21476000 cmd=001 depth=33 expected=6ece actual=c2cc state=1000 spr=1f spw=20
+#    Time: 21476 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=21486000 cmd=010 depth=34 expected=6ece actual=c2cc state=0001 spr=20 spw=21
+#    Time: 21486 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=21496000 cmd=000 depth=34 expected=6ece actual=c2cc state=0001 spr=20 spw=21
+#    Time: 21496 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=21826000 cmd=001 depth=36 expected=0bfa actual=5150 state=1000 spr=22 spw=23
+#    Time: 21826 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=22676000 cmd=001 depth=38 expected=928e actual=ce52 state=1000 spr=24 spw=25
+#    Time: 22676 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=22696000 cmd=001 depth=38 expected=928e actual=ce52 state=0010 spr=24 spw=25
+#    Time: 22696 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=22706000 cmd=001 depth=37 expected=24cd actual=0750 state=1000 spr=23 spw=24
+#    Time: 22706 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=23206000 cmd=001 depth=39 expected=f7a0 actual=a33f state=1000 spr=25 spw=26
+#    Time: 23206 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=23216000 cmd=010 depth=40 expected=f7a0 actual=a33f state=0001 spr=26 spw=27
+#    Time: 23216 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=23226000 cmd=000 depth=40 expected=f7a0 actual=a33f state=0001 spr=26 spw=27
+#    Time: 23226 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=23236000 cmd=010 depth=41 expected=f7a0 actual=a33f state=0001 spr=27 spw=28
+#    Time: 23236 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=23246000 cmd=001 depth=40 expected=f7a0 actual=a33f state=0010 spr=26 spw=27
+#    Time: 23246 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=23396000 cmd=001 depth=39 expected=9a78 actual=a33f state=1000 spr=25 spw=26
+#    Time: 23396 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=23556000 cmd=001 depth=42 expected=d865 actual=279d state=1000 spr=28 spw=29
+#    Time: 23556 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=23736000 cmd=001 depth=40 expected=ae5b actual=279d state=1000 spr=26 spw=27
+#    Time: 23736 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=23746000 cmd=010 depth=41 expected=ae5b actual=279d state=0001 spr=27 spw=28
+#    Time: 23746 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=23836000 cmd=001 depth=42 expected=015f actual=279d state=1000 spr=28 spw=29
+#    Time: 23836 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=23846000 cmd=000 depth=42 expected=015f actual=279d state=0100 spr=28 spw=29
+#    Time: 23846 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=23856000 cmd=000 depth=42 expected=015f actual=279d state=0001 spr=28 spw=29
+#    Time: 23856 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=25226000 cmd=001 depth=61 expected=cf5d actual=xxxx state=1000 spr=3b spw=3c
+#    Time: 25226 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=25316000 cmd=001 depth=63 expected=7c0f actual=302d state=1000 spr=3d spw=3e
+#    Time: 25316 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=25326000 cmd=010 depth=64 expected=7c0f actual=302d state=0001 spr=3e spw=3f
+#    Time: 25326 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=25336000 cmd=000 depth=64 expected=7c0f actual=302d state=0001 spr=3e spw=3f
+#    Time: 25336 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=25366000 cmd=001 depth=63 expected=ea9b actual=302d state=1000 spr=3d spw=3e
+#    Time: 25366 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=25376000 cmd=001 depth=62 expected=7c0f actual=302d state=1000 spr=3c spw=3d
+#    Time: 25376 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=25456000 cmd=001 depth=60 expected=c0bc actual=xxxx state=1000 spr=3a spw=3b
+#    Time: 25456 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=25466000 cmd=000 depth=60 expected=c0bc actual=xxxx state=0100 spr=3a spw=3b
+#    Time: 25466 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=25716000 cmd=001 depth=63 expected=87a7 actual=9f4b state=1000 spr=3d spw=3e
+#    Time: 25716 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=25756000 cmd=001 depth=63 expected=f5b0 actual=9f4b state=1000 spr=3d spw=3e
+#    Time: 25756 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=25826000 cmd=001 depth=62 expected=7ff1 actual=9f4b state=1000 spr=3c spw=3d
+#    Time: 25826 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=26096000 cmd=001 depth=63 expected=ce9a actual=9421 state=1000 spr=3d spw=3e
+#    Time: 26096 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=26156000 cmd=001 depth=61 expected=9421 actual=995d state=1000 spr=3b spw=3c
+#    Time: 26156 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=26186000 cmd=001 depth=61 expected=9421 actual=995d state=0010 spr=3b spw=3c
+#    Time: 26186 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=26236000 cmd=001 depth=61 expected=9421 actual=995d state=1000 spr=3b spw=3c
+#    Time: 26236 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=26296000 cmd=001 depth=60 expected=85d6 actual=d229 state=1000 spr=3a spw=3b
+#    Time: 26296 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=26306000 cmd=001 depth=59 expected=995d actual=d229 state=1000 spr=39 spw=3a
+#    Time: 26306 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=26776000 cmd=001 depth=61 expected=9d16 actual=249f state=0010 spr=3b spw=3c
+#    Time: 26776 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=26916000 cmd=001 depth=63 expected=4a39 actual=249f state=1000 spr=3d spw=3e
+#    Time: 26916 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=26926000 cmd=000 depth=63 expected=4a39 actual=249f state=0100 spr=3d spw=3e
+#    Time: 26926 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=26946000 cmd=001 depth=63 expected=4a39 actual=249f state=0010 spr=3d spw=3e
+#    Time: 26946 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=26956000 cmd=010 depth=64 expected=4a39 actual=249f state=1000 spr=3e spw=3f
+#    Time: 26956 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27006000 cmd=001 depth=62 expected=653e actual=249f state=0010 spr=3c spw=3d
+#    Time: 27006 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27016000 cmd=000 depth=62 expected=653e actual=249f state=0100 spr=3c spw=3d
+#    Time: 27016 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27026000 cmd=000 depth=62 expected=653e actual=249f state=0001 spr=3c spw=3d
+#    Time: 27026 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27126000 cmd=001 depth=60 expected=c9f3 actual=0f9d state=1000 spr=3a spw=3b
+#    Time: 27126 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27136000 cmd=010 depth=61 expected=c9f3 actual=0f9d state=0001 spr=3b spw=3c
+#    Time: 27136 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27196000 cmd=001 depth=58 expected=d229 actual=0f9d state=1000 spr=38 spw=39
+#    Time: 27196 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27206000 cmd=010 depth=59 expected=d229 actual=0f9d state=0001 spr=39 spw=3a
+#    Time: 27206 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27216000 cmd=001 depth=58 expected=d229 actual=0f9d state=0010 spr=38 spw=39
+#    Time: 27216 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27346000 cmd=001 depth=57 expected=2cb8 actual=03c4 state=1000 spr=37 spw=38
+#    Time: 27346 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27356000 cmd=010 depth=58 expected=2cb8 actual=03c4 state=0001 spr=38 spw=39
+#    Time: 27356 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27366000 cmd=010 depth=59 expected=2cb8 actual=03c4 state=0001 spr=39 spw=3a
+#    Time: 27366 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27376000 cmd=001 depth=58 expected=2cb8 actual=03c4 state=0010 spr=38 spw=39
+#    Time: 27376 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27596000 cmd=001 depth=56 expected=83e2 actual=3e4d state=0010 spr=36 spw=37
+#    Time: 27596 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27606000 cmd=000 depth=56 expected=83e2 actual=3e4d state=0100 spr=36 spw=37
+#    Time: 27606 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27616000 cmd=010 depth=57 expected=83e2 actual=3e4d state=0001 spr=37 spw=38
+#    Time: 27616 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=27626000 cmd=010 depth=58 expected=83e2 actual=3e4d state=0001 spr=38 spw=39
+#    Time: 27626 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=29136000 cmd=001 depth=60 expected=0204 actual=f53c state=1000 spr=3a spw=3b
+#    Time: 29136 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=29376000 cmd=001 depth=58 expected=14b2 actual=a65b state=1000 spr=38 spw=39
+#    Time: 29376 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=29576000 cmd=001 depth=58 expected=00bf actual=a65b state=1000 spr=38 spw=39
+#    Time: 29576 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=29586000 cmd=001 depth=57 expected=6b5a actual=a65b state=1000 spr=37 spw=38
+#    Time: 29586 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=29946000 cmd=001 depth=62 expected=832f actual=ac65 state=1000 spr=3c spw=3d
+#    Time: 29946 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=29956000 cmd=000 depth=62 expected=832f actual=ac65 state=0100 spr=3c spw=3d
+#    Time: 29956 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=29966000 cmd=010 depth=63 expected=832f actual=ac65 state=0001 spr=3d spw=3e
+#    Time: 29966 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=29976000 cmd=001 depth=62 expected=832f actual=ac65 state=0010 spr=3c spw=3d
+#    Time: 29976 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=29986000 cmd=000 depth=62 expected=832f actual=ac65 state=0100 spr=3c spw=3d
+#    Time: 29986 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=30136000 cmd=001 depth=62 expected=d0b6 actual=ac65 state=1000 spr=3c spw=3d
+#    Time: 30136 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=30176000 cmd=001 depth=60 expected=b02c actual=ac65 state=1000 spr=3a spw=3b
+#    Time: 30176 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=30186000 cmd=000 depth=60 expected=b02c actual=ac65 state=0100 spr=3a spw=3b
+#    Time: 30186 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=30266000 cmd=001 depth=60 expected=b02c actual=ac65 state=1000 spr=3a spw=3b
+#    Time: 30266 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=30276000 cmd=010 depth=61 expected=b02c actual=ac65 state=0001 spr=3b spw=3c
+#    Time: 30276 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=30286000 cmd=010 depth=62 expected=b02c actual=ac65 state=0001 spr=3c spw=3d
+#    Time: 30286 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=30296000 cmd=001 depth=61 expected=b02c actual=ac65 state=0010 spr=3b spw=3c
+#    Time: 30296 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=30426000 cmd=001 depth=60 expected=b02c actual=ac65 state=1000 spr=3a spw=3b
+#    Time: 30426 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=30436000 cmd=000 depth=60 expected=b02c actual=ac65 state=0100 spr=3a spw=3b
+#    Time: 30436 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=30446000 cmd=001 depth=59 expected=4a40 actual=ac65 state=1000 spr=39 spw=3a
+#    Time: 30446 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=31106000 cmd=001 depth=63 expected=499c actual=9344 state=1000 spr=3d spw=3e
+#    Time: 31106 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=31156000 cmd=001 depth=62 expected=5c7f actual=7f28 state=1000 spr=3c spw=3d
+#    Time: 31156 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=31216000 cmd=001 depth=62 expected=5c7f actual=7f28 state=1000 spr=3c spw=3d
+#    Time: 31216 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# ** Error: Random legal commands t=31226000 cmd=001 depth=61 expected=9344 actual=499c state=1000 spr=3b spw=3c
+#    Time: 31226 ns  Scope: stack_tb.check_top File: stack_tb.sv Line: 42
+# SUMMARY seed=506 checks=3108 errors=142 functional_coverage=100.00%
+# TEST FAIL
+# ** Note: $finish    : stack_tb.sv(114)
+#    Time: 31246 ns  Iteration: 0  Instance: /stack_tb
+# 1
+# Break in Module stack_tb at stack_tb.sv line 114
+coverage report -details
+# Coverage Report by instance with details
+# 
+# =================================================================================
+# === Instance: /stack_tb/dut/umem
+# === Design Unit: work.mem2
+# =================================================================================
+# Branch Coverage:
+#     Enabled Coverage              Bins      Hits    Misses  Coverage
+#     ----------------              ----      ----    ------  --------
+#     Branches                         4         4         0   100.00%
+# 
+# ================================Branch Details================================
+# 
+# Branch Coverage for instance /stack_tb/dut/umem
+# 
+#     Line         Item                      Count     Source 
+#     ----         ----                      -----     ------ 
+#   File ../rtl/mem2.v
+# ------------------------------------IF Branch------------------------------------
+#     15                                      2653     Count coming in to IF
+#     15              1                        626     
+#                                             2027     All False Count
+# Branch totals: 2 hits of 2 branches = 100.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     18                                      2653     Count coming in to IF
+#     18              1                        929     
+#                                             1724     All False Count
+# Branch totals: 2 hits of 2 branches = 100.00%
+# 
+# 
+# Statement Coverage:
+#     Enabled Coverage              Bins      Hits    Misses  Coverage
+#     ----------------              ----      ----    ------  --------
+#     Statements                       4         4         0   100.00%
+# 
+# ================================Statement Details================================
+# 
+# Statement Coverage for instance /stack_tb/dut/umem --
+# 
+#     Line         Item                      Count     Source 
+#     ----         ----                      -----     ------ 
+#   File ../rtl/mem2.v
+#     14              1                       2653     
+#     16              1                        626     
+#     19              1                        929     
+#     21              1                       2653     
+# Toggle Coverage:
+#     Enabled Coverage              Bins      Hits    Misses  Coverage
+#     ----------------              ----      ----    ------  --------
+#     Toggles                        118       118         0   100.00%
+# 
+# ================================Toggle Details================================
+# 
+# Toggle Coverage for instance /stack_tb/dut/umem --
+# 
+#                                               Node      1H->0L      0L->1H  "Coverage"
+#                                               ---------------------------------------
+# 
+# Total Node Count     =         59 
+# Toggled Node Count   =         59 
+# Untoggled Node Count =          0 
+# 
+# Toggle Coverage      =     100.00% (118 of 118 bins)
+# 
+# =================================================================================
+# === Instance: /stack_tb/dut
+# === Design Unit: work.stack2
+# =================================================================================
+# Branch Coverage:
+#     Enabled Coverage              Bins      Hits    Misses  Coverage
+#     ----------------              ----      ----    ------  --------
+#     Branches                        42        42         0   100.00%
+# 
+# ================================Branch Details================================
+# 
+# Branch Coverage for instance /stack_tb/dut
+# 
+#     Line         Item                      Count     Source 
+#     ----         ----                      -----     ------ 
+#   File ../rtl/stack2.sv
+# ------------------------------------IF Branch------------------------------------
+#     77                                      2595     Count coming in to IF
+#     77              1                         16     
+#     78              1                       2579     
+# Branch totals: 2 hits of 2 branches = 100.00%
+# 
+# ------------------------------------CASE Branch------------------------------------
+#     81                                      4487     Count coming in to CASE
+#     83              1                        595     
+#     84              1                        770     
+#     85              1                        593     
+#     87              1                        648     
+#     88              1                        109     
+#     89              1                        387     
+#     91              1                         78     
+#     92              1                        106     
+#     93              1                        553     
+#     95              1                        272     
+#     96              1                        242     
+#     97              1                        132     
+#     99              1                          2     
+# Branch totals: 13 hits of 13 branches = 100.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     111                                     2863     Count coming in to IF
+#     111             1                         16     
+#     114             1                       1905     
+#                                              942     All False Count
+# Branch totals: 3 hits of 3 branches = 100.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     116                                     1905     Count coming in to IF
+#     116             1                       1311     
+#     117             1                        594     
+# Branch totals: 2 hits of 2 branches = 100.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     117                                      594     Count coming in to IF
+#     117             2                         91     
+#     118             1                        503     
+# Branch totals: 2 hits of 2 branches = 100.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     126                                     2792     Count coming in to IF
+#     126             1                         16     
+#     129             1                       2041     
+#                                              735     All False Count
+# Branch totals: 3 hits of 3 branches = 100.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     131                                     2041     Count coming in to IF
+#     131             1                        921     
+#     132             1                       1120     
+# Branch totals: 2 hits of 2 branches = 100.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     132                                     1120     Count coming in to IF
+#     132             2                        989     
+#     133             1                        131     
+# Branch totals: 2 hits of 2 branches = 100.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     140                                     2486     Count coming in to IF
+#     140             1                         16     
+#     143             1                       1382     
+#                                             1088     All False Count
+# Branch totals: 3 hits of 3 branches = 100.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     145                                     1382     Count coming in to IF
+#     145             1                        973     
+#     146             1                        409     
+# Branch totals: 2 hits of 2 branches = 100.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     151                                     2664     Count coming in to IF
+#     151             1                         16     
+#     154             1                       2648     
+# Branch totals: 2 hits of 2 branches = 100.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     155                                     2648     Count coming in to IF
+#     155             1                        929     
+#                                             1719     All False Count
+# Branch totals: 2 hits of 2 branches = 100.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     159                                     2648     Count coming in to IF
+#     159             1                        995     
+#                                             1653     All False Count
+# Branch totals: 2 hits of 2 branches = 100.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     166                                     3355     Count coming in to IF
+#     166             1                       1640     
+#     166             2                       1715     
+# Branch totals: 2 hits of 2 branches = 100.00%
+# 
+# 
+# Condition Coverage:
+#     Enabled Coverage              Bins   Covered    Misses  Coverage
+#     ----------------              ----      ----    ------  --------
+#     Conditions                       7         7         0   100.00%
+# 
+# ================================Condition Details================================
+# 
+# Condition Coverage for instance /stack_tb/dut --
+# 
+#   File ../rtl/stack2.sv
+# ----------------Focused Condition View-------------------
+# Line       114 Item    1  (cmd[2] | cmd[0])
+# Condition totals: 2 of 2 input terms covered = 100.00%
+# 
+# ----------------Focused Condition View-------------------
+# Line       129 Item    1  ((cmd[0] | cmd[1]) | state[3])
+# Condition totals: 3 of 3 input terms covered = 100.00%
+# 
+# ----------------Focused Condition View-------------------
+# Line       143 Item    1  (cmd[1] | state[2])
+# Condition totals: 2 of 2 input terms covered = 100.00%
+# 
+# 
+# Expression Coverage:
+#     Enabled Coverage              Bins   Covered    Misses  Coverage
+#     ----------------              ----      ----    ------  --------
+#     Expressions                      2         2         0   100.00%
+# 
+# ================================Expression Details================================
+# 
+# Expression Coverage for instance /stack_tb/dut --
+# 
+#   File ../rtl/stack2.sv
+# ----------------Focused Expression View-----------------
+# Line       176 Item    1  (cmd[1] & state[0])
+# Expression totals: 2 of 2 input terms covered = 100.00%
+# 
+# 
+# Statement Coverage:
+#     Enabled Coverage              Bins      Hits    Misses  Coverage
+#     ----------------              ----      ----    ------  --------
+#     Statements                      38        38         0   100.00%
+# 
+# ================================Statement Details================================
+# 
+# Statement Coverage for instance /stack_tb/dut --
+# 
+#     Line         Item                      Count     Source 
+#     ----         ----                      -----     ------ 
+#   File ../rtl/stack2.sv
+#     76              1                       2595     
+#     77              1                         16     
+#     78              1                       2579     
+#     80              1                       4487     
+#     83              1                        595     
+#     84              1                        770     
+#     85              1                        593     
+#     87              1                        648     
+#     88              1                        109     
+#     89              1                        387     
+#     91              1                         78     
+#     92              1                        106     
+#     93              1                        553     
+#     95              1                        272     
+#     96              1                        242     
+#     97              1                        132     
+#     99              1                          2     
+#     110             1                       2863     
+#     112             1                         16     
+#     115             1                       1905     
+#     125             1                       2792     
+#     127             1                         16     
+#     130             1                       2041     
+#     139             1                       2486     
+#     141             1                         16     
+#     144             1                       1382     
+#     150             1                       2664     
+#     152             1                         16     
+#     153             1                         16     
+#     156             1                        929     
+#     157             1                        929     
+#     160             1                        995     
+#     161             1                        995     
+#     165             1                       3356     
+#     166             1                       3356     
+#     174             1                       2622     
+#     175             1                       1424     
+#     176             1                       2622     
+# Toggle Coverage:
+#     Enabled Coverage              Bins      Hits    Misses  Coverage
+#     ----------------              ----      ----    ------  --------
+#     Toggles                        238       234         4    98.31%
+# 
+# ================================Toggle Details================================
+# 
+# Toggle Coverage for instance /stack_tb/dut --
+# 
+#                                               Node      1H->0L      0L->1H  "Coverage"
+#                                               ---------------------------------------
+#                                           spw[6-7]           0           0        0.00 
+# 
+# Total Node Count     =        119 
+# Toggled Node Count   =        117 
+# Untoggled Node Count =          2 
+# 
+# Toggle Coverage      =      98.31% (234 of 238 bins)
+# 
+# =================================================================================
+# === Instance: /stack_tb
+# === Design Unit: work.stack_tb
+# =================================================================================
+# Branch Coverage:
+#     Enabled Coverage              Bins      Hits    Misses  Coverage
+#     ----------------              ----      ----    ------  --------
+#     Branches                        25        18         7    72.00%
+# 
+# ================================Branch Details================================
+# 
+# Branch Coverage for instance /stack_tb
+# 
+#     Line         Item                      Count     Source 
+#     ----         ----                      -----     ------ 
+#   File stack_tb.sv
+# ------------------------------------IF Branch------------------------------------
+#     40                                      3108     Count coming in to IF
+#     40              1                        142     
+#                                             2966     All False Count
+# Branch totals: 2 hits of 2 branches = 100.00%
+# 
+# ------------------------------------CASE Branch------------------------------------
+#     60                                      3100     Count coming in to CASE
+#     61              1                        840     
+#     62              1                        336     
+#     63              1                        355     
+#     67              1                        640     
+#     71              1                        594     
+#     75              1                        335     
+#     79              1                    ***0***     
+# Branch totals: 6 hits of 7 branches = 85.71%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     64                                       355     Count coming in to IF
+#     64              1                    ***0***     
+#                                              355     All False Count
+# Branch totals: 1 hit of 2 branches = 50.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     68                                       640     Count coming in to IF
+#     68              1                    ***0***     
+#                                              640     All False Count
+# Branch totals: 1 hit of 2 branches = 50.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     72                                       594     Count coming in to IF
+#     72              1                    ***0***     
+#                                              594     All False Count
+# Branch totals: 1 hit of 2 branches = 50.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     76                                       335     Count coming in to IF
+#     76              1                    ***0***     
+#                                              335     All False Count
+# Branch totals: 1 hit of 2 branches = 50.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     87                                         1     Count coming in to IF
+#     87              1                          1     
+#                                          ***0***     All False Count
+# Branch totals: 1 hit of 2 branches = 50.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     108                                     2000     Count coming in to IF
+#     108             1                          6     
+#                                             1994     All False Count
+# Branch totals: 2 hits of 2 branches = 100.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     109                                     2000     Count coming in to IF
+#     109             1                         10     
+#                                             1990     All False Count
+# Branch totals: 2 hits of 2 branches = 100.00%
+# 
+# ------------------------------------IF Branch------------------------------------
+#     113                                        1     Count coming in to IF
+#     113             1                    ***0***     
+#     113             2                          1     
+# Branch totals: 1 hit of 2 branches = 50.00%
+# 
+# 
+# Condition Coverage:
+#     Enabled Coverage              Bins   Covered    Misses  Coverage
+#     ----------------              ----      ----    ------  --------
+#     Conditions                      12         7         5    58.33%
+# 
+# ================================Condition Details================================
+# 
+# Condition Coverage for instance /stack_tb --
+# 
+#   File stack_tb.sv
+# ----------------Focused Condition View-------------------
+# Line       40 Item    1  (s0 !== model[0])
+# Condition totals: 1 of 1 input term covered = 100.00%
+# 
+# ----------------Focused Condition View-------------------
+# Line       64 Item    1  (size(model) >= 64)
+# Condition totals: 0 of 1 input term covered = 0.00%
+# 
+#            Input Term   Covered  Reason for no coverage   Hint
+#           -----------  --------  -----------------------  --------------
+#   (size(model) >= 64)         N  '_1' not hit             Hit '_1'
+# 
+#      Rows:       Hits  FEC Target             Non-masking condition(s)      
+#  ---------  ---------  --------------------   -------------------------     
+#   Row   1:          1  (size(model) >= 64)_0  -                             
+#   Row   2:    ***0***  (size(model) >= 64)_1  -                             
+# 
+# ----------------Focused Condition View-------------------
+# Line       68 Item    1  (size(model) >= 64)
+# Condition totals: 0 of 1 input term covered = 0.00%
+# 
+#            Input Term   Covered  Reason for no coverage   Hint
+#           -----------  --------  -----------------------  --------------
+#   (size(model) >= 64)         N  '_1' not hit             Hit '_1'
+# 
+#      Rows:       Hits  FEC Target             Non-masking condition(s)      
+#  ---------  ---------  --------------------   -------------------------     
+#   Row   1:          1  (size(model) >= 64)_0  -                             
+#   Row   2:    ***0***  (size(model) >= 64)_1  -                             
+# 
+# ----------------Focused Condition View-------------------
+# Line       72 Item    1  (size(model) < 2)
+# Condition totals: 0 of 1 input term covered = 0.00%
+# 
+#          Input Term   Covered  Reason for no coverage   Hint
+#         -----------  --------  -----------------------  --------------
+#   (size(model) < 2)         N  '_1' not hit             Hit '_1'
+# 
+#      Rows:       Hits  FEC Target            Non-masking condition(s)      
+#  ---------  ---------  --------------------  -------------------------     
+#   Row   1:          1  (size(model) < 2)_0   -                             
+#   Row   2:    ***0***  (size(model) < 2)_1   -                             
+# 
+# ----------------Focused Condition View-------------------
+# Line       76 Item    1  (size(model) < 2)
+# Condition totals: 0 of 1 input term covered = 0.00%
+# 
+#          Input Term   Covered  Reason for no coverage   Hint
+#         -----------  --------  -----------------------  --------------
+#   (size(model) < 2)         N  '_1' not hit             Hit '_1'
+# 
+#      Rows:       Hits  FEC Target            Non-masking condition(s)      
+#  ---------  ---------  --------------------  -------------------------     
+#   Row   1:          1  (size(model) < 2)_0   -                             
+#   Row   2:    ***0***  (size(model) < 2)_1   -                             
+# 
+# ----------------Focused Condition View-------------------
+# Line       108 Item    1  ((size(model) == 1) && ((op == 1) || (op == 5)))
+# Condition totals: 3 of 3 input terms covered = 100.00%
+# 
+# ----------------Focused Condition View-------------------
+# Line       109 Item    1  ((size(model) == 64) && ((op == 2) || (op == 6)))
+# Condition totals: 3 of 3 input terms covered = 100.00%
+# 
+# ----------------Focused Condition View-------------------
+# Line       113 Item    1  (errors == 0)
+# Condition totals: 0 of 1 input term covered = 0.00%
+# 
+#      Input Term   Covered  Reason for no coverage   Hint
+#     -----------  --------  -----------------------  --------------
+#   (errors == 0)         N  '_1' not hit             Hit '_1'
+# 
+#      Rows:       Hits  FEC Target            Non-masking condition(s)      
+#  ---------  ---------  --------------------  -------------------------     
+#   Row   1:          1  (errors == 0)_0       -                             
+#   Row   2:    ***0***  (errors == 0)_1       -                             
+# 
+# 
+# 
+# Covergroup Coverage:
+#     Covergroups                      1        na        na   100.00%
+#         Coverpoints/Crosses          6        na        na        na
+#             Covergroup Bins         64        64         0   100.00%
+# ----------------------------------------------------------------------------------------------------------
+# Covergroup                                             Metric       Goal       Bins    Status               
+#                                                                                                          
+# ----------------------------------------------------------------------------------------------------------
+#  TYPE /stack_tb/stack_cg                              100.00%        100          -    Covered              
+#     covered/total bins:                                    64         64          -                      
+#     missing/total bins:                                     0         64          -                      
+#     % Hit:                                            100.00%        100          -                      
+#     Coverpoint command_cp                             100.00%        100          -    Covered              
+#         covered/total bins:                                 6          6          -                      
+#         missing/total bins:                                 0          6          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Coverpoint state_cp                               100.00%        100          -    Covered              
+#         covered/total bins:                                 4          4          -                      
+#         missing/total bins:                                 0          4          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Coverpoint class_cp                               100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Coverpoint depth_cp                               100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Coverpoint pairs                                  100.00%        100          -    Covered              
+#         covered/total bins:                                36         36          -                      
+#         missing/total bins:                                 0         36          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Cross state_class                                 100.00%        100          -    Covered              
+#         covered/total bins:                                12         12          -                      
+#         missing/total bins:                                 0         12          -                      
+#         % Hit:                                        100.00%        100          -                      
+#  Covergroup instance \/stack_tb/cov                   100.00%        100          -    Covered              
+#     covered/total bins:                                    64         64          -                      
+#     missing/total bins:                                     0         64          -                      
+#     % Hit:                                            100.00%        100          -                      
+#     Coverpoint command_cp                             100.00%        100          -    Covered              
+#         covered/total bins:                                 6          6          -                      
+#         missing/total bins:                                 0          6          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         illegal_bin unsupported                             0                     -    ZERO                 
+#         bin nop                                           840          1          -    Covered              
+#         bin drop                                          594          1          -    Covered              
+#         bin dup                                           355          1          -    Covered              
+#         bin up                                            336          1          -    Covered              
+#         bin drop_up                                       335          1          -    Covered              
+#         bin dup_up                                        640          1          -    Covered              
+#     Coverpoint state_cp                               100.00%        100          -    Covered              
+#         covered/total bins:                                 4          4          -                      
+#         missing/total bins:                                 0          4          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin a                                            1550          1          -    Covered              
+#         bin b                                             593          1          -    Covered              
+#         bin c                                             515          1          -    Covered              
+#         bin d                                             442          1          -    Covered              
+#     Coverpoint class_cp                               100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin hold_op                                      1176          1          -    Covered              
+#         bin pop_op                                        929          1          -    Covered              
+#         bin push_op                                       995          1          -    Covered              
+#     Coverpoint depth_cp                               100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin shallow_depth                                1150          1          -    Covered              
+#         bin mid_depth                                     319          1          -    Covered              
+#         bin deep_depth                                   1631          1          -    Covered              
+#     Coverpoint pairs                                  100.00%        100          -    Covered              
+#         covered/total bins:                                36         36          -                      
+#         missing/total bins:                                 0         36          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin legal_pairs[6=>6]                              81          1          -    Covered              
+#         bin legal_pairs[6=>5]                              57          1          -    Covered              
+#         bin legal_pairs[6=>4]                              57          1          -    Covered              
+#         bin legal_pairs[6=>2]                              74          1          -    Covered              
+#         bin legal_pairs[6=>1]                             316          1          -    Covered              
+#         bin legal_pairs[6=>0]                              55          1          -    Covered              
+#         bin legal_pairs[5=>6]                              63          1          -    Covered              
+#         bin legal_pairs[5=>5]                              50          1          -    Covered              
+#         bin legal_pairs[5=>4]                              66          1          -    Covered              
+#         bin legal_pairs[5=>2]                              50          1          -    Covered              
+#         bin legal_pairs[5=>1]                              52          1          -    Covered              
+#         bin legal_pairs[5=>0]                              54          1          -    Covered              
+#         bin legal_pairs[4=>6]                              56          1          -    Covered              
+#         bin legal_pairs[4=>5]                              59          1          -    Covered              
+#         bin legal_pairs[4=>4]                              58          1          -    Covered              
+#         bin legal_pairs[4=>2]                              61          1          -    Covered              
+#         bin legal_pairs[4=>1]                              55          1          -    Covered              
+#         bin legal_pairs[4=>0]                              47          1          -    Covered              
+#         bin legal_pairs[2=>6]                              69          1          -    Covered              
+#         bin legal_pairs[2=>5]                              55          1          -    Covered              
+#         bin legal_pairs[2=>4]                              53          1          -    Covered              
+#         bin legal_pairs[2=>2]                              56          1          -    Covered              
+#         bin legal_pairs[2=>1]                              62          1          -    Covered              
+#         bin legal_pairs[2=>0]                              59          1          -    Covered              
+#         bin legal_pairs[1=>6]                              53          1          -    Covered              
+#         bin legal_pairs[1=>5]                              58          1          -    Covered              
+#         bin legal_pairs[1=>4]                              55          1          -    Covered              
+#         bin legal_pairs[1=>2]                              53          1          -    Covered              
+#         bin legal_pairs[1=>1]                              58          1          -    Covered              
+#         bin legal_pairs[1=>0]                             317          1          -    Covered              
+#         bin legal_pairs[0=>6]                             318          1          -    Covered              
+#         bin legal_pairs[0=>5]                              56          1          -    Covered              
+#         bin legal_pairs[0=>4]                              47          1          -    Covered              
+#         bin legal_pairs[0=>2]                              61          1          -    Covered              
+#         bin legal_pairs[0=>1]                              51          1          -    Covered              
+#         bin legal_pairs[0=>0]                             307          1          -    Covered              
+#     Cross state_class                                 100.00%        100          -    Covered              
+#         covered/total bins:                                12         12          -                      
+#         missing/total bins:                                 0         12          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         Auto, Default and User Defined Bins:
+#             bin <d,push_op>                               154          1          -    Covered              
+#             bin <c,push_op>                               106          1          -    Covered              
+#             bin <b,push_op>                               109          1          -    Covered              
+#             bin <a,push_op>                               626          1          -    Covered              
+#             bin <d,pop_op>                                157          1          -    Covered              
+#             bin <c,pop_op>                                 78          1          -    Covered              
+#             bin <b,pop_op>                                 99          1          -    Covered              
+#             bin <a,pop_op>                                595          1          -    Covered              
+#             bin <d,hold_op>                               131          1          -    Covered              
+#             bin <c,hold_op>                               331          1          -    Covered              
+#             bin <b,hold_op>                               385          1          -    Covered              
+#             bin <a,hold_op>                               329          1          -    Covered              
+# Statement Coverage:
+#     Enabled Coverage              Bins      Hits    Misses  Coverage
+#     ----------------              ----      ----    ------  --------
+#     Statements                     106       100         6    94.33%
+# 
+# ================================Statement Details================================
+# 
+# Statement Coverage for instance /stack_tb --
+# 
+#     Line         Item                      Count     Source 
+#     ----         ----                      -----     ------ 
+#   File stack_tb.sv
+#     10              1                       6250     
+#     10              2                       6249     
+#     36              1                          1     
+#     39              1                       3108     
+#     41              1                        142     
+#     42              1                        142     
+#     47              1                          8     
+#     47              2                          8     
+#     47              3                          8     
+#     47              4                          8     
+#     48              1                          8     
+#     48              2                          8     
+#     49              1                         16     
+#     49              2                         16     
+#     50              1                          8     
+#     50              2                          8     
+#     51              1                          8     
+#     51              2                          8     
+#     56              1                       3100     
+#     56              2                       3100     
+#     56              3                       3100     
+#     57              1                       3100     
+#     58              1                       3100     
+#     59              1                       3100     
+#     62              1                        336     
+#     64              1                    ***0***     
+#     65              1                        355     
+#     68              1                    ***0***     
+#     69              1                        640     
+#     72              1                    ***0***     
+#     73              1                        594     
+#     76              1                    ***0***     
+#     77              1                        335     
+#     77              2                        335     
+#     79              1                    ***0***     
+#     81              1                       3100     
+#     81              2                       3100     
+#     88              1                          1     
+#     88              2                          1     
+#     89              1                          1     
+#     89              2                          1     
+#     90              1                          1     
+#     90              2                          1     
+#     90              3                          1     
+#     90              4                          1     
+#     91              1                          1     
+#     91              2                          1     
+#     91              3                          1     
+#     91              4                          1     
+#     92              1                          1     
+#     92              2                          1     
+#     93              1                          1     
+#     93              2                         12     
+#     93              3                         12     
+#     94              1                         12     
+#     94              2                         12     
+#     95              1                          1     
+#     95              2                          1     
+#     96              1                          1     
+#     96              2                          1     
+#     97              1                          1     
+#     97              2                          8     
+#     97              3                          8     
+#     98              1                          1     
+#     98              2                          1     
+#     98              3                          1     
+#     98              4                          1     
+#     99              1                          1     
+#     99              2                          1     
+#     99              3                          1     
+#     99              4                          1     
+#     99              5                          1     
+#     100             1                          1     
+#     100             2                          1     
+#     101             1                        260     
+#     101             2                        260     
+#     101             3                        260     
+#     101             4                        260     
+#     101             5                        260     
+#     102             1                          1     
+#     102             2                          1     
+#     102             3                          1     
+#     102             4                          1     
+#     102             5                          1     
+#     103             1                          1     
+#     103             2                          1     
+#     103             3                          1     
+#     103             4                          1     
+#     103             5                          1     
+#     104             1                          1     
+#     104             2                          1     
+#     104             3                          1     
+#     104             4                          1     
+#     104             5                          1     
+#     104             6                          1     
+#     105             1                          1     
+#     106             1                       2000     
+#     107             1                       2000     
+#     107             2                       2000     
+#     108             1                          6     
+#     109             1                         10     
+#     110             1                       2000     
+#     112             1                          1     
+#     113             1                    ***0***     
+#     113             2                          1     
+#     114             1                          1     
+# Toggle Coverage:
+#     Enabled Coverage              Bins      Hits    Misses  Coverage
+#     ----------------              ----      ----    ------  --------
+#     Toggles                        432       179       253    41.43%
+# 
+# ================================Toggle Details================================
+# 
+# Toggle Coverage for instance /stack_tb --
+# 
+#                                               Node      1H->0L      0L->1H  "Coverage"
+#                                               ---------------------------------------
+#                                         checks[11]           0           1       50.00 
+#                                      checks[12-31]           0           0        0.00 
+#                                          errors[7]           0           1       50.00 
+#                                       errors[8-31]           0           0        0.00 
+#                                    random_dummy[0]           0           0        0.00 
+#                                  random_dummy[1-2]           0           1       50.00 
+#                                    random_dummy[3]           0           0        0.00 
+#                                  random_dummy[4-7]           0           1       50.00 
+#                                 random_dummy[8-10]           0           0        0.00 
+#                                random_dummy[11-14]           0           1       50.00 
+#                                   random_dummy[15]           0           0        0.00 
+#                                random_dummy[16-17]           0           1       50.00 
+#                                   random_dummy[18]           0           0        0.00 
+#                                random_dummy[19-20]           0           1       50.00 
+#                                   random_dummy[21]           0           0        0.00 
+#                                random_dummy[22-26]           0           1       50.00 
+#                                   random_dummy[27]           0           0        0.00 
+#                                   random_dummy[28]           0           1       50.00 
+#                                   random_dummy[29]           0           0        0.00 
+#                                random_dummy[30-31]           0           1       50.00 
+#                                         seed[0-31]           0           0        0.00 
+#                                       seed_init[0]           0           0        0.00 
+#                                       seed_init[1]           0           1       50.00 
+#                                       seed_init[2]           0           0        0.00 
+#                                     seed_init[3-8]           0           1       50.00 
+#                                    seed_init[9-31]           0           0        0.00 
+# 
+# Total Node Count     =        216 
+# Toggled Node Count   =         74 
+# Untoggled Node Count =        142 
+# 
+# Toggle Coverage      =      41.43% (179 of 432 bins)
+# 
+# COVERGROUP COVERAGE:
+# ----------------------------------------------------------------------------------------------------------
+# Covergroup                                             Metric       Goal       Bins    Status               
+#                                                                                                          
+# ----------------------------------------------------------------------------------------------------------
+#  TYPE /stack_tb/stack_cg                              100.00%        100          -    Covered              
+#     covered/total bins:                                    64         64          -                      
+#     missing/total bins:                                     0         64          -                      
+#     % Hit:                                            100.00%        100          -                      
+#     Coverpoint command_cp                             100.00%        100          -    Covered              
+#         covered/total bins:                                 6          6          -                      
+#         missing/total bins:                                 0          6          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Coverpoint state_cp                               100.00%        100          -    Covered              
+#         covered/total bins:                                 4          4          -                      
+#         missing/total bins:                                 0          4          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Coverpoint class_cp                               100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Coverpoint depth_cp                               100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Coverpoint pairs                                  100.00%        100          -    Covered              
+#         covered/total bins:                                36         36          -                      
+#         missing/total bins:                                 0         36          -                      
+#         % Hit:                                        100.00%        100          -                      
+#     Cross state_class                                 100.00%        100          -    Covered              
+#         covered/total bins:                                12         12          -                      
+#         missing/total bins:                                 0         12          -                      
+#         % Hit:                                        100.00%        100          -                      
+#  Covergroup instance \/stack_tb/cov                   100.00%        100          -    Covered              
+#     covered/total bins:                                    64         64          -                      
+#     missing/total bins:                                     0         64          -                      
+#     % Hit:                                            100.00%        100          -                      
+#     Coverpoint command_cp                             100.00%        100          -    Covered              
+#         covered/total bins:                                 6          6          -                      
+#         missing/total bins:                                 0          6          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         illegal_bin unsupported                             0                     -    ZERO                 
+#         bin nop                                           840          1          -    Covered              
+#         bin drop                                          594          1          -    Covered              
+#         bin dup                                           355          1          -    Covered              
+#         bin up                                            336          1          -    Covered              
+#         bin drop_up                                       335          1          -    Covered              
+#         bin dup_up                                        640          1          -    Covered              
+#     Coverpoint state_cp                               100.00%        100          -    Covered              
+#         covered/total bins:                                 4          4          -                      
+#         missing/total bins:                                 0          4          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin a                                            1550          1          -    Covered              
+#         bin b                                             593          1          -    Covered              
+#         bin c                                             515          1          -    Covered              
+#         bin d                                             442          1          -    Covered              
+#     Coverpoint class_cp                               100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin hold_op                                      1176          1          -    Covered              
+#         bin pop_op                                        929          1          -    Covered              
+#         bin push_op                                       995          1          -    Covered              
+#     Coverpoint depth_cp                               100.00%        100          -    Covered              
+#         covered/total bins:                                 3          3          -                      
+#         missing/total bins:                                 0          3          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin shallow_depth                                1150          1          -    Covered              
+#         bin mid_depth                                     319          1          -    Covered              
+#         bin deep_depth                                   1631          1          -    Covered              
+#     Coverpoint pairs                                  100.00%        100          -    Covered              
+#         covered/total bins:                                36         36          -                      
+#         missing/total bins:                                 0         36          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         bin legal_pairs[6=>6]                              81          1          -    Covered              
+#         bin legal_pairs[6=>5]                              57          1          -    Covered              
+#         bin legal_pairs[6=>4]                              57          1          -    Covered              
+#         bin legal_pairs[6=>2]                              74          1          -    Covered              
+#         bin legal_pairs[6=>1]                             316          1          -    Covered              
+#         bin legal_pairs[6=>0]                              55          1          -    Covered              
+#         bin legal_pairs[5=>6]                              63          1          -    Covered              
+#         bin legal_pairs[5=>5]                              50          1          -    Covered              
+#         bin legal_pairs[5=>4]                              66          1          -    Covered              
+#         bin legal_pairs[5=>2]                              50          1          -    Covered              
+#         bin legal_pairs[5=>1]                              52          1          -    Covered              
+#         bin legal_pairs[5=>0]                              54          1          -    Covered              
+#         bin legal_pairs[4=>6]                              56          1          -    Covered              
+#         bin legal_pairs[4=>5]                              59          1          -    Covered              
+#         bin legal_pairs[4=>4]                              58          1          -    Covered              
+#         bin legal_pairs[4=>2]                              61          1          -    Covered              
+#         bin legal_pairs[4=>1]                              55          1          -    Covered              
+#         bin legal_pairs[4=>0]                              47          1          -    Covered              
+#         bin legal_pairs[2=>6]                              69          1          -    Covered              
+#         bin legal_pairs[2=>5]                              55          1          -    Covered              
+#         bin legal_pairs[2=>4]                              53          1          -    Covered              
+#         bin legal_pairs[2=>2]                              56          1          -    Covered              
+#         bin legal_pairs[2=>1]                              62          1          -    Covered              
+#         bin legal_pairs[2=>0]                              59          1          -    Covered              
+#         bin legal_pairs[1=>6]                              53          1          -    Covered              
+#         bin legal_pairs[1=>5]                              58          1          -    Covered              
+#         bin legal_pairs[1=>4]                              55          1          -    Covered              
+#         bin legal_pairs[1=>2]                              53          1          -    Covered              
+#         bin legal_pairs[1=>1]                              58          1          -    Covered              
+#         bin legal_pairs[1=>0]                             317          1          -    Covered              
+#         bin legal_pairs[0=>6]                             318          1          -    Covered              
+#         bin legal_pairs[0=>5]                              56          1          -    Covered              
+#         bin legal_pairs[0=>4]                              47          1          -    Covered              
+#         bin legal_pairs[0=>2]                              61          1          -    Covered              
+#         bin legal_pairs[0=>1]                              51          1          -    Covered              
+#         bin legal_pairs[0=>0]                             307          1          -    Covered              
+#     Cross state_class                                 100.00%        100          -    Covered              
+#         covered/total bins:                                12         12          -                      
+#         missing/total bins:                                 0         12          -                      
+#         % Hit:                                        100.00%        100          -                      
+#         Auto, Default and User Defined Bins:
+#             bin <d,push_op>                               154          1          -    Covered              
+#             bin <c,push_op>                               106          1          -    Covered              
+#             bin <b,push_op>                               109          1          -    Covered              
+#             bin <a,push_op>                               626          1          -    Covered              
+#             bin <d,pop_op>                                157          1          -    Covered              
+#             bin <c,pop_op>                                 78          1          -    Covered              
+#             bin <b,pop_op>                                 99          1          -    Covered              
+#             bin <a,pop_op>                                595          1          -    Covered              
+#             bin <d,hold_op>                               131          1          -    Covered              
+#             bin <c,hold_op>                               331          1          -    Covered              
+#             bin <b,hold_op>                               385          1          -    Covered              
+#             bin <a,hold_op>                               329          1          -    Covered              
+# 
+# TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+# 
+# Total Coverage By Instance (filtered view): 87.84%
+# 
+# 
+coverage report -details -output ../reports/simulation/coverage.txt
+coverage save ../reports/simulation/stack.ucdb
+wave zoom range 500ns 600ns
+# {500 ns} {600 ns}
+# Saving coverage database on exit...
+# End time: 16:19:23 on Dec 07,2026, Elapsed time: 0:16:19
+# Errors: 142, Warnings: 1

@@ -1,0 +1,43 @@
+# QuestaSim-64 vmap 2024.2 Lib Mapping Utility 2024.05 May 20 2024
+# vmap work work 
+# Modifying modelsim.ini
+# QuestaSim-64 vlog 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 23:25:25 on Dec 09,2026
+# vlog -reportprogress 300 "+cover=bcesft" ../rtl_corrected/mem2.v 
+# -- Compiling module mem2
+# 
+# Top level modules:
+# 	mem2
+# End time: 23:25:25 on Dec 09,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vlog 2024.2 Compiler 2024.05 May 20 2024
+# Start time: 23:25:25 on Dec 09,2026
+# vlog -reportprogress 300 -sv "+cover=bcesft" ../rtl_corrected/stack2.sv stack_tb.sv 
+# -- Compiling module stack2
+# -- Compiling module stack_tb
+# 
+# Top level modules:
+# 	stack_tb
+# End time: 23:25:25 on Dec 09,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -coverage -voptargs="+acc" work.stack_tb "+SEED=506" 
+# Start time: 23:25:25 on Dec 09,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# Loading sv_std.std
+# Loading work.stack_tb(fast)
+# Loading work.stack2(fast)
+# Loading work.mem2(fast)
+# SUMMARY seed=506 checks=3108 errors=0 functional_coverage=100.00%
+# TEST PASS
+# ** Note: $finish    : stack_tb.sv(114)
+#    Time: 31246 ns  Iteration: 0  Instance: /stack_tb
+# 1
+# Break in Module stack_tb at stack_tb.sv line 114
+# ** Note: (vsim-19063) Please note that '-recursive' option's functionality is changed. For more information, please refer 
+# to the reference manual.
+# ** Warning: (vsim-17229) '-details'/'-verbose' option is not supported with -recursive, ignoring it.
+# ** Note: (vsim-19063) Please note that '-recursive' option's functionality is changed. For more information, please refer 
+# to the reference manual.
+# Saving coverage database on exit...
+# End time: 23:27:19 on Dec 09,2026, Elapsed time: 0:01:54
+# Errors: 0, Warnings: 1

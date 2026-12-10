@@ -1,0 +1,882 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /stack_tb/dut/umem
+=== Design Unit: work.mem2
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         4         4         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /stack_tb/dut/umem
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/mem2.v
+------------------------------------IF Branch------------------------------------
+    15                                      2653     Count coming in to IF
+    15              1                        626     
+                                            2027     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    18                                      2653     Count coming in to IF
+    18              1                        929     
+                                            1724     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       4         4         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /stack_tb/dut/umem --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/mem2.v
+    14              1                       2653     
+    16              1                        626     
+    19              1                        929     
+    21              1                       2653     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        118       118         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /stack_tb/dut/umem --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+
+Total Node Count     =         59 
+Toggled Node Count   =         59 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (118 of 118 bins)
+
+=================================================================================
+=== Instance: /stack_tb/dut
+=== Design Unit: work.stack2
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        42        42         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /stack_tb/dut
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/stack2.sv
+------------------------------------IF Branch------------------------------------
+    77                                      2595     Count coming in to IF
+    77              1                         16     
+    78              1                       2579     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    81                                      4487     Count coming in to CASE
+    83              1                        595     
+    84              1                        770     
+    85              1                        593     
+    87              1                        648     
+    88              1                        109     
+    89              1                        387     
+    91              1                         78     
+    92              1                        106     
+    93              1                        553     
+    95              1                        272     
+    96              1                        242     
+    97              1                        132     
+    99              1                          2     
+Branch totals: 13 hits of 13 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    111                                     2863     Count coming in to IF
+    111             1                         16     
+    114             1                       1905     
+                                             942     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    116                                     1905     Count coming in to IF
+    116             1                       1311     
+    117             1                        594     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    117                                      594     Count coming in to IF
+    117             2                         91     
+    118             1                        503     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    126                                     2792     Count coming in to IF
+    126             1                         16     
+    129             1                       2041     
+                                             735     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    131                                     2041     Count coming in to IF
+    131             1                        921     
+    132             1                       1120     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    132                                     1120     Count coming in to IF
+    132             2                        989     
+    133             1                        131     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    140                                     2486     Count coming in to IF
+    140             1                         16     
+    143             1                       1382     
+                                            1088     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    145                                     1382     Count coming in to IF
+    145             1                        973     
+    146             1                        409     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    151                                     2664     Count coming in to IF
+    151             1                         16     
+    154             1                       2648     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    155                                     2648     Count coming in to IF
+    155             1                        929     
+                                            1719     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    159                                     2648     Count coming in to IF
+    159             1                        995     
+                                            1653     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    166                                     3355     Count coming in to IF
+    166             1                       1640     
+    166             2                       1715     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       7         7         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /stack_tb/dut --
+
+  File ../rtl/stack2.sv
+----------------Focused Condition View-------------------
+Line       114 Item    1  (cmd[2] | cmd[0])
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       129 Item    1  ((cmd[0] | cmd[1]) | state[3])
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       143 Item    1  (cmd[1] | state[2])
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      2         2         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /stack_tb/dut --
+
+  File ../rtl/stack2.sv
+----------------Focused Expression View-----------------
+Line       176 Item    1  (cmd[1] & state[0])
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      38        38         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /stack_tb/dut --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File ../rtl/stack2.sv
+    76              1                       2595     
+    77              1                         16     
+    78              1                       2579     
+    80              1                       4487     
+    83              1                        595     
+    84              1                        770     
+    85              1                        593     
+    87              1                        648     
+    88              1                        109     
+    89              1                        387     
+    91              1                         78     
+    92              1                        106     
+    93              1                        553     
+    95              1                        272     
+    96              1                        242     
+    97              1                        132     
+    99              1                          2     
+    110             1                       2863     
+    112             1                         16     
+    115             1                       1905     
+    125             1                       2792     
+    127             1                         16     
+    130             1                       2041     
+    139             1                       2486     
+    141             1                         16     
+    144             1                       1382     
+    150             1                       2664     
+    152             1                         16     
+    153             1                         16     
+    156             1                        929     
+    157             1                        929     
+    160             1                        995     
+    161             1                        995     
+    165             1                       3356     
+    166             1                       3356     
+    174             1                       2622     
+    175             1                       1424     
+    176             1                       2622     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        238       234         4    98.31%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /stack_tb/dut --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                          spw[6-7]           0           0        0.00 
+
+Total Node Count     =        119 
+Toggled Node Count   =        117 
+Untoggled Node Count =          2 
+
+Toggle Coverage      =      98.31% (234 of 238 bins)
+
+=================================================================================
+=== Instance: /stack_tb
+=== Design Unit: work.stack_tb
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        25        18         7    72.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /stack_tb
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File stack_tb.sv
+------------------------------------IF Branch------------------------------------
+    40                                      3108     Count coming in to IF
+    40              1                        142     
+                                            2966     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    60                                      3100     Count coming in to CASE
+    61              1                        840     
+    62              1                        336     
+    63              1                        355     
+    67              1                        640     
+    71              1                        594     
+    75              1                        335     
+    79              1                    ***0***     
+Branch totals: 6 hits of 7 branches = 85.71%
+
+------------------------------------IF Branch------------------------------------
+    64                                       355     Count coming in to IF
+    64              1                    ***0***     
+                                             355     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    68                                       640     Count coming in to IF
+    68              1                    ***0***     
+                                             640     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    72                                       594     Count coming in to IF
+    72              1                    ***0***     
+                                             594     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    76                                       335     Count coming in to IF
+    76              1                    ***0***     
+                                             335     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    87                                         1     Count coming in to IF
+    87              1                          1     
+                                         ***0***     All False Count
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    108                                     2000     Count coming in to IF
+    108             1                          6     
+                                            1994     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    109                                     2000     Count coming in to IF
+    109             1                         10     
+                                            1990     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    113                                        1     Count coming in to IF
+    113             1                    ***0***     
+    113             2                          1     
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                      12         7         5    58.33%
+
+================================Condition Details================================
+
+Condition Coverage for instance /stack_tb --
+
+  File stack_tb.sv
+----------------Focused Condition View-------------------
+Line       40 Item    1  (s0 !== model[0])
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       64 Item    1  (size(model) >= 64)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+           Input Term   Covered  Reason for no coverage   Hint
+          -----------  --------  -----------------------  --------------
+  (size(model) >= 64)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target             Non-masking condition(s)      
+ ---------  ---------  --------------------   -------------------------     
+  Row   1:          1  (size(model) >= 64)_0  -                             
+  Row   2:    ***0***  (size(model) >= 64)_1  -                             
+
+----------------Focused Condition View-------------------
+Line       68 Item    1  (size(model) >= 64)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+           Input Term   Covered  Reason for no coverage   Hint
+          -----------  --------  -----------------------  --------------
+  (size(model) >= 64)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target             Non-masking condition(s)      
+ ---------  ---------  --------------------   -------------------------     
+  Row   1:          1  (size(model) >= 64)_0  -                             
+  Row   2:    ***0***  (size(model) >= 64)_1  -                             
+
+----------------Focused Condition View-------------------
+Line       72 Item    1  (size(model) < 2)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+         Input Term   Covered  Reason for no coverage   Hint
+        -----------  --------  -----------------------  --------------
+  (size(model) < 2)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (size(model) < 2)_0   -                             
+  Row   2:    ***0***  (size(model) < 2)_1   -                             
+
+----------------Focused Condition View-------------------
+Line       76 Item    1  (size(model) < 2)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+         Input Term   Covered  Reason for no coverage   Hint
+        -----------  --------  -----------------------  --------------
+  (size(model) < 2)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (size(model) < 2)_0   -                             
+  Row   2:    ***0***  (size(model) < 2)_1   -                             
+
+----------------Focused Condition View-------------------
+Line       108 Item    1  ((size(model) == 1) && ((op == 1) || (op == 5)))
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       109 Item    1  ((size(model) == 64) && ((op == 2) || (op == 6)))
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       113 Item    1  (errors == 0)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+     Input Term   Covered  Reason for no coverage   Hint
+    -----------  --------  -----------------------  --------------
+  (errors == 0)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (errors == 0)_0       -                             
+  Row   2:    ***0***  (errors == 0)_1       -                             
+
+
+
+Covergroup Coverage:
+    Covergroups                      1        na        na   100.00%
+        Coverpoints/Crosses          6        na        na        na
+            Covergroup Bins         64        64         0   100.00%
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /stack_tb/stack_cg                              100.00%        100          -    Covered              
+    covered/total bins:                                    64         64          -                      
+    missing/total bins:                                     0         64          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint command_cp                             100.00%        100          -    Covered              
+        covered/total bins:                                 6          6          -                      
+        missing/total bins:                                 0          6          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint state_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint class_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint depth_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint pairs                                  100.00%        100          -    Covered              
+        covered/total bins:                                36         36          -                      
+        missing/total bins:                                 0         36          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross state_class                                 100.00%        100          -    Covered              
+        covered/total bins:                                12         12          -                      
+        missing/total bins:                                 0         12          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/stack_tb/cov                   100.00%        100          -    Covered              
+    covered/total bins:                                    64         64          -                      
+    missing/total bins:                                     0         64          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint command_cp                             100.00%        100          -    Covered              
+        covered/total bins:                                 6          6          -                      
+        missing/total bins:                                 0          6          -                      
+        % Hit:                                        100.00%        100          -                      
+        illegal_bin unsupported                             0                     -    ZERO                 
+        bin nop                                           840          1          -    Covered              
+        bin drop                                          594          1          -    Covered              
+        bin dup                                           355          1          -    Covered              
+        bin up                                            336          1          -    Covered              
+        bin drop_up                                       335          1          -    Covered              
+        bin dup_up                                        640          1          -    Covered              
+    Coverpoint state_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin a                                            1550          1          -    Covered              
+        bin b                                             593          1          -    Covered              
+        bin c                                             515          1          -    Covered              
+        bin d                                             442          1          -    Covered              
+    Coverpoint class_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin hold_op                                      1176          1          -    Covered              
+        bin pop_op                                        929          1          -    Covered              
+        bin push_op                                       995          1          -    Covered              
+    Coverpoint depth_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin shallow_depth                                1150          1          -    Covered              
+        bin mid_depth                                     319          1          -    Covered              
+        bin deep_depth                                   1631          1          -    Covered              
+    Coverpoint pairs                                  100.00%        100          -    Covered              
+        covered/total bins:                                36         36          -                      
+        missing/total bins:                                 0         36          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin legal_pairs[6=>6]                              81          1          -    Covered              
+        bin legal_pairs[6=>5]                              57          1          -    Covered              
+        bin legal_pairs[6=>4]                              57          1          -    Covered              
+        bin legal_pairs[6=>2]                              74          1          -    Covered              
+        bin legal_pairs[6=>1]                             316          1          -    Covered              
+        bin legal_pairs[6=>0]                              55          1          -    Covered              
+        bin legal_pairs[5=>6]                              63          1          -    Covered              
+        bin legal_pairs[5=>5]                              50          1          -    Covered              
+        bin legal_pairs[5=>4]                              66          1          -    Covered              
+        bin legal_pairs[5=>2]                              50          1          -    Covered              
+        bin legal_pairs[5=>1]                              52          1          -    Covered              
+        bin legal_pairs[5=>0]                              54          1          -    Covered              
+        bin legal_pairs[4=>6]                              56          1          -    Covered              
+        bin legal_pairs[4=>5]                              59          1          -    Covered              
+        bin legal_pairs[4=>4]                              58          1          -    Covered              
+        bin legal_pairs[4=>2]                              61          1          -    Covered              
+        bin legal_pairs[4=>1]                              55          1          -    Covered              
+        bin legal_pairs[4=>0]                              47          1          -    Covered              
+        bin legal_pairs[2=>6]                              69          1          -    Covered              
+        bin legal_pairs[2=>5]                              55          1          -    Covered              
+        bin legal_pairs[2=>4]                              53          1          -    Covered              
+        bin legal_pairs[2=>2]                              56          1          -    Covered              
+        bin legal_pairs[2=>1]                              62          1          -    Covered              
+        bin legal_pairs[2=>0]                              59          1          -    Covered              
+        bin legal_pairs[1=>6]                              53          1          -    Covered              
+        bin legal_pairs[1=>5]                              58          1          -    Covered              
+        bin legal_pairs[1=>4]                              55          1          -    Covered              
+        bin legal_pairs[1=>2]                              53          1          -    Covered              
+        bin legal_pairs[1=>1]                              58          1          -    Covered              
+        bin legal_pairs[1=>0]                             317          1          -    Covered              
+        bin legal_pairs[0=>6]                             318          1          -    Covered              
+        bin legal_pairs[0=>5]                              56          1          -    Covered              
+        bin legal_pairs[0=>4]                              47          1          -    Covered              
+        bin legal_pairs[0=>2]                              61          1          -    Covered              
+        bin legal_pairs[0=>1]                              51          1          -    Covered              
+        bin legal_pairs[0=>0]                             307          1          -    Covered              
+    Cross state_class                                 100.00%        100          -    Covered              
+        covered/total bins:                                12         12          -                      
+        missing/total bins:                                 0         12          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <d,push_op>                               154          1          -    Covered              
+            bin <c,push_op>                               106          1          -    Covered              
+            bin <b,push_op>                               109          1          -    Covered              
+            bin <a,push_op>                               626          1          -    Covered              
+            bin <d,pop_op>                                157          1          -    Covered              
+            bin <c,pop_op>                                 78          1          -    Covered              
+            bin <b,pop_op>                                 99          1          -    Covered              
+            bin <a,pop_op>                                595          1          -    Covered              
+            bin <d,hold_op>                               131          1          -    Covered              
+            bin <c,hold_op>                               331          1          -    Covered              
+            bin <b,hold_op>                               385          1          -    Covered              
+            bin <a,hold_op>                               329          1          -    Covered              
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                     106       100         6    94.33%
+
+================================Statement Details================================
+
+Statement Coverage for instance /stack_tb --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File stack_tb.sv
+    10              1                       6250     
+    10              2                       6249     
+    36              1                          1     
+    39              1                       3108     
+    41              1                        142     
+    42              1                        142     
+    47              1                          8     
+    47              2                          8     
+    47              3                          8     
+    47              4                          8     
+    48              1                          8     
+    48              2                          8     
+    49              1                         16     
+    49              2                         16     
+    50              1                          8     
+    50              2                          8     
+    51              1                          8     
+    51              2                          8     
+    56              1                       3100     
+    56              2                       3100     
+    56              3                       3100     
+    57              1                       3100     
+    58              1                       3100     
+    59              1                       3100     
+    62              1                        336     
+    64              1                    ***0***     
+    65              1                        355     
+    68              1                    ***0***     
+    69              1                        640     
+    72              1                    ***0***     
+    73              1                        594     
+    76              1                    ***0***     
+    77              1                        335     
+    77              2                        335     
+    79              1                    ***0***     
+    81              1                       3100     
+    81              2                       3100     
+    88              1                          1     
+    88              2                          1     
+    89              1                          1     
+    89              2                          1     
+    90              1                          1     
+    90              2                          1     
+    90              3                          1     
+    90              4                          1     
+    91              1                          1     
+    91              2                          1     
+    91              3                          1     
+    91              4                          1     
+    92              1                          1     
+    92              2                          1     
+    93              1                          1     
+    93              2                         12     
+    93              3                         12     
+    94              1                         12     
+    94              2                         12     
+    95              1                          1     
+    95              2                          1     
+    96              1                          1     
+    96              2                          1     
+    97              1                          1     
+    97              2                          8     
+    97              3                          8     
+    98              1                          1     
+    98              2                          1     
+    98              3                          1     
+    98              4                          1     
+    99              1                          1     
+    99              2                          1     
+    99              3                          1     
+    99              4                          1     
+    99              5                          1     
+    100             1                          1     
+    100             2                          1     
+    101             1                        260     
+    101             2                        260     
+    101             3                        260     
+    101             4                        260     
+    101             5                        260     
+    102             1                          1     
+    102             2                          1     
+    102             3                          1     
+    102             4                          1     
+    102             5                          1     
+    103             1                          1     
+    103             2                          1     
+    103             3                          1     
+    103             4                          1     
+    103             5                          1     
+    104             1                          1     
+    104             2                          1     
+    104             3                          1     
+    104             4                          1     
+    104             5                          1     
+    104             6                          1     
+    105             1                          1     
+    106             1                       2000     
+    107             1                       2000     
+    107             2                       2000     
+    108             1                          6     
+    109             1                         10     
+    110             1                       2000     
+    112             1                          1     
+    113             1                    ***0***     
+    113             2                          1     
+    114             1                          1     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        432       179       253    41.43%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /stack_tb --
+
+                                              Node      1H->0L      0L->1H  "Coverage"
+                                              ---------------------------------------
+                                        checks[11]           0           1       50.00 
+                                     checks[12-31]           0           0        0.00 
+                                         errors[7]           0           1       50.00 
+                                      errors[8-31]           0           0        0.00 
+                                   random_dummy[0]           0           0        0.00 
+                                 random_dummy[1-2]           0           1       50.00 
+                                   random_dummy[3]           0           0        0.00 
+                                 random_dummy[4-7]           0           1       50.00 
+                                random_dummy[8-10]           0           0        0.00 
+                               random_dummy[11-14]           0           1       50.00 
+                                  random_dummy[15]           0           0        0.00 
+                               random_dummy[16-17]           0           1       50.00 
+                                  random_dummy[18]           0           0        0.00 
+                               random_dummy[19-20]           0           1       50.00 
+                                  random_dummy[21]           0           0        0.00 
+                               random_dummy[22-26]           0           1       50.00 
+                                  random_dummy[27]           0           0        0.00 
+                                  random_dummy[28]           0           1       50.00 
+                                  random_dummy[29]           0           0        0.00 
+                               random_dummy[30-31]           0           1       50.00 
+                                        seed[0-31]           0           0        0.00 
+                                      seed_init[0]           0           0        0.00 
+                                      seed_init[1]           0           1       50.00 
+                                      seed_init[2]           0           0        0.00 
+                                    seed_init[3-8]           0           1       50.00 
+                                   seed_init[9-31]           0           0        0.00 
+
+Total Node Count     =        216 
+Toggled Node Count   =         74 
+Untoggled Node Count =        142 
+
+Toggle Coverage      =      41.43% (179 of 432 bins)
+
+COVERGROUP COVERAGE:
+----------------------------------------------------------------------------------------------------------
+Covergroup                                             Metric       Goal       Bins    Status               
+                                                                                                         
+----------------------------------------------------------------------------------------------------------
+ TYPE /stack_tb/stack_cg                              100.00%        100          -    Covered              
+    covered/total bins:                                    64         64          -                      
+    missing/total bins:                                     0         64          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint command_cp                             100.00%        100          -    Covered              
+        covered/total bins:                                 6          6          -                      
+        missing/total bins:                                 0          6          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint state_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint class_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint depth_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+    Coverpoint pairs                                  100.00%        100          -    Covered              
+        covered/total bins:                                36         36          -                      
+        missing/total bins:                                 0         36          -                      
+        % Hit:                                        100.00%        100          -                      
+    Cross state_class                                 100.00%        100          -    Covered              
+        covered/total bins:                                12         12          -                      
+        missing/total bins:                                 0         12          -                      
+        % Hit:                                        100.00%        100          -                      
+ Covergroup instance \/stack_tb/cov                   100.00%        100          -    Covered              
+    covered/total bins:                                    64         64          -                      
+    missing/total bins:                                     0         64          -                      
+    % Hit:                                            100.00%        100          -                      
+    Coverpoint command_cp                             100.00%        100          -    Covered              
+        covered/total bins:                                 6          6          -                      
+        missing/total bins:                                 0          6          -                      
+        % Hit:                                        100.00%        100          -                      
+        illegal_bin unsupported                             0                     -    ZERO                 
+        bin nop                                           840          1          -    Covered              
+        bin drop                                          594          1          -    Covered              
+        bin dup                                           355          1          -    Covered              
+        bin up                                            336          1          -    Covered              
+        bin drop_up                                       335          1          -    Covered              
+        bin dup_up                                        640          1          -    Covered              
+    Coverpoint state_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 4          4          -                      
+        missing/total bins:                                 0          4          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin a                                            1550          1          -    Covered              
+        bin b                                             593          1          -    Covered              
+        bin c                                             515          1          -    Covered              
+        bin d                                             442          1          -    Covered              
+    Coverpoint class_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin hold_op                                      1176          1          -    Covered              
+        bin pop_op                                        929          1          -    Covered              
+        bin push_op                                       995          1          -    Covered              
+    Coverpoint depth_cp                               100.00%        100          -    Covered              
+        covered/total bins:                                 3          3          -                      
+        missing/total bins:                                 0          3          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin shallow_depth                                1150          1          -    Covered              
+        bin mid_depth                                     319          1          -    Covered              
+        bin deep_depth                                   1631          1          -    Covered              
+    Coverpoint pairs                                  100.00%        100          -    Covered              
+        covered/total bins:                                36         36          -                      
+        missing/total bins:                                 0         36          -                      
+        % Hit:                                        100.00%        100          -                      
+        bin legal_pairs[6=>6]                              81          1          -    Covered              
+        bin legal_pairs[6=>5]                              57          1          -    Covered              
+        bin legal_pairs[6=>4]                              57          1          -    Covered              
+        bin legal_pairs[6=>2]                              74          1          -    Covered              
+        bin legal_pairs[6=>1]                             316          1          -    Covered              
+        bin legal_pairs[6=>0]                              55          1          -    Covered              
+        bin legal_pairs[5=>6]                              63          1          -    Covered              
+        bin legal_pairs[5=>5]                              50          1          -    Covered              
+        bin legal_pairs[5=>4]                              66          1          -    Covered              
+        bin legal_pairs[5=>2]                              50          1          -    Covered              
+        bin legal_pairs[5=>1]                              52          1          -    Covered              
+        bin legal_pairs[5=>0]                              54          1          -    Covered              
+        bin legal_pairs[4=>6]                              56          1          -    Covered              
+        bin legal_pairs[4=>5]                              59          1          -    Covered              
+        bin legal_pairs[4=>4]                              58          1          -    Covered              
+        bin legal_pairs[4=>2]                              61          1          -    Covered              
+        bin legal_pairs[4=>1]                              55          1          -    Covered              
+        bin legal_pairs[4=>0]                              47          1          -    Covered              
+        bin legal_pairs[2=>6]                              69          1          -    Covered              
+        bin legal_pairs[2=>5]                              55          1          -    Covered              
+        bin legal_pairs[2=>4]                              53          1          -    Covered              
+        bin legal_pairs[2=>2]                              56          1          -    Covered              
+        bin legal_pairs[2=>1]                              62          1          -    Covered              
+        bin legal_pairs[2=>0]                              59          1          -    Covered              
+        bin legal_pairs[1=>6]                              53          1          -    Covered              
+        bin legal_pairs[1=>5]                              58          1          -    Covered              
+        bin legal_pairs[1=>4]                              55          1          -    Covered              
+        bin legal_pairs[1=>2]                              53          1          -    Covered              
+        bin legal_pairs[1=>1]                              58          1          -    Covered              
+        bin legal_pairs[1=>0]                             317          1          -    Covered              
+        bin legal_pairs[0=>6]                             318          1          -    Covered              
+        bin legal_pairs[0=>5]                              56          1          -    Covered              
+        bin legal_pairs[0=>4]                              47          1          -    Covered              
+        bin legal_pairs[0=>2]                              61          1          -    Covered              
+        bin legal_pairs[0=>1]                              51          1          -    Covered              
+        bin legal_pairs[0=>0]                             307          1          -    Covered              
+    Cross state_class                                 100.00%        100          -    Covered              
+        covered/total bins:                                12         12          -                      
+        missing/total bins:                                 0         12          -                      
+        % Hit:                                        100.00%        100          -                      
+        Auto, Default and User Defined Bins:
+            bin <d,push_op>                               154          1          -    Covered              
+            bin <c,push_op>                               106          1          -    Covered              
+            bin <b,push_op>                               109          1          -    Covered              
+            bin <a,push_op>                               626          1          -    Covered              
+            bin <d,pop_op>                                157          1          -    Covered              
+            bin <c,pop_op>                                 78          1          -    Covered              
+            bin <b,pop_op>                                 99          1          -    Covered              
+            bin <a,pop_op>                                595          1          -    Covered              
+            bin <d,hold_op>                               131          1          -    Covered              
+            bin <c,hold_op>                               331          1          -    Covered              
+            bin <b,hold_op>                               385          1          -    Covered              
+            bin <a,hold_op>                               329          1          -    Covered              
+
+TOTAL COVERGROUP COVERAGE: 100.00%  COVERGROUP TYPES: 1
+
+Total Coverage By Instance (filtered view): 87.84%
+

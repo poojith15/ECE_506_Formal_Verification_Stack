@@ -1,0 +1,13 @@
+Recursive Coverage Report Summary Data by instance
+
+=================================================================================
+=== Instance: /stack_tb/dut
+=== Design Unit: work.stack2
+=================================================================================
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        238       234         4    98.31%
+
+
+Total Coverage By Instance (filtered view): 98.31%
+
