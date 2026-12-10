@@ -1,0 +1,3 @@
+2026-12-10 01:44:05.125638: : Starting Expert System Logger
+2026-12-10 01:47:49.203528: ERROR  : JG Query "_es_imp -get_reset_with_x_value -max_registers 50" failed ("ERROR (ERS062): Use "get_reset_info -formal -suggest_bound" when reset is computed during the formal analysis (reset -formal).
+")

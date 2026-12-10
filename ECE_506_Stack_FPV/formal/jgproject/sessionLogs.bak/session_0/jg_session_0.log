@@ -1,0 +1,1674 @@
+# ----------------------------------------
+# Jasper Version Info
+# tool      : Jasper 2024.06
+# platform  : Linux 3.10.0-1160.119.1.el7.x86_64
+# version   : 2024.06p002 64 bits
+# build date: 2024.09.02 16:28:38 UTC
+# ----------------------------------------
+# started   : 2026-12-10 01:35:48 PST
+# hostname  : mo.ece.pdx.edu.(none)
+# pid       : 9187
+# arguments : '-label' 'session_0' '-console' '//127.0.0.1:35835' '-style' 'windows' '-data' 'AAAAoHicVYzLCYAwEERfBMFi1ApswgpEhYAQo/gDT1qqncSNkkPmMjuPnVFAdTnn+KSe36kUsXxOYlLfkUMayuHFFzIKNDOH3DkLO5aGlZORjgnDQC9Ei1taySWbEPMtvOFoEV8=' '-proj' '/home/poojith/common/Desktop/ECE_506_Stack_FPV/formal/jgproject/sessionLogs/session_0' '-init' '-hidden' '/home/poojith/common/Desktop/ECE_506_Stack_FPV/formal/jgproject/.tmp/.initCmds.tcl' 'run_symbolic_final.tcl'
+
+Any disclosure about the Cadence Design Systems software or its use
+model to any third party violates the written Non-Disclosure Agreement
+between Cadence Design Systems, Inc. and the customer.
+
+THIS SOFTWARE CONTAINS CONFIDENTIAL INFORMATION AND TRADE SECRETS OF
+CADENCE DESIGN SYSTEMS, INC. USE, DISCLOSURE, OR REPRODUCTION IS
+PROHIBITED WITHOUT THE PRIOR EXPRESS WRITTEN PERMISSION OF CADENCE
+DESIGN SYSTEMS, INC.
+
+Copyright (C) 2000-2024 Cadence Design Systems, Inc. All Rights
+Reserved.  Unpublished -- rights reserved under the copyright laws of
+the United States.
+
+This product includes software developed by others and redistributed
+according to license agreement. See doc/third_party_readme.txt for
+further details.
+
+RESTRICTED RIGHTS LEGEND
+
+Use, duplication, or disclosure by the Government is subject to
+restrictions as set forth in subparagraph (c) (1) (ii) of the Rights in
+Technical Data and Computer Software clause at DFARS 252.227-7013 or
+subparagraphs (c) (1) and (2) of Commercial Computer Software -- Restricted
+Rights at 48 CFR 52.227-19, as applicable.
+
+
+                          Cadence Design Systems, Inc.
+                          2655 Seely Avenue
+                          San Jose, CA 95134
+                          Phone: 408.943.1234
+
+For technical assistance visit http://support.cadence.com.
+
+Jasper Apps Analysis Session - /home/poojith/common/Desktop/ECE_506_Stack_FPV/formal/jgproject/sessionLogs/session_0
+
+WARNING (WG017): [session]: The system's locale is "ANSI_X3.4-1968", which is not UTF-8. Non-ASCII characters might not be handled correctly.
+WARNING (WG017): [jg_console]: The system's locale is "ANSI_X3.4-1968", which is not UTF-8. Non-ASCII characters might not be handled correctly.
+INFO: successfully checked out licenses "jasper_interactive" and "jasper_fao".
+INFO: reading configuration file "/u/poojith/.config/cadence/jasper.conf".
+% clear -all
+INFO (IPF121): Cleared environment completely for new design analysis.
+% 
+% set out /home/poojith/common/Desktop/ECE_506_Stack_FPV/reports/formal_symbolic_final
+/home/poojith/common/Desktop/ECE_506_Stack_FPV/reports/formal_symbolic_final
+% file mkdir $out
+% 
+% # 1. Analyze corrected RTL
+% analyze -sv ../rtl_corrected/mem2.v
+[-- (VERI-1482)] Analyzing Verilog file '/pkgs/cadence/2024-09/jasper_2024.06p002/lib/verilog/packages/std/std.sv' into library 'std'
+[-- (VERI-1482)] Analyzing Verilog file '../rtl_corrected/mem2.v'
+% analyze -sv ../rtl_corrected/stack2.sv
+[-- (VERI-1482)] Analyzing Verilog file '../rtl_corrected/stack2.sv'
+% 
+% # 2. Analyze verification environment
+% analyze -sv stack_assumptions.sv
+[-- (VERI-1482)] Analyzing Verilog file 'stack_assumptions.sv'
+% analyze -sv stack_corrected_sva.sv
+[-- (VERI-1482)] Analyzing Verilog file 'stack_corrected_sva.sv'
+% analyze -sv stack_bind.sv
+[-- (VERI-1482)] Analyzing Verilog file 'stack_bind.sv'
+% analyze -sv stack_symbolic_model.sv
+[-- (VERI-1482)] Analyzing Verilog file 'stack_symbolic_model.sv'
+% analyze -sv stack_symbolic_bind.sv
+[-- (VERI-1482)] Analyzing Verilog file 'stack_symbolic_bind.sv'
+% 
+% # 3. Initialize formal coverage
+% check_cov -init \
+    -model {statement branch expression toggle} \
+    -type {coi proof} \
+    -covdut {stack2} \
+    -exclude_bind_hierarchies \
+    -enable_prove_based_proof_core
+INFO (ICD011): Message "VERI-9104" has been changed from "error" to "warning" level.
+INFO (ICOV015): Setting proof simplification = off.
+true
+% 
+% # 4. Elaborate design
+% elaborate -top stack2 -bbox_a 8192
+INFO (ISW003): Top module name is "stack2".
+[INFO (HIER-8002)] ../rtl_corrected/stack2.sv(203): Disabling old hierarchical reference handler
+[INFO (VERI-1018)] ../rtl_corrected/mem2.v(1): compiling module 'mem2'
+[INFO (VERI-1018)] stack_assumptions.sv(1): compiling module 'stack_assumptions'
+[INFO (VERI-1018)] stack_corrected_sva.sv(1): compiling module 'stack_baseline_sva'
+[INFO (VERI-1018)] stack_symbolic_model.sv(1): compiling module 'stack_symbolic_model'
+[INFO (VERI-1018)] ../rtl_corrected/stack2.sv(7): compiling module 'stack2'
+[WARN (VERI-8028)] stack_symbolic_bind.sv(4): missing/open ports on instance u_symbolic_model of module stack_symbolic_model
+[WARN (VDB-1013)] stack_symbolic_bind.sv(11): input port 'track_index[5]' is not connected on this instance
+INFO (INL208): Elaboration synthesis summary:
+  Number of synthesized netlists          6 (1 packages)
+  Single run mode                         On
+  Pipeline                                On (5 pipelined netlists)
+  Late hierarchical reference connection  On
+  Number of analyzed Verilog modules      6 (6 synthesized)
+  Number of analyzed VHDL entities        0 (0 synthesized)
+INFO (INL003): Clearing all state information (assumes, stopats, and so forth).
+INFO (ICOV005): Invoking auto-setup: Creating a coverage model with the following parameters:
+    model = Branch Expression Toggle Statement
+    include_x_cover_items = False
+    exclude_empty_branch_cover_items = False
+    exclude_cover_expression_calculation = False
+    enable_proof_core = True
+    skip_ternary_branches = False
+    type = coi proof
+    regexp = False
+    toggle_mutation_type = StopAt
+    statement_type_blocking = Falsestatement_type_non_blocking = False
+INFO (ICOV008): Adding all assertions to the coverage database.
+INFO (ICOV009): Finished auto-setup.
+stack2
+[<embedded>] % 
+[<embedded>] % clock clk
+[<embedded>] % reset -formal {!reset_n} -bound 2
+INFO (IPM031): Clearing proof results of all properties.
+INFO (IRS006): Current reset condition is "reset_n".
+[<embedded>] % 
+[<embedded>] % # 5. Configure symbolic tracking
+[<embedded>] % assume -constant u_symbolic_model.track_index
+INFO (IPM005): The name "<embedded>::assume:0" is assigned to assumption "u_symbolic_model.track_index".
+assume:0
+[<embedded>] % 
+[<embedded>] % set_proof_simplification on
+[<embedded>] % 
+[<embedded>] % # 6. Load inductive invariants
+[<embedded>] % source stack_symbolic_lemmas.tcl
+WARNING (WNL023): Expression sizes mismatch.
+lemma_sym_spr
+[<embedded>] % source stack_symbolic_memory.tcl
+lemma_sym_memory
+[<embedded>] % source stack_combined_invariant.tcl
+ast_combined_invariant
+[<embedded>] % 
+[<embedded>] % # 7. Prove depth and pointer lemmas
+[<embedded>] % prove -property {
+    lemma_sym_depth
+    lemma_sym_spw
+    lemma_sym_spr
+} -time_limit 60s
+Ncustom1: Custom engine code is hT3Ng7hPPfiYQOTDZ3qhYOwGAM51eA+J/FjkM5shLioAsqhgLR4Ft+O1BuKG6ilQ83B9tLXSl+CwjiTMAQA
+Bcustom2: Custom engine code is hT3Nm7hPr1Vp3Di1Ra2USNIGL4JypRnLKLAdF6JAyuavO2JfGCiY9OZJhcAcOUnLx5xwNdhILGrAWX9s+z2WDkKwNR7tAfClBEjRFVQeq6DU54boFgEA
+AMcustom3: Custom engine code is hT3Ng7hP/feYQOTDZ3qhYOwGAM51eA+J/FjkM5shLioAsqhgLR4Ft+O1BuKG6ilQ83B9tLXSmmqwm7g9AQA
+Mpcustom4: Custom engine code is hT3NZbhP9fmY2AbBQnsjfOxn6c+6e6yL+/e8fZFmaQrnlgEA
+INFO (IPF036): Starting proof on task: "<embedded>", 3 properties to prove with 0 already proven/unreachable
+INFO (IRS039): Reset analysis complete.
+INFO (IPF031): Settings used for proof thread 0:
+    orchestration                 = on
+    time_limit                    = 60s
+    per_property_time_limit       = 1s * 10 ^ scan
+    engine_mode                   = auto
+    proofgrid_per_engine_max_jobs = 1
+    max engine jobs               = auto
+    proofgrid_mode                = local
+    proofgrid_restarts            = 10
+0: Using multistage preprocessing
+0: Starting reduce
+AMcustom5: Custom engine code is hT3N1rhP11/52HrFRS21ROp2LOjVTgPvT8L8BGXHgLhaIuqtT4nARFjUqrBL+7pLmaTOzBepZW/Jm8SSrHDybSQtoNiO3y43wk+dEoWlsZizu97Fih6O6lPVG/LpWP5SsUPwlGagLNa1FKEFvwVXyX7//8prySbvSxIHXr5er+z4RAEA
+Ncustom6: Custom engine code is hT3OXrhPByJp3TrFSTLhUmMH4KVtJgmTCnNDF46yMXOKY48m4LS5nE7yBzFjA7kDuwO/GhGUpEPiky3p3wmPn3dJZHxFMsafSoObRzSC+tn7sEY0WbTdZ/FV4hL3MYH/b1CIUvXSWR4wqEoVLsmMOD4xIPT4lI1LO6ZCO7PnnWQuLwetnvKlrXx6wCW/A+x+enqslg1YPobi4wEF/EvbzOvcTYdJvl2s4H2yZg2b2ofAVN5WvhWk1HoBAA
+ADcustom7: Custom engine code is hT3Nv7hPv1752HrFRa2kROx2f/ECJeZB2AZsLdlO8VwmIuqtT4nIDFXclhg+O+o+DMmQCekbheGk0kK28laA9gaOFDXsQp29J3X615HY1IPHJWd6FUFvCHjO+p1k652b5JJvZlShNpGlGSXAiQe/mEAj6tEBAA
+Tricustom8: Custom engine code is hT3Nu7hPt1752DvFRa0kNDiyIV97VyejwM9C/jCLJjdPvusZONHY42VYUy0Q1ZotnhcVtNc56tJ5wbxv6V2+XpdsaSlHck5vfnbYjdwj1OECy9U+7oSQ0SZE3g5ayD+Phuh4odCJTjeKa2k4elM9ldQfkAEA
+Gcustom9: Custom engine code is hT3NibhPDfeYQADBZnYcglOvK9Pfd7EOeniIqP8jNsyIqInncipMGcUXqAadachREE9F2PwhBUZUNw5kHnd4JdXkamORRgEA
+C2custom10: Custom engine code is hT3NirhPjfWYQADBZnYcglOvK9Pfd7EOeniIqP8jNsyIqInncgkrYMMXCYbdK0dUjZIF9d4cJ0rHoBDjwVLBKuG86XYVV00BAA
+AGcustom11: Custom engine code is hT3NirhP/fmYQADBZnYcglOvK9Pfd7EOeniIqP8jNsyIqInnckcwYMMXCYbdK0dUjZIF9d4cJ0rHoBDjwVLBKuHEZnZByh0BAA
+Bcustom12: Custom engine code is hT3NjrhPDfiYQADBZnYcglOvK9PfWxFtenjIyBqfrgr7if/jL/yPOuK1BAflEcW0DxNH2eDIoezN2gxlQFg81RZtiWXh7aiTAidvAQA
+Ncustom13: Custom engine code is hT3NR7hPByFp3TrFSTLhUmMH4KWtJglTyV/c51BHEeZWamnJv767nE6PCak26bd3gf3XGN3rIRheufhDieCJQVISo+gNYUKhiUedBKGtsP/a18svAnlMJZudHxDFwK5ufsyoxsIyiAeSY2oi3tEuoDHr5gw42DFKAG3PqO3CEsl8Azzdt3pl5nGA1Ifv2H02eYsFzWb/nfp8PMb3F0krE/EgBcm8TD9Div8BAA
+Tricustom14: Custom engine code is hT3Nu7hP3fiYQADBZnYcglNHp9bfd7EOeniIqP/ji8sGLQu8yhsFO+wxJ+O+R0bU8g/IewXFomyos+viQnWc2xYNYmMqpo3i40O7DaZR7qfp4YqNx26KRvQ/qx0BAA
+0: Finished reduce in 0.002s
+0.0.PRE: Performing Proof Simplification...
+0.0.N: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.N: Proof Simplification Iteration 1	[0.00 s]
+0.0.N: Proof Simplification Iteration 2	[0.00 s]
+0.0.N: Proof Simplification Iteration 3	[0.00 s]
+0.0.N: Proof Simplification Iteration 4	[0.00 s]
+0.0.N: Proof Simplification Iteration 5	[0.00 s]
+0.0.PRE: Proof Simplification completed in 0.01 s
+0: About to start ProofGrid in its own thread with a limit of 10000 pending notifications and a limit of 10 traces.
+0: =============================== ProofGrid start ===============================
+0: ProofGrid usable level: 3
+0: Initial ProofGrid level: 1
+0: ProofGrid is starting event handling
+0.0.N: Proofgrid shell started at 9271@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_1
+0.0.Hp: Proofgrid shell started at 9272@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_1
+0.0.Hp: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+0.0.N: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+0.0.Hp: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.N: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+0.0.N: Next scan (0) will use per property time limit: 1s * 10 ^ 0 = 1s
+0.0.N: Starting proof for property "lemma_sym_depth"	[0.00 s].
+0.0.N: Trace Attempt  1	[0.00 s]
+0.0.N: Trace Attempt  1	[0.00 s]
+0.0.N: Trace Attempt  2	[0.01 s]
+0.0.N: Trace Attempt  2	[0.01 s]
+0.0.N: Trace Attempt  1	[0.01 s]
+0.0.N: Trace Attempt  2	[0.01 s]
+0.0.N: Trace Attempt  3	[0.01 s]
+0.0.N: Trace Attempt  3	[0.02 s]
+0.0.N: Trace Attempt  1	[0.02 s]
+0.0.N: Trace Attempt  2	[0.02 s]
+0.0.N: Trace Attempt  3	[0.02 s]
+0.0.N: Trace Attempt  4	[0.03 s]
+0.0.N: Trace Attempt  1	[0.03 s]
+0.0.N: Requesting engine job to terminate
+0.0.Hp: Requesting engine job to terminate
+INFO (IPF144): 0: Initiating shutdown of proof [0.04 s]
+0.0.Hp: A proof was found: No trace exists. [0.04 s]
+INFO (IPF057): 0.0.Hp: The property "lemma_sym_depth" was proven in 0.03 s.
+0.0.Hp: A proof was found: No trace exists. [0.04 s]
+INFO (IPF057): 0.0.Hp: The property "lemma_sym_spw" was proven in 0.03 s.
+0.0.Hp: A proof was found: No trace exists. [0.04 s]
+INFO (IPF057): 0.0.Hp: The property "lemma_sym_spr" was proven in 0.04 s.
+0.0.Hp: All properties determined. [0.04 s]
+0.0.N: Trace Attempt  2	[0.03 s]
+0.0.N: Stopped processing property "lemma_sym_depth"	[0.03 s].
+0.0.N: All properties determined. [0.04 s]
+0.0.Hp: Exited with Success (@ 0.05 s)
+0: ProofGrid usable level: 0
+0.0.N: Exited with Success (@ 0.05 s)
+0.0.Oh: Proofgrid shell started at 9309@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_1
+0.0.Oh: Requesting engine job to terminate
+0.0.Oh: Preventing job from starting because proof is shutting down.
+0.0.Oh: Requesting engine job to terminate
+0.0.Oh: Interrupted. [0.00 s]
+0.0.Oh: Exited with Success (@ 0.09 s)
+0.0.Ht: Proofgrid shell started at 9306@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_1
+0.0.Ht: Requesting engine job to terminate
+0.0.Ht: Preventing job from starting because proof is shutting down.
+0.0.Ht: Requesting engine job to terminate
+0.0.Ht: Interrupted. [0.00 s]
+0.0.Bm: Proofgrid shell started at 9307@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_1
+0.0.Bm: Requesting engine job to terminate
+0.0.Ht: Exited with Success (@ 0.11 s)
+0.0.Bm: Preventing job from starting because proof is shutting down.
+0.0.Bm: Requesting engine job to terminate
+0.0.Bm: Interrupted. [0.00 s]
+0.0.Bm: Exited with Success (@ 0.11 s)
+0.0.AM: Proofgrid shell started at 9312@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_1
+0.0.AM: Requesting engine job to terminate
+0.0.AM: Preventing job from starting because proof is shutting down.
+0.0.AM: Requesting engine job to terminate
+0.0.AM: Interrupted. [0.00 s]
+0.0.Mpcustom4: Proofgrid shell started at 9308@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_1
+0.0.Mpcustom4: Requesting engine job to terminate
+0.0.Mpcustom4: Preventing job from starting because proof is shutting down.
+0.0.Mpcustom4: Requesting engine job to terminate
+0.0.Mpcustom4: Interrupted. [0.00 s]
+0.0.AM: Exited with Success (@ 0.12 s)
+0.0.Mpcustom4: Exited with Success (@ 0.12 s)
+0.0.L: Proofgrid shell started at 9310@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_1
+0.0.L: Requesting engine job to terminate
+0.0.L: Preventing job from starting because proof is shutting down.
+0.0.L: Requesting engine job to terminate
+0.0.L: Interrupted. [0.00 s]
+0.0.B: Proofgrid shell started at 9311@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_1
+0.0.B: Requesting engine job to terminate
+0.0.B: Preventing job from starting because proof is shutting down.
+0.0.B: Requesting engine job to terminate
+0.0.B: Interrupted. [0.00 s]
+0.0.L: Exited with Success (@ 0.13 s)
+0.0.B: Exited with Success (@ 0.13 s)
+0: --------------------------------------------------------------
+ProofGrid Summary (utilization 6.80 %)
+--------------------------------------------------------------
+     engines started                               :     9
+     engine jobs started                           :     9
+
+    Average time in state (seconds)
+    ------------------------------------------------------
+    Engine  Pending     Running        Dead    Utilization
+    ------------------------------------------------------
+      N        0.12        0.04        0.00       22.52 %
+     Hp        0.12        0.04        0.00       24.84 %
+     Ht        0.11        0.00        0.00        0.00 %
+     Bm        0.11        0.00        0.00        0.00 %
+    Mpcustom4        0.12        0.00        0.00        0.00 %
+     Oh        0.09        0.00        0.00        0.00 %
+      L        0.13        0.00        0.00        0.00 %
+      B        0.12        0.00        0.00        0.00 %
+     AM        0.11        0.00        0.00        0.00 %
+    all        0.11        0.01        0.00        6.80 %
+
+    Total time in state (seconds)
+    -----------------------------------------
+            Pending     Running        Dead  
+    -----------------------------------------
+               1.03        0.08        0.00
+
+    Data read    : 4.53 kiB
+    Data written : 614.00 B
+
+0: All pending notifications were processed.
+INFO (IPF059): 0: Completed proof on task: "<embedded>"
+
+==============================================================
+SUMMARY
+==============================================================
+           Properties Considered              : 3
+                 assertions                   : 3
+                  - proven                    : 3
+                  - bounded_proven (user)     : 0
+                  - bounded_proven (auto)     : 0
+                  - marked_proven             : 0
+                  - cex                       : 0
+                  - ar_cex                    : 0
+                  - undetermined              : 0
+                  - unknown                   : 0
+                  - error                     : 0
+                 covers                       : 0
+                  - unreachable               : 0
+                  - bounded_unreachable (user): 0
+                  - covered                   : 0
+                  - ar_covered                : 0
+                  - undetermined              : 0
+                  - unknown                   : 0
+                  - error                     : 0
+proven
+[<embedded>] % 
+[<embedded>] % # 8. Prove combined inductive invariant
+[<embedded>] % prove -property {ast_combined_invariant} \
+    -with_proven -time_limit 300s
+INFO (IPF036): Starting proof on task: "<embedded>", 1 properties to prove with 3 already proven/unreachable
+INFO (IPF031): Settings used for proof thread 1:
+    orchestration                 = on
+    time_limit                    = 300s
+    per_property_time_limit       = 1s * 10 ^ scan
+    engine_mode                   = auto
+    proofgrid_per_engine_max_jobs = 1
+    max engine jobs               = auto
+    proofgrid_mode                = local
+    proofgrid_restarts            = 10
+1: Using multistage preprocessing
+1: Starting reduce
+1: Finished reduce in 0.021s
+1.0.PRE: Performing Proof Simplification...
+1.0.N: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.N: Proof Simplification Iteration 1	[0.00 s]
+1.0.N: Proof Simplification Iteration 2	[0.02 s]
+1.0.N: Proof Simplification Iteration 3	[0.03 s]
+1.0.N: Proof Simplification Iteration 4	[0.04 s]
+1.0.N: Proof Simplification Iteration 5	[0.05 s]
+1.0.PRE: Proof Simplification completed in 0.09 s
+1: About to start ProofGrid in its own thread with a limit of 10000 pending notifications and a limit of 10 traces.
+1: =============================== ProofGrid start ===============================
+1: ProofGrid usable level: 1
+1: Initial ProofGrid level: 1
+1: ProofGrid is starting event handling
+1.0.N: Proofgrid shell started at 9440@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_2
+1.0.N: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+1.0.Hp: Proofgrid shell started at 9441@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_2
+1.0.N: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.Hp: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+1.0.Hp: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.N: Last scan. Per property time limit: 0s
+1.0.N: Starting proof for property "ast_combined_invariant"	[0.00 s].
+1.0.N: Trace Attempt  1	[0.02 s]
+1.0.N: Trace Attempt  1	[0.03 s]
+1.0.N: Trace Attempt  2	[0.04 s]
+1.0.N: Trace Attempt  3	[0.04 s]
+1.0.N: Trace Attempt  3	[0.07 s]
+1.0.Oh: Proofgrid shell started at 9476@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_2
+1.0.Ht: Proofgrid shell started at 9474@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_2
+1.0.N: Trace Attempt  1	[0.09 s]
+1.0.Oh: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+1.0.Ht: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+1.0.B: Proofgrid shell started at 9477@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_2
+1.0.Mpcustom4: Proofgrid shell started at 9475@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_2
+1.0.B: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+1.0.Oh: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.Mpcustom4: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+1.0.N: Trace Attempt  2	[0.09 s]
+1.0.Ht: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.Mpcustom4: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.B: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.AM: Proofgrid shell started at 9478@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_2
+1.0.N: Trace Attempt  3	[0.10 s]
+1.0.AM: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+1.0.B: Last scan. Per property time limit: 0s
+1.0.B: Starting proof for property "ast_combined_invariant"	[0.00 s].
+1.0.AM: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.B: Trace Attempt  1	[0.01 s]
+1.0.B: Trace Attempt  2	[0.01 s]
+1.0.AM: Last scan. Per property time limit: 0s
+1.0.AM: Starting proof for property "ast_combined_invariant"	[0.00 s].
+1.0.B: Trace Attempt  3	[0.01 s]
+1.0.AM: Trace Attempt  1	[0.01 s]
+1.0.Ht: Trace Attempt  1	[0.05 s]
+1.0.B: Trace Attempt  4	[0.03 s]
+1.0.Ht: Trace Attempt  2	[0.05 s]
+1.0.AM: Trace Attempt  2	[0.02 s]
+1.0.Ht: Trace Attempt  3	[0.06 s]
+1.0.Mpcustom4: Trace Attempt  1	[0.05 s]
+1.0.AM: Trace Attempt  3	[0.04 s]
+1.0.Ht: Trace Attempt  4	[0.07 s]
+1.0.Mpcustom4: Trace Attempt  2	[0.07 s]
+1.0.Ht: Trace Attempt  5	[0.07 s]
+1.0.N: Trace Attempt  4	[0.17 s]
+1.0.Oh: bwd trail(1): 1 0.0739412s
+1.0.Oh: All properties either determined or skipped. [0.10 s]
+1.0.Oh: Exited with Success (@ 0.23 s)
+1.0.Oh: Completed, Restart ignored.
+1.0.N: Trace Attempt  1	[0.21 s]
+1.0.B: Trace Attempt  5	[0.11 s]
+1.0.N: Trace Attempt  2	[0.23 s]
+1.0.N: Trace Attempt  3	[0.24 s]
+1.0.N: Trace Attempt  4	[0.26 s]
+1.0.AM: Trace Attempt  4	[0.14 s]
+1.0.N: Trace Attempt  5	[0.31 s]
+1.0.N: Trace Attempt  1	[0.43 s]
+1.0.Mpcustom4: Trace Attempt  3	[0.33 s]
+1.0.AM: Trace Attempt  5	[0.31 s]
+1.0.Mpcustom4: Trace Attempt  3	[0.34 s]
+1.0.Mpcustom4: Trace Attempt  3	[0.35 s]
+1.0.N: Trace Attempt  2	[0.45 s]
+1.0.N: Trace Attempt  3	[0.45 s]
+1.0.N: Trace Attempt  4	[0.47 s]
+1.0.Mpcustom4: Trace Attempt  3	[0.37 s]
+1.0.N: Trace Attempt  5	[0.49 s]
+1.0.Mpcustom4: Trace Attempt  3	[0.45 s]
+1.0.Mpcustom4: Trace Attempt  3	[0.58 s]
+1.0.Mpcustom4: Trace Attempt  3	[0.73 s]
+1.0.N: Trace Attempt  1	[0.85 s]
+1.0.N: Trace Attempt  2	[0.89 s]
+1.0.N: Trace Attempt  3	[0.89 s]
+1.0.N: Trace Attempt  4	[0.93 s]
+1.0.Mpcustom4: Trace Attempt  4	[0.86 s]
+1.0.N: Trace Attempt  5	[0.96 s]
+1.0.Mpcustom4: Trace Attempt  4	[1.36 s]
+1.0.Mpcustom4: Trace Attempt  4	[1.97 s]
+1.0.N: Trace Attempt  1	[2.16 s]
+1.0.N: Trace Attempt  2	[2.18 s]
+1.0.N: Trace Attempt  3	[2.19 s]
+1.0.N: Trace Attempt  5	[2.24 s]
+1.0.Mpcustom4: Trace Attempt  5	[2.27 s]
+1.0.Mpcustom4: Trace Attempt  5	[3.23 s]
+1.0.B: Trace Attempt 15	[4.28 s]
+1.0.Mpcustom4: Trace Attempt  5	[4.50 s]
+1.0.AM: Trace Attempt  9	[4.51 s]
+1.0.N: Trace Attempt  1	[4.98 s]
+1.0.N: Trace Attempt  2	[5.01 s]
+1.0.N: Trace Attempt  3	[5.01 s]
+1.0.N: Trace Attempt  5	[5.06 s]
+1.0.Ht: Trace Attempt 15	[5.17 s]
+1.0.Mpcustom4: Trace Attempt  5	[5.56 s]
+1.0.Mpcustom4: Trace Attempt  5	[6.47 s]
+1.0.B: Trace Attempt 20	[8.85 s]
+1.0.Ht: Trace Attempt 20	[10.64 s]
+1.0.N: Trace Attempt  8	[11.36 s]
+1.0.Mpcustom4: Trace Attempt  6	[11.93 s]
+1.0.AM: Trace Attempt 12	[11.90 s]
+1.0.B: Trace Attempt 23	[13.70 s]
+1.0.N: Trace Attempt  1	[14.97 s]
+1.0.N: Trace Attempt  2	[15.00 s]
+1.0.N: Trace Attempt  3	[15.00 s]
+1.0.N: Trace Attempt  4	[15.06 s]
+1.0.N: Trace Attempt  5	[15.08 s]
+1.0.Ht: Trace Attempt 22	[15.26 s]
+1.0.AM: Trace Attempt 14	[16.04 s]
+1.0.Mpcustom4: Trace Attempt  7	[16.45 s]
+1.0.B: Trace Attempt 25	[18.41 s]
+1.0.Ht: Trace Attempt 25	[21.29 s]
+1.0.Mpcustom4: Trace Attempt  8	[21.75 s]
+1.0.N: Trace Attempt  8	[22.62 s]
+1.0.B: Trace Attempt 27	[23.33 s]
+1.0.Ht: Trace Attempt 28	[25.47 s]
+1.0.AM: Trace Attempt 16	[25.55 s]
+1.0.Mpcustom4: Trace Attempt  8	[27.16 s]
+1.0.N: Trace Attempt  9	[27.57 s]
+1.0.B: Trace Attempt 29	[28.04 s]
+1.0.AM: Trace Attempt 17	[30.43 s]
+1.0.Ht: Trace Attempt 29	[31.22 s]
+1.0.Mpcustom4: Trace Attempt  9	[32.11 s]
+1.0.N: Trace Attempt  1	[32.80 s]
+1.0.N: Trace Attempt  2	[32.83 s]
+1.0.N: Trace Attempt  3	[32.83 s]
+1.0.N: Trace Attempt  4	[32.86 s]
+1.0.N: Trace Attempt  5	[33.49 s]
+1.0.B: Trace Attempt 31	[33.97 s]
+1.0.Ht: Trace Attempt 32	[38.31 s]
+1.0.B: Trace Attempt 33	[38.91 s]
+1.0.Mpcustom4: Trace Attempt  9	[38.95 s]
+1.0.N: Trace Attempt  7	[40.80 s]
+1.0.Ht: Trace Attempt 33	[43.46 s]
+1.0.B: Trace Attempt 35	[45.63 s]
+1.0.N: Trace Attempt  8	[45.78 s]
+1.0.Mpcustom4: Trace Attempt  9	[46.31 s]
+1.0.AM: Trace Attempt 19	[46.32 s]
+1.0.Ht: Trace Attempt 35	[48.39 s]
+1.0.B: Trace Attempt 36	[50.16 s]
+1.0.N: Trace Attempt  9	[50.98 s]
+1.0.AM: Trace Attempt 20	[51.75 s]
+1.0.Mpcustom4: Trace Attempt 10	[52.89 s]
+1.0.Ht: Trace Attempt 36	[53.71 s]
+1.0.B: Trace Attempt 37	[54.50 s]
+1.0.AM: Trace Attempt 21	[56.94 s]
+1.0.Ht: Trace Attempt 37	[58.96 s]
+1.0.B: Trace Attempt 38	[59.13 s]
+1.0.Mpcustom4: Trace Attempt 10	[61.28 s]
+1.0.N: Trace Attempt  1	[61.53 s]
+1.0.N: Trace Attempt  2	[61.55 s]
+1.0.N: Trace Attempt  3	[61.56 s]
+1.0.N: Trace Attempt  4	[61.61 s]
+1.0.N: Trace Attempt  5	[62.40 s]
+1.0.AM: Trace Attempt 22	[62.59 s]
+1.0.B: Trace Attempt 39	[64.10 s]
+1.0.Ht: Trace Attempt 38	[65.02 s]
+1.0.N: Trace Attempt  7	[68.84 s]
+1.0.Mpcustom4: Trace Attempt 11	[69.13 s]
+1.0.B: Trace Attempt 40	[69.70 s]
+1.0.Ht: Trace Attempt 40	[72.76 s]
+1.0.B: Trace Attempt 41	[74.57 s]
+1.0.N: Trace Attempt  8	[74.88 s]
+1.0.AM: Trace Attempt 23	[75.49 s]
+1.0.Mpcustom4: Trace Attempt 11	[75.64 s]
+1.0.Ht: Trace Attempt 41	[78.19 s]
+1.0.B: Trace Attempt 42	[78.90 s]
+1.0.Mpcustom4: Trace Attempt 11	[81.26 s]
+1.0.N: Trace Attempt  9	[82.59 s]
+1.0.Mpcustom4: Trace Attempt 12	[85.47 s]
+1.0.AM: Trace Attempt 24	[87.32 s]
+1.0.B: Trace Attempt 44	[87.37 s]
+1.0.N: Trace Attempt 10	[91.10 s]
+1.0.B: Trace Attempt 45	[92.29 s]
+1.0.Ht: Trace Attempt 42	[92.36 s]
+1.0.Mpcustom4: Trace Attempt 12	[92.59 s]
+1.0.AM: Trace Attempt 25	[93.49 s]
+1.0.N: Trace Attempt 11	[96.71 s]
+1.0.Mpcustom4: Trace Attempt 12	[97.49 s]
+1.0.Ht: Trace Attempt 46	[98.20 s]
+1.0.B: Trace Attempt 46	[99.41 s]
+1.0.AM: Trace Attempt 26	[100.59 s]
+1.0.N: Trace Attempt 12	[101.93 s]
+1.0.Mpcustom4: Trace Attempt 12	[104.14 s]
+1.0.Ht: Trace Attempt 47	[107.10 s]
+1.0.B: Trace Attempt 47	[108.19 s]
+1.0.Mpcustom4: Trace Attempt 12	[110.13 s]
+1.0.Ht: Trace Attempt 48	[116.54 s]
+1.0.B: Trace Attempt 48	[116.82 s]
+1.0.Mpcustom4: Trace Attempt 13	[118.22 s]
+1.0.AM: Trace Attempt 27	[120.81 s]
+1.0.N: Trace Attempt  1	[122.32 s]
+1.0.N: Trace Attempt  2	[122.35 s]
+1.0.N: Trace Attempt  3	[122.36 s]
+1.0.N: Trace Attempt  4	[122.40 s]
+1.0.B: Trace Attempt 49	[123.15 s]
+1.0.N: Trace Attempt  5	[123.62 s]
+1.0.Ht: Trace Attempt 49	[123.58 s]
+1.0.Mpcustom4: Trace Attempt 13	[124.14 s]
+1.0.Mpcustom4: Trace Attempt 14	[129.43 s]
+1.0.B: Trace Attempt 50	[129.88 s]
+1.0.AM: Trace Attempt 28	[131.75 s]
+1.0.N: Trace Attempt  7	[132.42 s]
+1.0.Mpcustom4: Trace Attempt 14	[137.56 s]
+1.0.B: Trace Attempt 51	[138.82 s]
+1.0.N: Trace Attempt  8	[139.26 s]
+1.0.AM: Trace Attempt 29	[142.40 s]
+1.0.Ht: Trace Attempt 50	[142.57 s]
+1.0.Mpcustom4: Trace Attempt 14	[144.49 s]
+1.0.B: Trace Attempt 52	[147.14 s]
+1.0.N: Trace Attempt  9	[150.62 s]
+1.0.Mpcustom4: Trace Attempt 14	[152.46 s]
+1.0.B: Trace Attempt 53	[156.56 s]
+1.0.N: Trace Attempt 10	[157.72 s]
+1.0.Mpcustom4: Trace Attempt 15	[159.25 s]
+1.0.Ht: Trace Attempt 52	[161.17 s]
+1.0.Mpcustom4: Trace Attempt 15	[167.70 s]
+1.0.N: Trace Attempt 11	[168.59 s]
+1.0.B: Trace Attempt 54	[168.91 s]
+1.0.AM: Trace Attempt 30	[170.96 s]
+1.0.Ht: Trace Attempt 54	[172.03 s]
+1.0.Mpcustom4: Trace Attempt 15	[174.73 s]
+1.0.B: Trace Attempt 55	[177.73 s]
+1.0.J: Proofgrid shell started at 11064@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_2
+1.0.J: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+1.0.J: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.Hp: Requesting engine job to terminate
+1.0.Hp: Interrupted (multi)
+1.0.Hp: Interrupted. [181.07 s]
+1.0.U2: Proofgrid shell started at 11082@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_2
+1.0.U2: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+1.0.J: Trace Attempt  1	[0.11 s]
+1.0.J: Trace Attempt  1	[0.11 s]
+1.0.J: Trace Attempt  2	[0.11 s]
+1.0.J: Trace Attempt  1	[0.11 s]
+1.0.J: Trace Attempt  3	[0.11 s]
+1.0.J: Trace Attempt  1	[0.11 s]
+1.0.J: Trace Attempt  4	[0.11 s]
+1.0.J: Trace Attempt  1	[0.11 s]
+1.0.J: Trace Attempt  1	[0.11 s]
+1.0.J: Trace Attempt  1	[0.11 s]
+1.0.U: Proofgrid shell started at 11081@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_2
+1.0.U2: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.J: Trace Attempt  1	[0.11 s]
+1.0.J: Trace Attempt  1	[0.11 s]
+1.0.U: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+1.0.J: Trace Attempt  1	[0.12 s]
+1.0.J: Trace Attempt  1	[0.12 s]
+1.0.U: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.J: Trace Attempt  1	[0.12 s]
+1.0.U2: Seed 1
+1.0.J: Trace Attempt  1	[0.13 s]
+1.0.J: Trace Attempt  1	[0.14 s]
+1.0.U: Seed 1
+1.0.Hp: Exited with Success (@ 181.23 s)
+1.0.Hp: Engine should be restarted (starts=1, unexpected_terminations=0)
+   Last recorded data: 0.13 s ago
+   Last recorded RSS memory usage: 395.95 MiB, peak 442.29 MiB
+   Last recorded free memory: 91.72 GiB out of 119.85 GiB, nadir 91.72 GiB
+1.0.Hp: Restarting engine (local)
+1.0.J: Trace Attempt  1	[0.16 s]
+1.0.J: Trace Attempt  1	[0.19 s]
+1.0.J: Trace Attempt  1	[0.23 s]
+1.0.Hp: Proofgrid shell started at 11115@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_2
+1.0.Hp: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+1.0.Hp: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.J: Trace Attempt  1	[0.29 s]
+1.0.N: Trace Attempt 13	[170.84 s]
+1.0.N: Stopped processing property "ast_combined_invariant"	[181.44 s].
+1.0.N: Morphing to Ncustom1
+1.0.N: All properties determined. [0.00 s]
+1.0.N: Exited with Success (@ 0.00 s)
+1.0.Ncustom1: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.Ncustom1: Starting proof for property "ast_combined_invariant"	[0.00 s].
+1.0.Tri: Proofgrid shell started at 11132@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_2
+1.0.Tri: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+1.0.Tri: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.J: Trace Attempt  1	[0.39 s]
+1.0.AM: Stopped processing property "ast_combined_invariant"	[181.32 s].
+1.0.AM: Morphing to AMcustom3
+1.0.AM: All properties determined. [0.00 s]
+1.0.AM: Exited with Success (@ 0.00 s)
+1.0.Ncustom1: Trace Attempt 13	[0.07 s]
+1.0.AMcustom3: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.AMcustom3: Starting proof for property "ast_combined_invariant"	[0.00 s].
+1.0.AMcustom3: Trace Attempt  1	[0.00 s]
+1.0.U: Trace Attempt  1	[0.32 s]
+1.0.AMcustom3: Trace Attempt  2	[0.01 s]
+1.0.AMcustom3: Trace Attempt  3	[0.01 s]
+1.0.U: Trace Attempt  2	[0.36 s]
+1.0.U2: Trace Attempt  1	[0.37 s]
+1.0.Tri: Last scan. Per property time limit: 0s
+1.0.Tri: Starting proof for property "ast_combined_invariant"	[0.00 s].
+1.0.Tri: Trace Attempt  1	[0.00 s]
+1.0.U: Trace Attempt  3	[0.39 s]
+1.0.B: Stopped processing property "ast_combined_invariant"	[181.45 s].
+1.0.B: Morphing to Bcustom2
+1.0.AMcustom3: Trace Attempt  4	[0.09 s]
+1.0.U: Trace Attempt  4	[0.41 s]
+1.0.J: Trace Attempt  1	[0.53 s]
+1.0.B: All properties determined. [0.00 s]
+1.0.B: Exited with Success (@ 0.00 s)
+1.0.Bcustom2: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+1.0.Bcustom2: Starting proof for property "ast_combined_invariant"	[0.00 s].
+1.0.Bcustom2: Trace Attempt  1	[0.00 s]
+1.0.Bcustom2: Trace Attempt  2	[0.00 s]
+1.0.Bcustom2: Trace Attempt  3	[0.00 s]
+1.0.U: Trace Attempt  5	[0.43 s]
+1.0.Bcustom2: Trace Attempt  4	[0.01 s]
+1.0.Tri:    0.01" ---- Launching main thread ----
+1.0.Bcustom2: Trace Attempt  5	[0.07 s]
+1.0.U2: Trace Attempt  3	[0.52 s]
+1.0.AMcustom3: Trace Attempt  5	[0.20 s]
+1.0.Tri:    0.15" ---- Launching abstraction thread ----
+1.0.Tri:    0.17" ---- Launching multi-phase simplification thread ----
+1.0.J: Trace Attempt  1	[0.75 s]
+1.0.J: Trace Attempt  1	[0.96 s]
+1.0.Tri: Trace Attempt  2	[0.76 s]
+1.0.J: Trace Attempt  1	[1.26 s]
+1.0.U2: Restart 1, Seed 142edae7a
+1.0.U2: Trace Attempt  1	[1.51 s]
+1.0.J: Trace Attempt  1	[1.71 s]
+1.0.U2: Trace Attempt  3	[1.65 s]
+1.0.Tri: Trace Attempt  3	[1.52 s]
+1.0.Tri: Trace Attempt  4	[1.81 s]
+1.0.J: Trace Attempt  1	[2.39 s]
+1.0.Ncustom1: Requesting engine job to terminate
+1.0.Bcustom2: Requesting engine job to terminate
+1.0.AMcustom3: Requesting engine job to terminate
+1.0.Tri: Requesting engine job to terminate
+1.0.Hp: Requesting engine job to terminate
+1.0.Ht: Requesting engine job to terminate
+1.0.Mpcustom4: Requesting engine job to terminate
+1.0.J: Requesting engine job to terminate
+1.0.U: Requesting engine job to terminate
+1.0.U2: Requesting engine job to terminate
+INFO (IPF144): 1: Initiating shutdown of proof [183.74 s]
+1.0.Hp: A proof was found: No trace exists. [2.38 s]
+INFO (IPF057): 1.0.Hp: The property "ast_combined_invariant" was proven in 2.35 s.
+1.0.Hp: All properties determined. [2.38 s]
+1.0.J: Trace Attempt 4756	[2.67 s]
+1.0.J: All properties determined. [2.67 s]
+1.0.J: Exited with Success (@ 183.74 s)
+1: ProofGrid usable level: 0
+1.0.Hp: Exited with Success (@ 183.75 s)
+1.0.Ncustom1: Stopped processing property "ast_combined_invariant"	[2.28 s].
+1.0.Ncustom1: All properties determined. [2.34 s]
+1.0.Ht: Interrupted (multi)
+1.0.Ht: All properties determined. [183.64 s]
+1.0.AMcustom3: Trace Attempt  8	[2.00 s]
+1.0.AMcustom3: Stopped processing property "ast_combined_invariant"	[2.27 s].
+1.0.Bcustom2: Trace Attempt 10	[1.74 s]
+1.0.Bcustom2: Stopped processing property "ast_combined_invariant"	[2.16 s].
+1.0.AMcustom3: All properties determined. [2.27 s]
+1.0.Tri: Stopped processing property "ast_combined_invariant"	[2.21 s].
+1.0.Ncustom1: Exited with Success (@ 183.79 s)
+1.0.Bcustom2: All properties determined. [2.17 s]
+1.0.Bcustom2: Exited with Success (@ 183.79 s)
+1.0.AMcustom3: Exited with Success (@ 183.79 s)
+1.0.U2: Trace Attempt 233	[2.48 s]
+1.0.U2: All properties determined. [2.61 s]
+1.0.Tri: All properties determined. [2.23 s]
+1.0.Tri: Exited with Success (@ 183.82 s)
+1.0.Mpcustom4: Trace Attempt 16	[177.79 s]
+1.0.Mpcustom4: All properties determined. [183.68 s]
+1.0.U2: Exited with Success (@ 183.82 s)
+1.0.Mpcustom4: Exited with Success (@ 183.83 s)
+1.0.Ht: Exited with Success (@ 183.87 s)
+1.0.U: Trace Attempt 54	[2.53 s]
+1.0.U: All properties determined. [2.75 s]
+1.0.U: Exited with Success (@ 183.97 s)
+1: --------------------------------------------------------------
+ProofGrid Summary (utilization 99.87 %)
+--------------------------------------------------------------
+     engines started                               :    14
+     engine jobs started                           :    11
+
+    Average time in state (seconds)
+    ------------------------------------------------------
+    Engine  Pending     Running        Dead    Utilization
+    ------------------------------------------------------
+     Hp        0.24      183.45        0.00       99.87 %
+     Ht        0.13      183.61        0.00       99.93 %
+    Mpcustom4        0.12      183.61        0.00       99.93 %
+     Oh        0.12        0.10        0.00       46.03 %
+      J        0.12        2.66        0.00       95.70 %
+      U        0.12        2.55        0.00       95.63 %
+     U2        0.11        2.56        0.00       96.03 %
+    Ncustom1        0.12      183.67        0.00       99.93 %
+    Bcustom2        0.12      183.36        0.00       99.94 %
+    AMcustom3        0.13      183.46        0.00       99.93 %
+    Tri        0.09        2.28        0.00       96.27 %
+    all        0.13      101.03        0.00       99.87 %
+
+    Total time in state (seconds)
+    -----------------------------------------
+            Pending     Running        Dead  
+    -----------------------------------------
+               1.40     1111.32        0.00
+
+    Data read    : 70.92 kiB
+    Data written : 7.43 kiB
+
+1: All pending notifications were processed.
+INFO (IPF059): 1: Completed proof on task: "<embedded>"
+proven
+[<embedded>] % 
+[<embedded>] % # 9. Prove symbolic top correctness
+[<embedded>] % prove -property {
+    stack2.u_symbolic_model.ast_symbolic_top
+} -with_proven -time_limit 60s
+INFO (IPF036): Starting proof on task: "<embedded>", 1 properties to prove with 4 already proven/unreachable
+INFO (IPF031): Settings used for proof thread 2:
+    orchestration                 = on
+    time_limit                    = 60s
+    per_property_time_limit       = 1s * 10 ^ scan
+    engine_mode                   = auto
+    proofgrid_per_engine_max_jobs = 1
+    max engine jobs               = auto
+    proofgrid_mode                = local
+    proofgrid_restarts            = 10
+2: Using multistage preprocessing
+2: Starting reduce
+2: Finished reduce in 0.019s
+2.0.PRE: Performing Proof Simplification...
+2.0.N: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+2.0.N: Proof Simplification Iteration 1	[0.00 s]
+2.0.N: Proof Simplification Iteration 2	[0.02 s]
+2.0.N: Proof Simplification Iteration 3	[0.03 s]
+2.0.PRE: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 2.0.PRE: The property "stack2.u_symbolic_model.ast_symbolic_top" was proven in 0.00 s.
+2.0.N: Proof Simplification Iteration 4	[0.04 s]
+2.0.N: Proof Simplification Iteration 5	[0.05 s]
+2.0.N: Proof Simplification Iteration 6	[0.06 s]
+2.0.N: Proof Simplification Iteration 7	[0.07 s]
+2.0.PRE: Proof Simplification completed in 0.11 s
+INFO (IPF059): 2: Completed proof on task: "<embedded>"
+proven
+[<embedded>] % 
+[<embedded>] % # 10. Prove individual data and memory lemmas
+[<embedded>] % prove -property {
+    lemma_sym_second*
+    lemma_sym_third*
+    lemma_sym_memory
+} -with_proven -time_limit 60s
+INFO (IPF036): Starting proof on task: "<embedded>", 6 properties to prove with 5 already proven/unreachable
+INFO (IPF031): Settings used for proof thread 3:
+    orchestration                 = on
+    time_limit                    = 60s
+    per_property_time_limit       = 1s * 10 ^ scan
+    engine_mode                   = auto
+    proofgrid_per_engine_max_jobs = 1
+    max engine jobs               = auto
+    proofgrid_mode                = local
+    proofgrid_restarts            = 10
+3: Using multistage preprocessing
+3: Starting reduce
+3: Finished reduce in 0.018s
+3.0.PRE: Performing Proof Simplification...
+3.0.N: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+3.0.N: Proof Simplification Iteration 1	[0.00 s]
+3.0.N: Proof Simplification Iteration 2	[0.02 s]
+3.0.N: Proof Simplification Iteration 3	[0.03 s]
+3.0.PRE: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 3.0.PRE: The property "lemma_sym_second_reg" was proven in 0.00 s.
+3.0.PRE: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 3.0.PRE: The property "lemma_sym_second_q" was proven in 0.00 s.
+3.0.PRE: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 3.0.PRE: The property "lemma_sym_third_reg" was proven in 0.00 s.
+3.0.PRE: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 3.0.PRE: The property "lemma_sym_third_q" was proven in 0.00 s.
+3.0.PRE: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 3.0.PRE: The property "lemma_sym_third_q1" was proven in 0.00 s.
+3.0.PRE: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 3.0.PRE: The property "lemma_sym_memory" was proven in 0.00 s.
+3.0.N: Proof Simplification Iteration 4	[0.04 s]
+3.0.N: Proof Simplification Iteration 5	[0.05 s]
+3.0.N: Proof Simplification Iteration 6	[0.06 s]
+3.0.N: Proof Simplification Iteration 7	[0.07 s]
+3.0.N: Proof Simplification Iteration 8	[0.08 s]
+3.0.PRE: Proof Simplification completed in 0.12 s
+INFO (IPF059): 3: Completed proof on task: "<embedded>"
+
+==============================================================
+SUMMARY
+==============================================================
+           Properties Considered              : 6
+                 assertions                   : 6
+                  - proven                    : 6
+                  - bounded_proven (user)     : 0
+                  - bounded_proven (auto)     : 0
+                  - marked_proven             : 0
+                  - cex                       : 0
+                  - ar_cex                    : 0
+                  - undetermined              : 0
+                  - unknown                   : 0
+                  - error                     : 0
+                 covers                       : 0
+                  - unreachable               : 0
+                  - bounded_unreachable (user): 0
+                  - covered                   : 0
+                  - ar_covered                : 0
+                  - undetermined              : 0
+                  - unknown                   : 0
+                  - error                     : 0
+proven
+[<embedded>] % 
+[<embedded>] % # 11. Complete all assertions and covers
+[<embedded>] % prove -all -with_proven -time_limit 120s
+INFO (IPF036): Starting proof on task: "<embedded>", 108 properties to prove with 11 already proven/unreachable
+INFO (IPF031): Settings used for proof thread 4:
+    orchestration                 = on
+    time_limit                    = 120s
+    per_property_time_limit       = 1s * 10 ^ scan
+    engine_mode                   = auto
+    proofgrid_per_engine_max_jobs = 1
+    max engine jobs               = auto
+    proofgrid_mode                = local
+    proofgrid_restarts            = 10
+4: Using multistage preprocessing
+4: Starting reduce
+4: Finished reduce in 0.021s
+4.0.PRE: Performing Proof Simplification...
+4.0.N: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+4.0.N: Proof Simplification Iteration 1	[0.00 s]
+4.0.N: Proof Simplification Iteration 2	[0.02 s]
+4.0.N: A max_length bound was found. The shortest trace is no longer than 1 cycles. [0.05 s]
+INFO (IPF008): 4.0.N: A max_length bound of 1 was found for the property "stack2.u_baseline_sva.ast_reset_state:precondition1" in 0.00 s.
+4.0.N: A max_length bound was found. The shortest trace is no longer than 1 cycles. [0.05 s]
+INFO (IPF008): 4.0.N: A max_length bound of 1 was found for the property "stack2.u_baseline_sva.ast_reset_s0:precondition1" in 0.00 s.
+4.0.N: A max_length bound was found. The shortest trace is no longer than 1 cycles. [0.05 s]
+INFO (IPF008): 4.0.N: A max_length bound of 1 was found for the property "stack2.u_baseline_sva.ast_reset_s1:precondition1" in 0.00 s.
+4.0.N: A max_length bound was found. The shortest trace is no longer than 1 cycles. [0.05 s]
+INFO (IPF008): 4.0.N: A max_length bound of 1 was found for the property "stack2.u_baseline_sva.ast_reset_s2:precondition1" in 0.00 s.
+4.0.N: A max_length bound was found. The shortest trace is no longer than 1 cycles. [0.05 s]
+INFO (IPF008): 4.0.N: A max_length bound of 1 was found for the property "stack2.u_baseline_sva.ast_reset_spr:precondition1" in 0.00 s.
+4.0.N: A max_length bound was found. The shortest trace is no longer than 1 cycles. [0.05 s]
+INFO (IPF008): 4.0.N: A max_length bound of 1 was found for the property "stack2.u_baseline_sva.ast_reset_spw:precondition1" in 0.00 s.
+4.0.N: Proof Simplification Iteration 3	[0.03 s]
+4.0.N: Proof Simplification Iteration 4	[0.04 s]
+4.0.N: Proof Simplification Iteration 5	[0.05 s]
+4.0.N: Proof Simplification Iteration 6	[0.06 s]
+4.0.N: Proof Simplification Iteration 7	[0.07 s]
+4.0.PRE: Proof Simplification completed in 0.12 s
+4.0.N: Identified and disabled 16 duplicated targets.
+4: About to start ProofGrid in its own thread with a limit of 10000 pending notifications and a limit of 10 traces.
+4: =============================== ProofGrid start ===============================
+4: ProofGrid usable level: 92
+4: Initial ProofGrid level: 1
+4: ProofGrid is starting event handling
+4.0.Hp: Proofgrid shell started at 11228@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_5
+4.0.Hp: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+4.0.Hp: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+4.0.N: Proofgrid shell started at 11227@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_5
+4.0.N: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+4.0.N: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+4.0.N: Next scan (0) will use per property time limit: 1s * 10 ^ 0 = 1s
+4.0.N: Starting proof for property "stack2.u_assumptions.asm_no_underflow:precondition1"	[0.00 s].
+4.0.N: Starting proof for property "stack2.u_baseline_sva.ast_spr_pop:precondition1"	[0.00 s].
+4.0.N: Starting proof for property "stack2.u_baseline_sva.ast_spw_pop:precondition1"	[0.00 s].
+4.0.N: Starting proof for property "stack2.u_baseline_sva.ast_s1_pop:precondition1"	[0.00 s].
+4.0.N: Starting proof for property "stack2.u_baseline_sva.ast_read_address:precondition1"	[0.00 s].
+4.0.N: Trace Attempt  1	[0.01 s]
+4.0.N: Trace Attempt  1	[0.02 s]
+4.0.Bm: Proofgrid shell started at 11264@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_5
+4.0.Bm: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+4.0.Ht: Proofgrid shell started at 11263@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_5
+4.0.Bm: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+4.0.N: Trace Attempt  2	[0.03 s]
+4.0.N: Trace Attempt  3	[0.03 s]
+4.0.Ht: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+4.0.Bm: Trace Attempt  1	[0.01 s]
+4.0.Bm: A trace with 1 cycles was found. [0.02 s]
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_reset_state:precondition1" was covered in 1 cycles in 0.08 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_reset_s0:precondition1" was covered in 1 cycles in 0.08 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_reset_s1:precondition1" was covered in 1 cycles in 0.08 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_reset_s2:precondition1" was covered in 1 cycles in 0.08 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_reset_spr:precondition1" was covered in 1 cycles in 0.08 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_reset_spw:precondition1" was covered in 1 cycles in 0.08 s.
+4.0.Bm: Trace Attempt  2	[0.02 s]
+4.0.Ht: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+4.0.Bm: Trace Attempt  3	[0.02 s]
+4.0.Bm: A trace with 3 cycles was found. [0.02 s]
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_A_hold:precondition1" was covered in 3 cycles in 0.11 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_spr_hold:precondition1" was covered in 3 cycles in 0.11 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_s0_input:precondition1" was covered in 3 cycles in 0.11 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_s1_hold:precondition1" was covered in 3 cycles in 0.11 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_s2_hold:precondition1" was covered in 3 cycles in 0.11 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_write_address:precondition1" was covered in 3 cycles in 0.11 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.cov_up" was covered in 3 cycles in 0.11 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.cov_state_A" was covered in 3 cycles in 0.11 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.cov_A_hold" was covered in 3 cycles in 0.11 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_symbolic_model.ast_symbolic_top:precondition1" was covered in 3 cycles in 0.11 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_spw_hold:precondition1" was covered in 3 cycles in 0.11 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_symbolic_model.cov_symbolic_top" was covered in 3 cycles in 0.11 s.
+4.0.Bm: A trace with 3 cycles was found. [0.02 s]
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_assumptions.asm_no_overflow:precondition1" was covered in 3 cycles in 0.13 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_A_push:precondition1" was covered in 3 cycles in 0.13 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_s0_hold:precondition1" was covered in 3 cycles in 0.13 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.cov_dup" was covered in 3 cycles in 0.13 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.cov_A_push" was covered in 3 cycles in 0.13 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_spr_push:precondition1" was covered in 3 cycles in 0.13 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_spw_push:precondition1" was covered in 3 cycles in 0.13 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_s1_push:precondition1" was covered in 3 cycles in 0.13 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_s2_push:precondition1" was covered in 3 cycles in 0.13 s.
+4.0.Bm: A trace with 3 cycles was found. [0.02 s]
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.cov_dup_up" was covered in 3 cycles in 0.15 s.
+4.0.Oh: Proofgrid shell started at 11266@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_5
+4.0.Bm: A trace with 3 cycles was found. [0.02 s]
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.cov_nop" was covered in 3 cycles in 0.17 s.
+4.0.Oh: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+4.0.Mpcustom4: Proofgrid shell started at 11265@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_5
+4.0.Hp: A proof was found: No trace exists. [0.12 s]
+INFO (IPF057): 4.0.Hp: The property "stack2.u_baseline_sva.ast_read_enable" was proven in 0.25 s.
+4.0.Hp: A proof was found: No trace exists. [0.12 s]
+INFO (IPF057): 4.0.Hp: The property "stack2.u_baseline_sva.ast_read_address" was proven in 0.25 s.
+4.0.Hp: A proof was found: No trace exists. [0.12 s]
+INFO (IPF057): 4.0.Hp: The property "stack2.u_baseline_sva.ast_write_address" was proven in 0.25 s.
+4.0.Mpcustom4: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+4.0.Oh: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+4.0.Bm: Trace Attempt  4	[0.04 s]
+4.0.AM: Proofgrid shell started at 11289@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_5
+4.0.Mpcustom4: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+4.0.AM: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+4.0.AM: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+4.0.L: Proofgrid shell started at 11267@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_5
+4.0.Ht: Trace Attempt  1	[0.04 s]
+4.0.Ht: Trace Attempt  2	[0.05 s]
+4.0.L: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+4.0.Ht: Trace Attempt  3	[0.05 s]
+4: ProofGrid is temporarily paused because there are too many pending traces.
+4: ProofGrid is resuming to work after pausing for 0s. The amount of pending traces decreased.
+4.0.Bm: A trace with 4 cycles was found. [0.06 s]
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_assumptions.asm_no_underflow:precondition1" was covered in 4 cycles in 0.20 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_A_pop:precondition1" was covered in 4 cycles in 0.20 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.cov_drop_up" was covered in 4 cycles in 0.20 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.cov_A_pop" was covered in 4 cycles in 0.20 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_spr_pop:precondition1" was covered in 4 cycles in 0.20 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_spw_pop:precondition1" was covered in 4 cycles in 0.20 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_s1_pop:precondition1" was covered in 4 cycles in 0.20 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_read_address:precondition1" was covered in 4 cycles in 0.20 s.
+4.0.B: Proofgrid shell started at 11282@mo.ece.pdx.edu(local) jg_9187_mo.ece.pdx.edu_5
+4.0.AM: Next scan (0) will use per property time limit: 1s * 10 ^ 0 = 1s
+4.0.AM: Starting proof for property "stack2.u_assumptions.asm_no_underflow:precondition1"	[0.00 s].
+4.0.AM: Starting proof for property "stack2.u_baseline_sva.ast_spr_pop:precondition1"	[0.00 s].
+4.0.AM: Starting proof for property "stack2.u_baseline_sva.ast_spw_pop:precondition1"	[0.00 s].
+4.0.AM: Starting proof for property "stack2.u_baseline_sva.ast_s1_pop:precondition1"	[0.00 s].
+4.0.AM: Starting proof for property "stack2.u_baseline_sva.ast_read_address:precondition1"	[0.00 s].
+4.0.N: Trace Attempt  3	[0.08 s]
+4.0.N: Trace Attempt  1	[0.10 s]
+4.0.N: Stopped processing property "stack2.u_assumptions.asm_no_underflow:precondition1"	[0.25 s].
+4.0.N: Stopped processing property "stack2.u_baseline_sva.ast_spr_pop:precondition1"	[0.25 s].
+4.0.N: Stopped processing property "stack2.u_baseline_sva.ast_spw_pop:precondition1"	[0.25 s].
+4.0.N: Stopped processing property "stack2.u_baseline_sva.ast_s1_pop:precondition1"	[0.25 s].
+4.0.N: Stopped processing property "stack2.u_baseline_sva.ast_read_address:precondition1"	[0.25 s].
+4.0.N: Starting proof for property "stack2.u_baseline_sva.ast_reset_state"	[0.00 s].
+4.0.N: Trace Attempt  1	[0.01 s]
+4.0.N: Trace Attempt  1	[0.01 s]
+4.0.N: Trace Attempt  2	[0.01 s]
+4.0.N: Trace Attempt  2	[0.02 s]
+4.0.N: Trace Attempt  1	[0.03 s]
+4.0.N: Trace Attempt  2	[0.03 s]
+4.0.N: Validation of fixpoint was successful. Time = 0.00
+4.0.N: A proof was found: No trace exists. [0.03 s]
+INFO (IPF057): 4.0.N: The property "stack2.u_baseline_sva.ast_reset_state" was proven in 0.00 s.
+4.0.N: Stopped processing property "stack2.u_baseline_sva.ast_reset_state"	[0.02 s].
+4.0.Ht: Trace Attempt  4	[0.06 s]
+4: ProofGrid is temporarily paused because there are too many pending traces.
+4: ProofGrid is resuming to work after pausing for 0s. The amount of pending traces decreased.
+4.0.Ht: A trace with 4 cycles was found. [0.06 s]
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.ast_s0_drop_normal:precondition1" was covered in 4 cycles in 0.06 s.
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.cov_drop" was covered in 4 cycles in 0.06 s.
+4.0.Ht: Trace Attempt  5	[0.06 s]
+4.0.Ht: A trace with 5 cycles was found. [0.07 s]
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.ast_B_hold:precondition1" was covered in 5 cycles in 0.08 s.
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.cov_state_B" was covered in 5 cycles in 0.08 s.
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.cov_B_hold" was covered in 5 cycles in 0.08 s.
+4.0.Bm: Trace Attempt  5	[0.08 s]
+4.0.Mpcustom4: Trace Attempt  1	[0.05 s]
+4.0.Mpcustom4: Trace Attempt  2	[0.06 s]
+4.0.Oh: A proof was found: No trace exists. [0.07 s]
+INFO (IPF057): 4.0.Oh: The property "stack2.u_baseline_sva.ast_reset_s0" was proven in 0.08 s.
+4.0.Oh: A proof was found: No trace exists. [0.07 s]
+INFO (IPF057): 4.0.Oh: The property "stack2.u_baseline_sva.ast_reset_s1" was proven in 0.08 s.
+4.0.Oh: A proof was found: No trace exists. [0.08 s]
+INFO (IPF057): 4.0.Oh: The property "stack2.u_baseline_sva.ast_reset_s2" was proven in 0.08 s.
+4.0.Oh: A proof was found: No trace exists. [0.08 s]
+INFO (IPF057): 4.0.Oh: The property "stack2.u_baseline_sva.ast_reset_spr" was proven in 0.08 s.
+4.0.Oh: A proof was found: No trace exists. [0.09 s]
+INFO (IPF057): 4.0.Oh: The property "stack2.u_baseline_sva.ast_reset_spw" was proven in 0.08 s.
+4.0.L: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+4.0.L: Using trace diversification with seed 1 (0.05)
+4.0.L: Using LRU state removal heuristic
+4.0.L: Using states from traces to { (reset) }
+4.0.L: Trace Attempt  3	[0.07 s]
+4.0.AM: Stopped processing property "stack2.u_assumptions.asm_no_underflow:precondition1"	[0.06 s].
+4.0.AM: Stopped processing property "stack2.u_baseline_sva.ast_spr_pop:precondition1"	[0.06 s].
+4.0.AM: Stopped processing property "stack2.u_baseline_sva.ast_spw_pop:precondition1"	[0.06 s].
+4.0.AM: Stopped processing property "stack2.u_baseline_sva.ast_s1_pop:precondition1"	[0.06 s].
+4.0.AM: Stopped processing property "stack2.u_baseline_sva.ast_read_address:precondition1"	[0.06 s].
+4.0.AM: Starting proof for property "stack2.u_baseline_sva.ast_reset_state"	[0.00 s].
+4.0.AM: Trace Attempt  1	[0.01 s]
+4.0.AM: Trace Attempt  2	[0.02 s]
+4.0.AM: Trace Attempt  3	[0.03 s]
+4.0.AM: Trace Attempt  4	[0.05 s]
+4.0.AM: Trace Attempt  5	[0.06 s]
+4.0.N: Starting proof for property "stack2.u_baseline_sva.ast_reset_s0"	[0.00 s].
+4.0.N: Trace Attempt  1	[0.01 s]
+4.0.N: Trace Attempt  1	[0.01 s]
+4.0.N: Trace Attempt  2	[0.01 s]
+4.0.N: Trace Attempt  2	[0.02 s]
+4.0.N: Trace Attempt  1	[0.02 s]
+4.0.N: Trace Attempt  2	[0.03 s]
+4.0.N: Validation of fixpoint was successful. Time = 0.00
+4.0.N: Stopped processing property "stack2.u_baseline_sva.ast_reset_s0"	[0.02 s].
+4.0.N: Starting proof for property "stack2.u_baseline_sva.ast_state_onehot"	[0.00 s].
+4.0.Ht: A trace with 5 cycles was found. [0.12 s]
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.ast_B_push:precondition1" was covered in 5 cycles in 0.11 s.
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.cov_B_push" was covered in 5 cycles in 0.11 s.
+4.0.Ht: A trace with 5 cycles was found. [0.13 s]
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.cov_consecutive_push" was covered in 5 cycles in 0.13 s.
+4.0.Oh: bwd trail(1): 1 0.179228s
+4.0.Oh: All properties either determined or skipped. [0.21 s]
+4.0.B: OS virtual memory limit : 64.00 GiB / 128.00 GiB
+4.0.AM: Trace Attempt  1	[0.07 s]
+4.0.AM: Stopped processing property "stack2.u_baseline_sva.ast_reset_state"	[0.05 s].
+4.0.AM: Starting proof for property "stack2.u_baseline_sva.ast_reset_s0"	[0.00 s].
+4.0.AM: Trace Attempt  1	[0.01 s]
+4.0.AM: Trace Attempt  2	[0.01 s]
+4.0.AM: Trace Attempt  3	[0.02 s]
+4.0.AM: Trace Attempt  4	[0.02 s]
+4.0.AM: Trace Attempt  5	[0.02 s]
+4.0.AM: Trace Attempt  1	[0.03 s]
+4.0.AM: Trace Attempt  2	[0.05 s]
+4.0.AM: Validation of fixpoint was successful. Time = 0.00
+4.0.AM: Stopped processing property "stack2.u_baseline_sva.ast_reset_s0"	[0.00 s].
+4.0.AM: Starting proof for property "stack2.u_baseline_sva.ast_state_onehot"	[0.00 s].
+4.0.AM: Trace Attempt  1	[0.01 s]
+4.0.AM: Trace Attempt  2	[0.03 s]
+4.0.N: Trace Attempt  1	[0.01 s]
+4.0.N: Trace Attempt  1	[0.02 s]
+4.0.N: Trace Attempt  2	[0.03 s]
+4.0.Ht: Trace Attempt  6	[0.23 s]
+4.0.Ht: A trace with 6 cycles was found. [0.23 s]
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.ast_B_pop:precondition1" was covered in 6 cycles in 0.15 s.
+4: ProofGrid is temporarily paused because there are too many pending traces.
+4: ProofGrid is resuming to work after pausing for 0s. The amount of pending traces decreased.
+4.0.Ht: A trace with 6 cycles was found. [0.24 s]
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.ast_C_hold:precondition1" was covered in 6 cycles in 0.17 s.
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.ast_s2_refill:precondition1" was covered in 6 cycles in 0.17 s.
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.cov_state_C" was covered in 6 cycles in 0.17 s.
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.cov_C_hold" was covered in 6 cycles in 0.17 s.
+4: ProofGrid usable level: 48
+4.0.Oh: Exited with Success (@ 0.46 s)
+4: ProofGrid usable level: 48
+4.0.L: Using states from traces to { stack2.u_baseline_sva.ast_A_hold:precondition1 (2) }
+4.0.L: Trace Attempt  3	[0.18 s]
+4.0.B: clocks: 1, declared: 1, looping: 0, posedge: 1, negedge: 0, noedge: 0, bothedge: 0
+4.0.B: Next scan (0) will use per property time limit: 1s * 10 ^ 0 = 1s
+4.0.B: Starting proof for property "stack2.u_baseline_sva.ast_state_onehot"	[0.00 s].
+4.0.B: Trace Attempt  1	[0.01 s]
+4.0.B: Trace Attempt  2	[0.02 s]
+4.0.B: Trace Attempt  3	[0.02 s]
+4.0.B: Trace Attempt  4	[0.05 s]
+4.0.AM: Trace Attempt  3	[0.04 s]
+4.0.AM: Trace Attempt  4	[0.06 s]
+4.0.AM: Trace Attempt  5	[0.06 s]
+4.0.AM: Trace Attempt  1	[0.07 s]
+4.0.AM: Trace Attempt  2	[0.09 s]
+4.0.AM: Validation of fixpoint was successful. Time = 0.00
+4.0.AM: A proof was found: No trace exists. [0.10 s]
+INFO (IPF057): 4.0.AM: The property "stack2.u_baseline_sva.ast_state_onehot" was proven in 0.06 s.
+4.0.AM: Stopped processing property "stack2.u_baseline_sva.ast_state_onehot"	[0.07 s].
+4.0.N: Trace Attempt  2	[0.05 s]
+4.0.N: Trace Attempt  1	[0.06 s]
+4.0.N: Trace Attempt  2	[0.07 s]
+4.0.N: Trace Attempt  3	[0.07 s]
+4.0.N: Trace Attempt  3	[0.09 s]
+4.0.N: Trace Attempt  1	[0.10 s]
+4.0.N: Trace Attempt  2	[0.11 s]
+4.0.N: Trace Attempt  3	[0.11 s]
+4.0.N: Trace Attempt  4	[0.13 s]
+4.0.N: Trace Attempt  1	[0.15 s]
+4.0.Ht: A trace with 6 cycles was found. [0.24 s]
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.ast_C_push:precondition1" was covered in 6 cycles in 0.22 s.
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.cov_C_push" was covered in 6 cycles in 0.22 s.
+4.0.Ht: A trace with 6 cycles was found. [0.26 s]
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.cov_B_pop" was covered in 6 cycles in 0.23 s.
+4.0.L: Using states from traces to { stack2.u_baseline_sva.ast_s0_input:precondition1 (3) }
+4.0.L: Trace Attempt  3	[0.25 s]
+4.0.L: Using states from traces to { stack2.u_assumptions.asm_no_overflow:precondition1 (4) }
+4.0.L: Trace Attempt  3	[0.31 s]
+4.0.B: Trace Attempt  5	[0.10 s]
+4.0.AM: Starting proof for property "stack2.u_baseline_sva.ast_A_hold"	[0.00 s].
+4.0.N: Trace Attempt  2	[0.15 s]
+4.0.N: Validation of fixpoint was successful. Time = 0.00
+4.0.N: Stopped processing property "stack2.u_baseline_sva.ast_state_onehot"	[0.13 s].
+4.0.N: Starting proof for property "stack2.u_baseline_sva.ast_A_hold"	[0.00 s].
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_A_hold" was proven in 0.23 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_A_push" was proven in 0.23 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_A_pop" was proven in 0.23 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_B_hold" was proven in 0.23 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_B_push" was proven in 0.23 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_B_pop" was proven in 0.23 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_C_hold" was proven in 0.23 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_C_push" was proven in 0.23 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_C_pop" was proven in 0.23 s.
+4.0.Ht: A trace with 6 cycles was found. [0.36 s]
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.cov_mixed_operations" was covered in 6 cycles in 0.25 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_D_hold" was proven in 0.25 s.
+4.0.N: Stopped processing property "stack2.u_baseline_sva.ast_A_hold"	[0.02 s].
+4.0.N: Starting proof for property "stack2.u_baseline_sva.ast_C_pop:precondition1"	[0.00 s].
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_D_push" was proven in 0.25 s.
+4.0.AM: Stopped processing property "stack2.u_baseline_sva.ast_A_hold"	[0.02 s].
+4.0.AM: Starting proof for property "stack2.u_baseline_sva.ast_C_pop:precondition1"	[0.00 s].
+4.0.N: Trace Attempt  1	[0.00 s]
+4.0.N: Trace Attempt  1	[0.01 s]
+4.0.N: Trace Attempt  2	[0.01 s]
+4.0.N: Trace Attempt  3	[0.01 s]
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_D_pop" was proven in 0.25 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_spr_pop" was proven in 0.25 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_spw_pop" was proven in 0.25 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_spr_push" was proven in 0.25 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_spw_push" was proven in 0.25 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_spr_hold" was proven in 0.25 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_spw_hold" was proven in 0.25 s.
+4.0.Ht: Trace Attempt  7	[0.39 s]
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_s0_input" was proven in 0.25 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_s0_drop_normal" was proven in 0.25 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_s0_drop_D" was proven in 0.25 s.
+4.0.AM: Trace Attempt  1	[0.01 s]
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_s0_hold" was proven in 0.25 s.
+4.0.B: Stopped processing property "stack2.u_baseline_sva.ast_state_onehot"	[0.06 s].
+4.0.B: Starting proof for property "stack2.u_baseline_sva.ast_C_pop:precondition1"	[0.00 s].
+4.0.N: Trace Attempt  3	[0.02 s]
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_s1_pop" was proven in 0.26 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_s1_push" was proven in 0.26 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_s1_refill" was proven in 0.26 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_s1_hold" was proven in 0.26 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_s2_push" was proven in 0.26 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_s2_refill" was proven in 0.26 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_s2_hold" was proven in 0.26 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_baseline_sva.ast_write_enable" was proven in 0.26 s.
+4.0.L: Using states from traces to { stack2.u_baseline_sva.cov_dup_up (5) }
+4.0.B: Trace Attempt  1	[0.00 s]
+4.0.B: Trace Attempt  2	[0.01 s]
+4.0.B: Trace Attempt  3	[0.01 s]
+4.0.AM: Trace Attempt  2	[0.03 s]
+4.0.N: Trace Attempt  1	[0.03 s]
+4.0.N: Trace Attempt  2	[0.03 s]
+4.0.N: Trace Attempt  3	[0.03 s]
+4.0.Ht: A trace with 7 cycles was found. [0.39 s]
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.ast_C_pop:precondition1" was covered in 7 cycles in 0.27 s.
+4.0.Mpcustom4: A proof was found: No trace exists. [0.00 s]
+INFO (IPF057): 4.0.Mpcustom4: The property "stack2.u_symbolic_model.ast_symbolic_depth" was proven in 0.28 s.
+4.0.Mpcustom4: Trace Attempt  3	[0.38 s]
+4.0.N: Stopped processing property "stack2.u_baseline_sva.ast_C_pop:precondition1"	[0.03 s].
+4.0.N: Starting proof for property "stack2.u_baseline_sva.ast_D_hold:precondition1"	[0.00 s].
+4.0.N: Starting proof for property "stack2.u_baseline_sva.ast_s1_refill:precondition1"	[0.00 s].
+4.0.Ht: A trace with 7 cycles was found. [0.40 s]
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.ast_D_hold:precondition1" was covered in 7 cycles in 0.29 s.
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.cov_state_D" was covered in 7 cycles in 0.29 s.
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.cov_D_hold" was covered in 7 cycles in 0.29 s.
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.ast_s1_refill:precondition1" was covered in 7 cycles in 0.29 s.
+4: ProofGrid is temporarily paused because there are too many pending traces.
+4: ProofGrid is resuming to work after pausing for 0s. The amount of pending traces decreased.
+4.0.Bm: Trace Attempt  7	[0.42 s]
+4.0.Bm: A trace with 7 cycles was found. [0.46 s]
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.cov_C_pop" was covered in 7 cycles in 0.49 s.
+4.0.Bm: A trace with 7 cycles was found. [0.46 s]
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.ast_D_push:precondition1" was covered in 7 cycles in 0.51 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.cov_D_push" was covered in 7 cycles in 0.51 s.
+4.0.L: Trace Attempt  3	[0.38 s]
+4.0.B: Trace Attempt  4	[0.05 s]
+4.0.AM: Stopped processing property "stack2.u_baseline_sva.ast_C_pop:precondition1"	[0.08 s].
+4.0.AM: Starting proof for property "stack2.u_baseline_sva.ast_D_push:precondition1"	[0.00 s].
+4.0.AM: Trace Attempt  1	[0.02 s]
+4.0.AM: Trace Attempt  2	[0.03 s]
+4.0.N: Trace Attempt  1	[0.00 s]
+4.0.N: Trace Attempt  1	[0.00 s]
+4.0.N: Stopped processing property "stack2.u_baseline_sva.ast_D_hold:precondition1"	[0.06 s].
+4.0.N: Stopped processing property "stack2.u_baseline_sva.ast_s1_refill:precondition1"	[0.06 s].
+4.0.N: Starting proof for property "stack2.u_baseline_sva.ast_D_push:precondition1"	[0.00 s].
+4.0.N: Trace Attempt  1	[0.00 s]
+4.0.N: Trace Attempt  1	[0.00 s]
+4.0.N: Trace Attempt  2	[0.01 s]
+4.0.N: Trace Attempt  2	[0.01 s]
+4.0.N: Trace Attempt  1	[0.02 s]
+4.0.N: Trace Attempt  2	[0.02 s]
+4.0.N: Trace Attempt  3	[0.02 s]
+4.0.N: Trace Attempt  3	[0.03 s]
+4.0.N: Trace Attempt  1	[0.04 s]
+4.0.N: Trace Attempt  2	[0.04 s]
+4.0.N: Trace Attempt  3	[0.04 s]
+4.0.N: Trace Attempt  4	[0.04 s]
+4.0.Mpcustom4: Trace Attempt  4	[0.44 s]
+4.0.L: Using states from traces to { stack2.u_assumptions.asm_no_underflow:precondition1 (6) }
+4.0.AM: Trace Attempt  3	[0.05 s]
+4.0.N: Trace Attempt  4	[0.06 s]
+4.0.Bm: Trace Attempt  8	[0.49 s]
+4.0.AM: Trace Attempt  4	[0.07 s]
+4.0.L: Trace Attempt  3	[0.44 s]
+4.0.AM: Stopped processing property "stack2.u_baseline_sva.ast_D_push:precondition1"	[0.00 s].
+4.0.AM: Starting proof for property "stack2.u_baseline_sva.ast_D_pop:precondition1"	[0.00 s].
+4.0.AM: Trace Attempt  1	[0.01 s]
+4.0.N: Trace Attempt  1	[0.07 s]
+4.0.N: Stopped processing property "stack2.u_baseline_sva.ast_D_push:precondition1"	[0.00 s].
+4.0.N: Starting proof for property "stack2.u_baseline_sva.ast_D_pop:precondition1"	[0.00 s].
+4.0.N: Trace Attempt  1	[0.00 s]
+4.0.N: Trace Attempt  1	[0.01 s]
+4.0.N: Trace Attempt  2	[0.01 s]
+4.0.N: Trace Attempt  3	[0.01 s]
+4.0.Ht: Trace Attempt  8	[0.49 s]
+4.0.Ht: A trace with 8 cycles was found. [0.49 s]
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.ast_D_pop:precondition1" was covered in 8 cycles in 0.36 s.
+4.0.B: Stopped processing property "stack2.u_baseline_sva.ast_C_pop:precondition1"	[0.10 s].
+4.0.B: Starting proof for property "stack2.u_baseline_sva.ast_D_pop:precondition1"	[0.00 s].
+4.0.B: Trace Attempt  1	[0.00 s]
+4.0.B: Trace Attempt  2	[0.01 s]
+4.0.AM: Trace Attempt  2	[0.01 s]
+4.0.AM: Trace Attempt  3	[0.02 s]
+4.0.B: Trace Attempt  3	[0.01 s]
+4.0.Bm: A trace with 8 cycles was found. [0.51 s]
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.cov_D_pop" was covered in 8 cycles in 0.55 s.
+INFO (IPF047): 4.0.Bm: The cover property "stack2.u_baseline_sva.cov_consecutive_pop" was covered in 8 cycles in 0.55 s.
+4.0.Mpcustom4: Trace Attempt  5	[0.48 s]
+4.0.B: Stopped processing property "stack2.u_baseline_sva.ast_D_pop:precondition1"	[0.02 s].
+4.0.B: Starting proof for property "stack2.u_baseline_sva.ast_s0_drop_D:precondition1"	[0.00 s].
+4.0.AM: Stopped processing property "stack2.u_baseline_sva.ast_D_pop:precondition1"	[0.04 s].
+4.0.AM: Starting proof for property "stack2.u_baseline_sva.ast_s0_drop_D:precondition1"	[0.00 s].
+4.0.Ht: A trace with 8 cycles was found. [0.50 s]
+INFO (IPF047): 4.0.Ht: The cover property "stack2.u_baseline_sva.ast_s0_drop_D:precondition1" was covered in 8 cycles in 0.40 s.
+4: ProofGrid is temporarily paused because there are too many pending traces.
+4: ProofGrid is resuming to work after pausing for 0s. The amount of pending traces decreased.
+4.0.N: Trace Attempt  3	[0.03 s]
+4.0.Ht: Trace Attempt  9	[0.53 s]
+4.0.Mpcustom4: Trace Attempt  5	[0.52 s]
+4.0.L: Using states from traces to { stack2.u_baseline_sva.ast_s0_drop_normal:precondition1 (7) }
+4.0.L: Trace Attempt  3	[0.49 s]
+4.0.B: Trace Attempt  1	[0.00 s]
+4.0.B: Trace Attempt  2	[0.01 s]
+4.0.B: Stopped processing property "stack2.u_baseline_sva.ast_s0_drop_D:precondition1"	[0.02 s].
+4.0.B: Last scan. Per property time limit: 0s
+4.0.B: Starting proof for property "stack2.u_symbolic_model.cov_symbolic_deep"	[0.00 s].
+4.0.B: Trace Attempt  1	[0.00 s]
+4.0.B: Trace Attempt  2	[0.01 s]
+4.0.B: Trace Attempt  3	[0.01 s]
+4.0.B: Trace Attempt  4	[0.02 s]
+4.0.AM: Trace Attempt  1	[0.00 s]
+4.0.AM: Stopped processing property "stack2.u_baseline_sva.ast_s0_drop_D:precondition1"	[0.02 s].
+4.0.AM: Last scan. Per property time limit: 0s
+4.0.AM: Starting proof for property "stack2.u_symbolic_model.cov_symbolic_deep"	[0.00 s].
+4.0.AM: Trace Attempt  1	[0.00 s]
+4.0.AM: Trace Attempt  2	[0.01 s]
+4.0.AM: Trace Attempt  3	[0.01 s]
+4.0.AM: Trace Attempt  4	[0.01 s]
+4.0.AM: Trace Attempt  5	[0.02 s]
+4.0.N: Trace Attempt  1	[0.06 s]
+4.0.N: Stopped processing property "stack2.u_baseline_sva.ast_D_pop:precondition1"	[0.07 s].
+4.0.N: Last scan. Per property time limit: 0s
+4.0.N: Starting proof for property "stack2.u_symbolic_model.cov_symbolic_deep"	[0.00 s].
+4.0.AM: Trace Attempt  1	[0.04 s]
+4.0.N: Trace Attempt  1	[0.01 s]
+4.0.N: Trace Attempt  1	[0.02 s]
+4.0.AM: Trace Attempt  2	[0.05 s]
+4.0.AM: Trace Attempt  3	[0.05 s]
+4.0.N: Trace Attempt  2	[0.02 s]
+4.0.N: Trace Attempt  3	[0.02 s]
+4.0.B: Trace Attempt  5	[0.06 s]
+4.0.AM: Trace Attempt  4	[0.06 s]
+4.0.L: Using states from traces to { stack2.u_baseline_sva.ast_B_hold:precondition1 (8) }
+4.0.AM: Trace Attempt  5	[0.06 s]
+4.0.L: Trace Attempt  3	[0.54 s]
+4.0.N: Trace Attempt  3	[0.05 s]
+4.0.N: Trace Attempt  1	[0.06 s]
+4.0.N: Trace Attempt  2	[0.06 s]
+4.0.N: Trace Attempt  3	[0.06 s]
+4.0.N: Trace Attempt  5	[0.06 s]
+4.0.L: Using states from traces to { stack2.u_baseline_sva.ast_C_hold:precondition1 (9) }
+4.0.N: Trace Attempt  5	[0.09 s]
+4.0.L: Trace Attempt  3	[0.59 s]
+4.0.N: Trace Attempt  1	[0.11 s]
+4.0.N: Trace Attempt  2	[0.11 s]
+4.0.N: Trace Attempt  3	[0.11 s]
+4.0.N: Trace Attempt  5	[0.11 s]
+4.0.L: Trace Attempt  4	[0.62 s]
+4.0.L: Using states from traces to { stack2.u_baseline_sva.ast_B_push:precondition1 (11) }
+4.0.L: Trace Attempt  3	[0.68 s]
+4.0.L: Using states from traces to { stack2.u_baseline_sva.cov_mixed_operations (12) }
+4.0.L: Trace Attempt  3	[0.72 s]
+4.0.L: Using states from traces to { stack2.u_baseline_sva.cov_consecutive_push (13) }
+4.0.L: Trace Attempt  3	[0.77 s]
+4: ProofGrid usable level: 1
+4.0.L: Using states from traces to { stack2.u_baseline_sva.ast_B_pop:precondition1 (14) }
+4.0.L: Trace Attempt  3	[0.83 s]
+4.0.L: Using states from traces to { stack2.u_baseline_sva.ast_C_pop:precondition1 (15) }
+4.0.L: Trace Attempt  3	[0.87 s]
+4.0.L: Using states from traces to { stack2.u_baseline_sva.ast_D_hold:precondition1 (16) }
+4.0.L: Trace Attempt  3	[0.92 s]
+4.0.L: Trace Attempt  4	[0.94 s]
+4.0.L: Trace Attempt  5	[0.99 s]
+4.0.L: Using states from traces to { stack2.u_baseline_sva.ast_D_push:precondition1 (20) }
+4.0.L: Trace Attempt  3	[1.08 s]
+4.0.L: Trace Attempt  4	[1.11 s]
+4.0.L: Trace Attempt  5	[1.16 s]
+4.0.L: Using states from traces to { stack2.u_symbolic_model.ast_symbolic_top:precondition1 (24) }
+4.0.L: Trace Attempt  3	[1.25 s]
+4.0.L: Trace Attempt  4	[1.28 s]
+4.0.L: Using states from traces to { stack2.u_baseline_sva.ast_D_pop:precondition1 (26) }
+4.0.L: Trace Attempt  3	[1.32 s]
+4.0.L: Using states from traces to { stack2.u_baseline_sva.ast_s0_drop_D:precondition1 (27) }
+4.0.L: Trace Attempt  3	[1.37 s]
+4.0.L: Trace Attempt  4	[1.40 s]
+4.0.L: Trace Attempt  5	[1.43 s]
+4.0.N: Trace Attempt  1	[3.95 s]
+4.0.N: Trace Attempt  2	[3.97 s]
+4.0.N: Trace Attempt  3	[3.97 s]
+4.0.Bm: Trace Attempt 60	[4.54 s]
+4.0.Mpcustom4: Trace Attempt 42	[4.67 s]
+4.0.B: Trace Attempt 61	[4.28 s]
+4.0.AM: Trace Attempt 59	[4.48 s]
+4.0.L: Trace Attempt 105	[5.43 s]
+4.0.N: Requesting engine job to terminate
+4.0.B: Requesting engine job to terminate
+4.0.AM: Requesting engine job to terminate
+4.0.Hp: Requesting engine job to terminate
+4.0.Ht: Requesting engine job to terminate
+4.0.Bm: Requesting engine job to terminate
+4.0.Mpcustom4: Requesting engine job to terminate
+4.0.L: Requesting engine job to terminate
+INFO (IPF144): 4: Initiating shutdown of proof [6.40 s]
+4.0.B: Trace Attempt 66	[5.26 s]
+4.0.B: A trace with 66 cycles was found. [5.78 s]
+INFO (IPF047): 4.0.B: The cover property "stack2.u_symbolic_model.cov_symbolic_deep" was covered in 66 cycles in 5.74 s.
+4.0.B: Stopped processing property "stack2.u_symbolic_model.cov_symbolic_deep"	[5.75 s].
+4.0.Hp: Interrupted (multi)
+4.0.Hp: All properties determined. [6.40 s]
+4.0.N: Trace Attempt 55	[5.11 s]
+4.0.N: Stopped processing property "stack2.u_symbolic_model.cov_symbolic_deep"	[5.75 s].
+4.0.N: All properties determined. [5.79 s]
+4.0.B: All properties determined. [5.83 s]
+4.0.AM: Trace Attempt 66	[5.66 s]
+4.0.AM: Stopped processing property "stack2.u_symbolic_model.cov_symbolic_deep"	[5.75 s].
+4.0.B: Exited with Success (@ 6.45 s)
+4: ProofGrid usable level: 0
+4.0.N: Exited with Success (@ 6.45 s)
+4.0.AM: All properties determined. [5.84 s]
+4.0.AM: Exited with Success (@ 6.48 s)
+4.0.Ht: Interrupted (multi)
+4.0.Ht: Trace Attempt 40	[1.60 s]
+4.0.Ht: All properties determined. [6.39 s]
+4.0.Hp: Exited with Success (@ 6.54 s)
+4.0.Bm: Trace Attempt 66	[5.85 s]
+4.0.Bm: All properties determined. [6.52 s]
+4.0.Bm: Exited with Success (@ 6.62 s)
+4.0.Mpcustom4: Trace Attempt 55	[6.25 s]
+4.0.Mpcustom4: All properties determined. [6.52 s]
+4.0.L: Trace Attempt 118	[6.23 s]
+4.0.L: All properties determined. [6.55 s]
+4.0.Ht: Exited with Success (@ 6.70 s)
+4.0.Mpcustom4: Exited with Success (@ 6.72 s)
+4.0.L: Exited with Success (@ 6.72 s)
+4: --------------------------------------------------------------
+ProofGrid Summary (utilization 98.01 %)
+--------------------------------------------------------------
+     engines started                               :     9
+     engine jobs started                           :     9
+
+    Average time in state (seconds)
+    ------------------------------------------------------
+    Engine  Pending     Running        Dead    Utilization
+    ------------------------------------------------------
+      N        0.13        6.36        0.00       98.04 %
+     Hp        0.08        6.39        0.00       98.82 %
+     Ht        0.09        6.30        0.00       98.53 %
+     Bm        0.09        6.31        0.00       98.63 %
+    Mpcustom4        0.12        6.27        0.00       98.15 %
+     Oh        0.11        0.22        0.00       66.41 %
+      L        0.13        6.25        0.00       97.98 %
+      B        0.18        6.06        0.00       97.07 %
+     AM        0.09        6.26        0.00       98.51 %
+    all        0.11        5.60        0.00       98.01 %
+
+    Total time in state (seconds)
+    -----------------------------------------
+            Pending     Running        Dead  
+    -----------------------------------------
+               1.02       50.43        0.00
+
+    Data read    : 1.95 MiB
+    Data written : 25.41 kiB
+
+4: All pending notifications were processed.
+INFO (IPF059): 4: Completed proof on task: "<embedded>"
+
+==============================================================
+SUMMARY
+==============================================================
+           Properties Considered              : 119
+                 assertions                   : 52
+                  - proven                    : 52 (100%)
+                  - bounded_proven (user)     : 0 (0%)
+                  - bounded_proven (auto)     : 0 (0%)
+                  - marked_proven             : 0 (0%)
+                  - cex                       : 0 (0%)
+                  - ar_cex                    : 0 (0%)
+                  - undetermined              : 0 (0%)
+                  - unknown                   : 0 (0%)
+                  - error                     : 0 (0%)
+                 covers                       : 67
+                  - unreachable               : 0 (0%)
+                  - bounded_unreachable (user): 0 (0%)
+                  - covered                   : 67 (100%)
+                  - ar_covered                : 0 (0%)
+                  - undetermined              : 0 (0%)
+                  - unknown                   : 0 (0%)
+                  - error                     : 0 (0%)
+determined
+[<embedded>] % 
+[<embedded>] % # 12. Save final FPV report
+[<embedded>] % report -file $out/fpv_report.txt -force
+[<embedded>] % 
+[<embedded>] % # 13. Measure formal coverage
+[<embedded>] % check_cov -measure -type {coi proof}
+ADcustom15: Custom engine code is hT3N1rhP11/52HrFRS21ROp2f/ECJeRB2BntpcbnUXI9txEn0zdUa6yl2TWPj7N3NPuT4PqrTcByNC8Y8xZERDPYtLU+lkjupMtGnuZsi0scX/UkX6MKbUjnZYu0JF9jxJvzyauAWHMhgbOtUkH2paXi8elOtkArQxMXfbm+r+FhEgEA
+INFO (ICOV028): Loading coverage metrics from prove/hunt results.
+INFO (ICOV033): Starting {coi} measurement for task {<embedded>}.
+INFO (ICOV034): Finished {coi} measurement for task {<embedded>}.
+INFO (ICOV029): Measuring {proof} coverage for task {<embedded>}.
+INFO (ICOV033): Starting {proof} measurement for task {<embedded>}.
+INFO (IPF031): Settings used for proof thread 6 {proof}:
+    orchestration                 = off
+    time_limit                    = 86398s
+    per_property_max_time_limit   = 86398s
+    per_property_time_limit       = 40185s * 3 ^ scan
+    engine_mode                   = AD ADcustom15 K N Ncustom6 I C AB AG 
+    proofgrid_per_engine_max_jobs = 1
+    proofgrid_max_jobs            = 9
+    max engine jobs               = AD ADcustom15 K N Ncustom6 I C AB AG, total 9 (max 9)
+    proofgrid_mode                = local
+    proofgrid_restarts            = 10
+INFO (ICOV047): Ncustom6: Coverage measurement of type "proof" finished for property "lemma_sym_depth" in 0.02s.
+    Completed 1 out of 43 properties.
+INFO (ICOV047): AG: Coverage measurement of type "proof" finished for property "lemma_sym_spw" in 0.17s.
+    Completed 2 out of 43 properties.
+INFO (ICOV047): Ncustom6: Coverage measurement of type "proof" finished for property "lemma_sym_spr" in 0.01s.
+    Completed 3 out of 43 properties.
+INFO (ICOV047): AB: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_read_enable" in 0.00s.
+    Completed 4 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_read_address" in 0.00s.
+    Completed 5 out of 43 properties.
+INFO (ICOV047): AB: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_write_address" in 0.00s.
+    Completed 6 out of 43 properties.
+INFO (ICOV047): AD: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_reset_s0" in 0.01s.
+    Completed 7 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_reset_s1" in 0.01s.
+    Completed 8 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_reset_s2" in 0.01s.
+    Completed 9 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_reset_spr" in 0.00s.
+    Completed 10 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_reset_spw" in 0.00s.
+    Completed 11 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_A_hold" in 0.00s.
+    Completed 12 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_A_push" in 0.00s.
+    Completed 13 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_A_pop" in 0.00s.
+    Completed 14 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_B_hold" in 0.00s.
+    Completed 15 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_B_push" in 0.00s.
+    Completed 16 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_B_pop" in 0.00s.
+    Completed 17 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_C_hold" in 0.00s.
+    Completed 18 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_C_push" in 0.00s.
+    Completed 19 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_C_pop" in 0.00s.
+    Completed 20 out of 43 properties.
+INFO (ICOV047): AD: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_D_hold" in 0.01s.
+    Completed 21 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_D_push" in 0.00s.
+    Completed 22 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_D_pop" in 0.00s.
+    Completed 23 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_spr_pop" in 0.01s.
+    Completed 24 out of 43 properties.
+INFO (ICOV047): AD: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_spw_pop" in 0.01s.
+    Completed 25 out of 43 properties.
+INFO (ICOV047): AD: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_spr_push" in 0.01s.
+    Completed 26 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_spw_push" in 0.01s.
+    Completed 27 out of 43 properties.
+INFO (ICOV047): AD: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_spr_hold" in 0.01s.
+    Completed 28 out of 43 properties.
+INFO (ICOV047): AD: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_spw_hold" in 0.01s.
+    Completed 29 out of 43 properties.
+INFO (ICOV047): AD: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_s0_input" in 0.02s.
+    Completed 30 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_s0_drop_normal" in 0.04s.
+    Completed 31 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_s0_drop_D" in 0.01s.
+    Completed 32 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_s0_hold" in 0.01s.
+    Completed 33 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_s1_pop" in 0.01s.
+    Completed 34 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_s1_push" in 0.01s.
+    Completed 35 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_s1_refill" in 0.01s.
+    Completed 36 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_s1_hold" in 0.03s.
+    Completed 37 out of 43 properties.
+INFO (ICOV047): ADcustom15: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_s2_push" in 0.08s.
+    Completed 38 out of 43 properties.
+INFO (ICOV047): AD: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_s2_refill" in 0.03s.
+    Completed 39 out of 43 properties.
+INFO (ICOV047): AD: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_s2_hold" in 0.05s.
+    Completed 40 out of 43 properties.
+INFO (ICOV047): Ncustom6: Coverage measurement of type "proof" finished for property "stack2.u_baseline_sva.ast_write_enable" in 0.01s.
+    Completed 41 out of 43 properties.
+INFO (ICOV047): AG: Coverage measurement of type "proof" finished for property "stack2.u_symbolic_model.ast_symbolic_depth" in 0.27s.
+    Completed 42 out of 43 properties.
+INFO (ICOV049): Coverage measurement finished for all cover items. Stopping proof jobs.
+INFO (ICOV034): Finished {proof} measurement for task {<embedded>}.
+[<embedded>] % 
+[<embedded>] % # 14. Generate COI coverage report
+[<embedded>] % check_cov -report -type checker \
+    -checker_mode coi \
+    -report_file $out/coi_coverage.txt -force
+|+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+| CHECKER COVERAGE                                                                                      |
+|+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+| Total Tasks: 1( <embedded> )                                                                          |
+| Models: All model                                                                                     |
+| Total Cover Items: 257                                                                                |
+|+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+| Instance Name                                              | Checker                                  |
+|                                                            | Coverage                                 |
+|+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+|stack2                                                      |100.00% (257/257)                         |
+||--umem                                                     |100.00% (66/66)                           |
+||--u_assumptions                                            |0.00% (0/0)                               |
+||--u_baseline_sva                                           |0.00% (0/0)                               |
+||--u_symbolic_model                                         |0.00% (0/0)                               |
+|+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+
+{coverage_type {coverage_summary} task {<embedded>} stack2 {checker_coverage {coverage_percentage {100.00% (257/257)} checked {257} unchecked {0} undetectable {0} unprocessed {0} total {257} excluded {0}}} stack2.umem {checker_coverage {coverage_percentage {100.00% (66/66)} checked {66} unchecked {0} undetectable {0} unprocessed {0} total {66} excluded {0}}} stack2.u_assumptions {checker_coverage {coverage_percentage {0.00% (0/0)} checked {0} unchecked {0} undetectable {0} unprocessed {0} total {0} excluded {0}}} stack2.u_baseline_sva {checker_coverage {coverage_percentage {0.00% (0/0)} checked {0} unchecked {0} undetectable {0} unprocessed {0} total {0} excluded {0}}} stack2.u_symbolic_model {checker_coverage {coverage_percentage {0.00% (0/0)} checked {0} unchecked {0} undetectable {0} unprocessed {0} total {0} excluded {0}}} }
+[<embedded>] % 
+[<embedded>] % # 15. Generate proof-core coverage report
+[<embedded>] % check_cov -report -type checker \
+    -checker_mode proof \
+    -report_file $out/proof_core_coverage.txt -force
+ERROR (ESW023): The argument "proof" is not valid.
+
+ERROR: problem encountered at line 79 in file run_symbolic_final.tcl
+
+[<embedded>] % check_cov -report -type checker -report_file $out/proof_core_coverage.txt -force
+|+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+| CHECKER COVERAGE                                                                                      |
+|+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+| Total Tasks: 1( <embedded> )                                                                          |
+| Models: All model                                                                                     |
+| Total Cover Items: 257                                                                                |
+|+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+| Instance Name                                              | Checker                                  |
+|                                                            | Coverage                                 |
+|+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+|stack2                                                      |100.00% (257/257)                         |
+||--umem                                                     |100.00% (66/66)                           |
+||--u_assumptions                                            |0.00% (0/0)                               |
+||--u_baseline_sva                                           |0.00% (0/0)                               |
+||--u_symbolic_model                                         |0.00% (0/0)                               |
+|+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++|
+
+{coverage_type {coverage_summary} task {<embedded>} stack2 {checker_coverage {coverage_percentage {100.00% (257/257)} checked {257} unchecked {0} undetectable {0} unprocessed {0} total {257} excluded {0}}} stack2.umem {checker_coverage {coverage_percentage {100.00% (66/66)} checked {66} unchecked {0} undetectable {0} unprocessed {0} total {66} excluded {0}}} stack2.u_assumptions {checker_coverage {coverage_percentage {0.00% (0/0)} checked {0} unchecked {0} undetectable {0} unprocessed {0} total {0} excluded {0}}} stack2.u_baseline_sva {checker_coverage {coverage_percentage {0.00% (0/0)} checked {0} unchecked {0} undetectable {0} unprocessed {0} total {0} excluded {0}}} stack2.u_symbolic_model {checker_coverage {coverage_percentage {0.00% (0/0)} checked {0} unchecked {0} undetectable {0} unprocessed {0} total {0} excluded {0}}} }
+[<embedded>] % check_cov -save $out/coverage.db -force
+/home/poojith/common/Desktop/ECE_506_Stack_FPV/reports/formal_symbolic_final/coverage.db
+INFO (IPL005): Received request to exit from the console.
+INFO (IPL014): Waiting for the Tcl-thread to exit.
+INFO: Waiting for proof threads to stop...
+INFO: Proof threads stopped.
+INFO (IPL018): The peak resident set memory use for this session was 2.511 GB.
+INFO (IPL015): The Tcl-thread exited with status 0.
+INFO (IPL016): Exiting the analysis session with status 0.
